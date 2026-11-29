@@ -383,6 +383,7 @@ def eye_patch(img, k, name):
         for e, b in (("eye_l", "brow_l"), ("eye_r", "brow_r")):
             x0, y0, x1, y1 = l[e]; ew, eh = x1 - x0, y1 - y0
             top = max(l[b][3] + 0.25 * eh, y0 - 0.9 * eh)          # never reaches the brow
+            if k == "J": top = min(top, y0 - 0.45 * eh)   # Jax's brow box overlaps the lid: the mask must clear the base iris top
             cv2.ellipse(msk, (int((x0 + x1) / 2), int((top + y1 + 0.6 * eh) / 2)), (int(ew * 0.72), int((y1 + 0.6 * eh - top) / 2)), 0, 0, 360, 1.0, -1)
         msk = cv2.GaussianBlur(msk, (0, 0), 2.0)
         basei = B.pic(BASE[k])[..., :3]

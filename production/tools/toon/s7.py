@@ -26,6 +26,7 @@ sys.argv = _a
 B = T.B; W, H, FPS = T.W, T.H, T.FPS; S, CX = T.S, T.CX
 PC = json.load(open(f"{S}/s5/pieces/pieces.json"))
 JAXN = (2, 5, 7, 9, 11)
+STAMP_X, STAMP_Y = 190.0, 80.0     # stamp landing on the paper stack (canvas px), calibrated against the wide still
 def L(n, start, quiet=False):
     return T.line(f"E01v5_S03_L{n:02d}_{'JAX' if n in JAXN else 'MIRA'}", start, quiet)
 LN = {1: L(1, 1.6, True), 2: L(2, 6.25), 3: L(3, 7.7, True), 4: L(4, 9.35, True), 5: L(5, 13.15), 6: L(6, 15.2, True),
@@ -60,8 +61,12 @@ SHOTS = [
  dict(id="S1", kind="wide", k="M", t0=0.0, t1=3.4,
       eyes=[(0, "down"), (1.45, "hdown"), (1.53, "open"), (2.9, "hleft"), (2.98, "left")], blinks=[2.15],
       turn=[[0, 0], [2.85, 0], [3.4, -4.0, "io", 0.55]],
-      shake=(0.62, 0.35),
-      pieces={"stamp_A": dict(pivot=(430, 1000), dir=(0, 1), shiftx=110, lift=-70, keys={"q": [[0, 0]], "dy": [[0, 0], [0.42, -22, "io", 0.3], [0.58, 300, "in", 0.16], [0.95, 300], [1.1, 700, "in", 0.15]]}),
+      shake=(0.5833, 0.4),
+      hit=0.5833,
+      front={"stamp_A": dict(pivot=(430, 1000), dir=(0, 1), shiftx=STAMP_X, lift=-70, keys={"q": [[0, 0]],
+             "dy": [[0, 0], [0.2, -30, "io", 0.2], [0.5833, STAMP_Y, "in", 0.18], [0.74, STAMP_Y], [0.80, STAMP_Y - 8, "out", 0.06], [0.97, STAMP_Y - 70, "io", 0.17], [1.05, STAMP_Y - 70], [1.4, 650, "in", 0.35]],
+             "dx": [[0, -80], [0.3, -80], [0.5833, 0, "io", 0.28], [1.05, 0], [1.4, -300, "in", 0.35]]})},
+      pieces={
               "page_A": dict(pivot=(1250, 1000), dir=(0, 1), keys={"q": [[0.85, 1], [1.4, 0, "out", 0.55], [1.62, 0], [2.3, 1, "in", 0.68]], "rot": [[1.4, 0], [1.6, -6, "io", 0.2]]})}),
  dict(id="S2a", kind="walk", k="J", t0=3.4, t1=6.0, eyes=[(0, "open")], blinks=[], pieces={}),
  dict(id="S2b", kind="track", k="J", t0=6.0, t1=11.4, eyes=[(6.0, "hright"), (6.08, "right"), (6.7, "hright"), (6.78, "open"), (6.95, "hleft"), (7.03, "left"), (7.7, "hleft"), (7.78, "open")],
@@ -122,7 +127,7 @@ def weight_shift(t, k):
     """slow sideways weight shift during lines longer than 3 s"""
     for n, l in LN.items():
         if WHO[n] == k and l["dur"] > 3.0 and l["start"] <= t < l["start"] + l["dur"] + 0.5:
-            return 14 * math.sin((t - l["start"]) / l["dur"] * math.pi)
+            return 14 * math.sin(min(1.0, (t - l["start"]) / l["dur"]) * math.pi)   # ends at 0: no reset jump after the line
     return 0.0
 
 # ---------------------------------------------------------------- eyes
@@ -230,19 +235,38 @@ def earrings(img, k, swing):
 
 # ---------------------------------------------------------------- rigid pieces
 _PI = {}
+def skin_sleeve_only(a):
+    """the tap piece's clip polygon also took a corner of the paper: keep only the hand and sleeve (skin and indigo
+    pixels plus their outline), largest part, holes filled"""
+    hsv = cv2.cvtColor(a[..., :3], cv2.COLOR_BGR2HSV); h, s_, v = [hsv[..., i].astype(int) for i in range(3)]
+    al = a[..., 3] > 128
+    core = (((h >= 5) & (h <= 22) & (s_ > 110) & (v > 120)) | ((h >= 115) & (h <= 150) & (s_ > 40) & (v < 160))) & al
+    core = cv2.morphologyEx(core.astype(np.uint8), cv2.MORPH_OPEN, np.ones((3, 3), np.uint8))
+    keep = cv2.dilate(core, np.ones((9, 9), np.uint8)) & al.astype(np.uint8)
+    n, lab, st, _ = cv2.connectedComponentsWithStats(keep, 8); keep = (lab == 1 + int(np.argmax(st[1:, 4]))).astype(np.uint8)
+    cn, _ = cv2.findContours(keep, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_NONE); k2 = np.zeros_like(keep); cv2.drawContours(k2, cn, -1, 1, -1)
+    fa = cv2.GaussianBlur(k2.astype(np.float32), (0, 0), 1.0) * a[..., 3] / 255.0
+    out = a.copy(); out[..., 3] = np.clip(fa * 255, 0, 255).astype(np.uint8); return out
 def piece_img(name):
     if name not in _PI:
-        a = cv2.imread(f"{S}/s5/pieces/{name}.png", cv2.IMREAD_UNCHANGED).astype(np.float32) / 255
+        a8 = cv2.imread(f"{S}/s5/pieces/{name}.png", cv2.IMREAD_UNCHANGED)
+        if name == "tap_A": a8 = skin_sleeve_only(a8)
+        if name == "stamp_A":     # drop the loose collar bits the cut took beside the forearm
+            al = a8[..., 3].copy(); al[590:, 470:] = 0
+            n, lab, st, _ = cv2.connectedComponentsWithStats((al > 128).astype(np.uint8), 8)
+            al = (al * cv2.GaussianBlur((lab == 1 + int(np.argmax(st[1:, 4]))).astype(np.float32), (0, 0), 1.0)).astype(np.uint8)
+            a8 = a8.copy(); a8[..., 3] = al
+        a = a8.astype(np.float32) / 255
         rgb = a[..., [2, 1, 0]] * a[..., 3:4]; _PI[name] = np.dstack([rgb, a[..., 3]])
     return _PI[name]
 def piece_layer(name, spec, t, shape):
-    ch = Channels(spec["keys"], {"q": 0.0, "rot": 0.0, "dy": 0.0})
-    q, rot, pdy = ch("q", t), ch("rot", t), ch("dy", t)
+    ch = Channels(spec["keys"], {"q": 0.0, "rot": 0.0, "dy": 0.0, "dx": 0.0})
+    q, rot, pdy, pdx = ch("q", t), ch("rot", t), ch("dy", t), ch("dx", t)
     if q > 0.995: return None   # q < 0 = a little past the drawn pose (overshoot), then settles
     dx, dy = spec["dir"]; dist = 620.0 * q
     px, py = spec["pivot"]
     R = cv2.getRotationMatrix2D((float(px), float(py)), -(rot + 22.0 * q * (1 if dx >= 0 else -1)), 1.0)
-    R[0, 2] += dx * dist + spec.get("shiftx", 0.0); R[1, 2] += dy * dist + spec.get("lift", 0.0) + pdy
+    R[0, 2] += dx * dist + spec.get("shiftx", 0.0) + pdx; R[1, 2] += dy * dist + spec.get("lift", 0.0) + pdy
     return cv2.warpAffine(piece_img(name), R, (shape[1], shape[0]), flags=cv2.INTER_LINEAR, borderValue=(0, 0, 0, 0))
 def character(sh, t, k=None):
     k = k or sh["k"]
@@ -287,7 +311,7 @@ def masks(k, shape):
     return _HM[k]
 def tilt_fn(k, seed):
     return lambda tt: 0.55 * math.sin(tt * 2 * math.pi / 5.3 + seed) + SM.stress_nod(lambda x: env_k(x, k), tt, 1.5)
-def place_char(img, k, t, x, y, scale, seed, sh, bob=0.0, sway=0.0, lean=0.0, extra_tilt=0.0):
+def place_char(img, k, t, x, y, scale, seed, sh, bob=0.0, sway=0.0, lean=0.0, extra_tilt=0.0, body_only=False):
     base = T.BASE[k]; l = B.LM[base]; c, fh = B.face_geo(base); s = scale / fh
     neck = np.array([l["chin"][0], l["chin"][1] + 0.15 * fh])
     tf = tilt_fn(k, seed)
@@ -307,6 +331,7 @@ def place_char(img, k, t, x, y, scale, seed, sh, bob=0.0, sway=0.0, lean=0.0, ex
     bdy = Channels({"d": sh["bodydy"]}, {"d": 0})("d", t) if sh.get("bodydy") and sh["k"] == k else 0.0
     Mb = Mfor(tb, 1 + breath, ws, shoulder * 0.5 + bdy)
     body = cv2.warpAffine(img, Mb, (W, H), flags=cv2.INTER_LINEAR, borderValue=(0, 0, 0, 0))
+    if body_only: return body
     npt = Mb @ np.array([neck[0], neck[1], 1.0])
     def Mh_at(tt, over=1.0):
         thh = tf(tt) + extra_tilt; tbb = 0.4 * tf(tt - 0.15) + 0.35 * math.sin(tt * 2 * math.pi / 7.1 + seed * 2) + lean + 0.4 * extra_tilt
@@ -351,6 +376,44 @@ def cut_motion(sh, t, i):
     d = sh["t1"] - t
     if d < 0.3: e += -0.9 * sgn * ease("in", 1 - d / 0.3); x += -8 * sgn * ease("in", 1 - d / 0.3)
     return e, x
+WIDE_REF_T = 0.5
+def _wide_M(t):
+    sh = SHOTS[0]; u = ease("io", (t - sh["t0"]) / (sh["t1"] - sh["t0"]))
+    cx, cy, z = 980 + 60 * u, 545 - 10 * u, 1.0 + 0.06 * u
+    return np.float64([[z, 0, W / 2 - cx * z], [0, z, H / 2 - cy * z]])
+def _to_world(pts):
+    M = _wide_M(WIDE_REF_T); return [((x - M[0, 2]) / M[0, 0], (y - M[1, 2]) / M[1, 1]) for x, y in pts]
+FRONT_RECT = _to_world([(1395, 0), (1725, 598)])     # the in-tray column, down to the top of the tray's front wall
+SILL_Y = _to_world([(0, 545)])[0][1]                  # window sill: above it nothing of the set is in front of her
+LAMP_RECT = _to_world([(1130, 375), (1375, 598)])    # lamp stem and shade (the base stays on the desk)
+LAMP_SHADE = _to_world([(1140, 380), (1367, 484)]); LAMP_STEM = _to_world([(1228, 470), (1276, 598)])
+LAMP_PIV = _to_world([(1252, 598)])[0]
+def front_clip(M):
+    (x0, y0), (x1, y1) = FRONT_RECT
+    X0, Y1 = M[0, 0] * x0 + M[0, 2], M[1, 1] * y1 + M[1, 2]; X1 = M[0, 0] * x1 + M[0, 2]; YS = M[1, 1] * SILL_Y + M[1, 2]
+    m = np.zeros((H, W), np.float32); m[:int(YS)] = 1.0; m[:int(Y1), int(X0):int(X1)] = 1.0
+    return cv2.GaussianBlur(m, (0, 0), 1.2)[..., None]
+def lamp_wobble(out, fgw, M, t, sh):
+    """the stamp lands: the desk lamp (nearest thing to her) rocks on its base and settles"""
+    st0 = sh.get("hit")
+    if CELL_T[0] is not None: t = CELL_T[0]
+    if st0 is None or not (st0 <= t < st0 + 1.0): return out
+    dt_ = t - st0; ang = 4.5 * math.exp(-dt_ * 4.2) * math.sin(dt_ * 2 * math.pi * 3.2)
+    if abs(ang) < 0.05: return out
+    (x0, y0), (x1, y1) = LAMP_RECT
+    X0, Y0 = int(M[0, 0] * x0 + M[0, 2]), int(M[1, 1] * y0 + M[1, 2]); X1, Y1 = int(M[0, 0] * x1 + M[0, 2]), int(M[1, 1] * y1 + M[1, 2])
+    px, py = M[0, 0] * LAMP_PIV[0] + M[0, 2] - X0, M[1, 1] * LAMP_PIV[1] + M[1, 2] - Y0
+    crop = np.ascontiguousarray(out[Y0:Y1, X0:X1]); fm = fgw[Y0:Y1, X0:X1, 0]
+    geo = np.zeros(fm.shape, np.uint8)
+    for (a0, b0), (a1, b1) in (LAMP_SHADE, LAMP_STEM):
+        cv2.rectangle(geo, (int(M[0, 0] * a0 + M[0, 2]) - X0, int(M[1, 1] * b0 + M[1, 2]) - Y0), (int(M[0, 0] * a1 + M[0, 2]) - X0, int(M[1, 1] * b1 + M[1, 2]) - Y0), 1, -1)
+    fm = fm * geo; lm = (fm > 0.5).astype(np.uint8)
+    hole = cv2.inpaint(np.clip(crop * 255, 0, 255).astype(np.uint8), cv2.dilate(lm, np.ones((7, 7), np.uint8)), 5, cv2.INPAINT_TELEA).astype(np.float32) / 255
+    rgba = np.dstack([crop * fm[..., None], fm])
+    R = cv2.getRotationMatrix2D((float(px), float(py)), ang, 1.0)
+    r = cv2.warpAffine(rgba, R, (X1 - X0, Y1 - Y0), flags=cv2.INTER_LINEAR, borderValue=(0, 0, 0, 0))
+    o = out.copy(); o[Y0:Y1, X0:X1] = hole * (1 - r[..., 3:4]) + r[..., :3]
+    return o
 _KN = {}
 def knee_parts():
     if not _KN:
@@ -363,8 +426,21 @@ def knee_parts():
             a = a.astype(np.float32) / 255; return np.dstack([a[..., [2, 1, 0]] * a[..., 3:4], a[..., 3]])
         _KN["body"] = load(f"{CX}/J7_knee_noarms.png"); _KN["L"] = load(PC["walk"]["L"]["file"]); _KN["R"] = load(PC["walk"]["R"]["file"])
         h, w = _KN["body"].shape[:2]; yy, xx = np.mgrid[0:h, 0:w].astype(np.float32); _KN["xy"] = (xx, yy)
+        # arm pieces = the sleeve and hand only: keep what lies off the arms-removed body, plus a capsule along
+        # the upper arm (where the sleeve is drawn over the jacket); everything else (jacket front, strap,
+        # pocket bits that differ between the two drawings) stays in the body layer and never swings
+        off = _KN["body"][..., 3] < 0.5
+        for nm in ("L", "R"):
+            j = ARMJ[nm]; m = np.zeros((h, w), np.uint8)
+            cv2.line(m, j["sh"], j["el"], 1, 2 * j["r"]); cv2.circle(m, j["sh"], j["r"] + 8, 1, -1)
+            keep = cv2.GaussianBlur(((m > 0) | off).astype(np.float32), (0, 0), 1.5)
+            a = _KN[nm]; al = a[..., 3] * keep
+            n_, lab, st, _ = cv2.connectedComponentsWithStats((al > 0.5).astype(np.uint8), 8)
+            if n_ > 1:                                                   # drop loose crumbs: keep the largest part
+                big = 1 + int(np.argmax(st[1:, 4])); al = al * cv2.GaussianBlur((lab == big).astype(np.float32), (0, 0), 1.0)
+            _KN[nm] = a * (al / np.maximum(a[..., 3], 1e-4))[..., None]
     return _KN
-ARMJ = {"L": dict(sh=(695, 335), el=(548, 645), amp=17), "R": dict(sh=(948, 385), el=(1045, 630), amp=12)}
+ARMJ = {"L": dict(sh=(695, 335), el=(548, 645), amp=17, r=70), "R": dict(sh=(948, 385), el=(1045, 630), amp=12, r=55)}
 def arm_split(nm):
     key = "split_" + nm
     if key not in _KN:
@@ -404,18 +480,30 @@ def render(t):
     dx, dy = drift(t, i + 1); ce, cx_ = cut_motion(sh, t, i)
     if sh["kind"] == "wide":
         cam = [980 + 60 * u, 545 - 10 * u, 1.0 + 0.06 * u]
-        st0, sd = sh["shake"]; dt_ = t - st0
-        if 0 <= dt_ < sd:      # the stamp lands: a small desk/lamp shake
-            a = 3.2 * math.exp(-dt_ * 12); cam[0] += a * math.sin(dt_ * 90); cam[1] += 1.6 * a * math.cos(dt_ * 110)
+        st0, sd = sh["shake"]; dt_ = (CELL_T[0] if CELL_T[0] is not None else t) - st0
+        if 0 <= dt_ < sd:      # the stamp lands: a desk shake, stepped per frame (never smeared)
+            a = 5.0 * math.exp(-dt_ * 10); cam[0] += a * math.sin(dt_ * 90); cam[1] += 1.6 * a * math.cos(dt_ * 110)
         img, fgw, fgi, M = hall_bg(t, *cam, 0)
         mira = character(sh, t, "M")
         p = M @ np.array([MK["mira_head"][0] * KK, 405 * KK, 1.0])
         st0, sd = sh["shake"]; dt_ = t - st0
         dip = (3.5 * math.sin(min(1.0, dt_ / 0.5) * math.pi) if 0 < dt_ < 0.5 else 0.0) - 2.5 * math.sin(min(1.0, max(0.0, (t - 0.3) / 0.32)) * math.pi)
         turn = Channels({"a": sh["turn"]}, {"a": 0})("a", t)
-        lay = place_char(mira, "M", t, float(p[0]) + 30, float(p[1]) + dip, MK["mira_face_h"] * KK * M[0, 0] * 1.35, 3, sh, extra_tilt=ce + turn)
+        pargs = (float(p[0]) + 30, float(p[1]) + dip, MK["mira_face_h"] * KK * M[0, 0] * 1.35, 3, sh)
+        lay = place_char(mira, "M", t, *pargs, extra_tilt=ce + turn)
         img = B.over(img, B.rim(lay, 0.4))
-        return img * (1 - fgw) + fgi * fgw
+        st = None
+        for name, spec in sh.get("front", {}).items():      # the stamp: its own layer, in front of her, and over the paper stack
+            pl_ = piece_layer(name, spec, CELL_T[0] if False else t, mira.shape)
+            if pl_ is not None:
+                sl = B.rim(place_char(pl_, "M", t, *pargs, extra_tilt=ce + turn, body_only=True), 0.4)
+                st = sl if st is None else B.over(st, sl)
+        if st is not None: img = B.over(img, st)
+        out = img * (1 - fgw) + fgi * fgw
+        out = lamp_wobble(out, fgw, M, t, sh)
+        if st is not None:
+            cm = front_clip(M); out = out * (1 - st[..., 3:4] * cm) + st[..., :3] * cm
+        return out
     if sh["kind"] == "walk":
         ph = (t - sh["t0"]) * 2 * math.pi * 0.9
         cxp = 300 + 230 * (t - sh["t0"])
@@ -446,6 +534,13 @@ def render(t):
         sc = 1080 * 0.95 / max(1, bb[3]); sp = 0.004 * math.sin(t * 2 * math.pi / 3.6)
         nodj = 3 * SM.stress_nod(lambda x: env_k(x, "J"), t, 1.0) - 5 * pre_breath(t, "J")
         Mbk = np.float64([[sc, 0, -bb[0] * sc - 80 + dx * 1.3 + 4 * math.sin(t * 1.3)], [0, sc * (1 + sp), H - (bb[1] + bb[3]) * sc + 40 + dy * 1.3 + nodj]])
+        # his own line: shoulders shift and roll a little while he talks (ramped in/out, never a step)
+        jl = LN[5]; amt = ease("io", (t - jl["start"] + 0.2) / 0.4) * (1 - ease("io", (t - (jl["start"] + jl["dur"])) / 0.5))
+        if amt > 1e-3:
+            ph_ = (t - jl["start"]) * 2 * math.pi / 1.6
+            Rb = cv2.getRotationMatrix2D((W * 0.18, float(H)), amt * (0.9 * math.sin(ph_) + 1.2 * stress(t, "J")), 1.0)
+            Rb[0, 2] += amt * 9 * math.sin(ph_ + 0.6); Rb[1, 2] += -amt * 5 * stress(t, "J")
+            Mbk = (np.vstack([Rb, [0, 0, 1]]) @ np.vstack([Mbk, [0, 0, 1]]))[:2]
         fg = cv2.GaussianBlur(cv2.warpAffine(bk, Mbk, (W, H), flags=cv2.INTER_LINEAR, borderValue=(0, 0, 0, 0)), (0, 0), 5)
         return B.over(img, fg)
     k = sh["k"]; z = 1.0 + 0.045 * u
@@ -469,16 +564,17 @@ def speed(sh, t):
     v = 0.0
     if sh["kind"] == "walk": v = 12.0
     if sh["kind"] == "track": v = 8.0 if t < 10.9 else 2.0
-    for spec in sh["pieces"].values():
-        ch = Channels(spec["keys"], {"q": 0.0, "rot": 0.0, "dy": 0.0})
+    for spec in list(sh["pieces"].values()) + list(sh.get("front", {}).values()):
+        ch = Channels(spec["keys"], {"q": 0.0, "rot": 0.0, "dy": 0.0, "dx": 0.0})
         dq = abs(ch("q", t + 0.5 / FPS) - ch("q", t - 0.5 / FPS)) * 620
         dr = abs(ch("rot", t + 0.5 / FPS) - ch("rot", t - 0.5 / FPS)) * 8
-        dd = abs(ch("dy", t + 0.5 / FPS) - ch("dy", t - 0.5 / FPS))
+        dd = abs(ch("dy", t + 0.5 / FPS) - ch("dy", t - 0.5 / FPS)) + abs(ch("dx", t + 0.5 / FPS) - ch("dx", t - 0.5 / FPS))
         v = max(v, dq, dr, dd)
     return v
 def frame(t):
     sh = shot_at(t); v = speed(sh, t)
     n = 1 if v < 2 else 3 if v < 25 else 5                            # adaptive shutter
+    if sh.get("hit") is not None and abs(t - sh["hit"]) < 0.5 / FPS: n = 1   # the contact frame is crisp
     span = 0.25 if sh["kind"] == "cu" else 0.4                          # shorter shutter on hands so their shape reads
     offs = [0.0] if n == 1 else [(-span + 2 * span * i / (n - 1)) for i in range(n)]
     subs = [min(max(t + s_ / FPS, sh["t0"]), sh["t1"] - 1e-4) for s_ in offs]
@@ -514,10 +610,13 @@ def write_meta():
     import pyloudnorm as pl
     mix *= 10 ** ((-16 - pl.Meter(SR).integrated_loudness(mix)) / 20); mix = np.clip(mix, -0.89, 0.89)
     sf.write(f"{OUT}/dialogue.wav", mix.astype(np.float32), SR)
-    beats = [{"at_s": 0.75, "what": "Mira lifts a paper and stamps (wide)"}, {"at_s": 3.4, "what": "Jax walk-up pass (knee-up)"},
-             {"at_s": 10.9, "what": "Jax stops at the counter"}, {"at_s": 18.1, "what": "Mira lifts the form"}, {"at_s": 19.2, "what": "Mira taps the form (2 taps 19.8, 20.1)"},
-             {"at_s": 22.2, "what": "Jax open-palm plea"}, {"at_s": 25.0, "what": "plea, emphatic beat on 'Section twelve'"}, {"at_s": 26.45, "what": "hands down"},
-             {"at_s": 29.2, "what": "Jax leans in, confidential"}, {"at_s": 32.4, "what": "Mira's almost-smile"}]
+    beats = [{"at_s": 0.5833, "what": "stamp lands on the paper stack (frame 14), held to 0.74 s; lamp rocks 0.58-1.5 s"},
+             {"at_s": 0.85, "what": "page rises (hand), turns 1.4-1.6, lowers 1.62-2.3"}, {"at_s": 1.45, "what": "Mira looks up on 'Next.'"},
+             {"at_s": 3.4, "what": "Jax walk-up pass (knee-up); footfalls every 1/1.8 s"}, {"at_s": 10.9, "what": "Jax stops at the counter"},
+             {"at_s": 15.75, "what": "form lift starts (OTS), continues 18.1, settles 18.95-19.2"}, {"at_s": 20.38, "what": "finger tap 1 contact"},
+             {"at_s": 20.8, "what": "finger tap 2 contact"}, {"at_s": 21.1, "what": "form lowered 21.1-21.85"},
+             {"at_s": 22.0, "what": "Jax open-palm plea in (22.0-23.2)"}, {"at_s": 25.35, "what": "plea emphatic beat"}, {"at_s": 26.05, "what": "hands down 26.05-27.05"},
+             {"at_s": 29.2, "what": "Jax leans in, confidential (in progress at the cut)"}, {"at_s": 32.4, "what": "Mira's almost-smile"}]
     json.dump({"name": "E01-sample7", "episode": "E01", "mix_version": 3, "duration_s": DUR,
                "note": "SAMPLE 7 v2: continuous E01 scene 3 opening (v5 script, recast stems). Built by production/tools/toon/s7.py.",
                "dialogue": [{"id": l["id"], "start_s": l["start"], "dur": round(l["dur"], 3), "text": l["text"], "src": l["src"]} for l in LINES],
