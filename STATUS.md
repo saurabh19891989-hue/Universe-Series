@@ -652,3 +652,17 @@ Gemini API key is saved as a network secret on the Default environment
   gesture drawings; one larger step in Jax's second plea (~f191). Nobody has listened.
   **Waiting on owner:** verdict on the face test and on the recast voices; then the 2-minute
   build.
+- **Owner on face test pass 3 (29 Nov):** Mira's face still moves sideways — "the top half is
+  moving different and the bottom half is shifting"; Jax better but can improve. **The Baron
+  (D3) and Mira (D2) voices are approved** ("voices are fine for now"). One last try at the
+  face sample in the current style; if faces still fail, change strategy. He asks whether to
+  switch to simpler artwork (simpler faces, classic action-cartoon simplicity) and wants a
+  suggestion.
+- **Running:** (1) painted-style last try — talking face built in a head-locked canvas, jaw as
+  a vertical-only warp of the base drawing, only the mouth itself from the chart with frozen
+  anchors, measured to ±1 px, plus a stabilised side-by-side clip; (2) FALLBACK in parallel
+  (new Opus builder, `production/tools/toon_simple/`): the same 21 s test in a simpler flat
+  style of our own (bold outline, flat colour, features as separate clean shapes) →
+  `samples/e01/E01-sample6-facetest-simple-720p.mp4`, designs sheet, `production/TOON-SIMPLE.md`.
+  Both go to the owner together so he can choose. Showrunner's suggestion to the owner: yes,
+  simpler faces are the right fallback — our own designs, not any existing character or show.
