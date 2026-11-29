@@ -705,3 +705,18 @@ Gemini API key is saved as a network secret on the Default environment
   dotted lash ring for one frame. The critic has not seen this last painted pass or the simple
   version. Nobody has listened. **Waiting on owner:** choose painted or simple (or simple made
   more attractive); then the 2-minute build.
+
+## 29 Nov (later) — owner: painted style improved, not final; simple style rejected
+- Owner: painted face test "definitely improved… much better… still not final; still lack in
+  smoothness". Simple style rejected ("back in the 90s or 2000s"). One more painted sample
+  focused on finesse and smoothness; then he decides whether to proceed with the project or
+  hold it, and whether to go to a 2–2.5 minute video. He also asked for the capacity maths.
+- **Capacity estimate written:** `production/CAPACITY.md`. Pictures are the tightest limit
+  (Codex Plus: ~200 per 5-hour window, ~1,000 a week, from the usage log) → about 1.5–2
+  episodes a week; agent posing hours second (40–60 per episode, estimate); the machine is not
+  the limit. Realistic today: ~2 episodes a week with 3–4 shorts each; not one a day.
+- **Sample 7 started (finesse):** one continuous ~35–40 s piece of the customs desk scene on
+  the approved voices: mouths on ones with in-betweens, whole-body life (breathing, shoulders,
+  hair, braid, earrings), gestures on ones with drawn in-betweens plus interpolation, eased
+  eyes and brows, camera life and cuts on movement, motion blur. Up to 250 Codex pictures.
+  Then: mix by the music builder, independent frame-level QA, fixes, owner.
