@@ -168,40 +168,56 @@
  ],
  "gesture_beats": [
   {
-   "at_s": 0.75,
-   "what": "Mira lifts a paper and stamps (wide)"
+   "at_s": 0.5833,
+   "what": "stamp lands on the paper stack (frame 14), held to 0.74 s; lamp rocks 0.58-1.5 s"
+  },
+  {
+   "at_s": 0.85,
+   "what": "page rises (hand), turns 1.4-1.6, lowers 1.62-2.3"
+  },
+  {
+   "at_s": 1.45,
+   "what": "Mira looks up on 'Next.'"
   },
   {
    "at_s": 3.4,
-   "what": "Jax walk-up pass (knee-up)"
+   "what": "Jax walk-up pass (knee-up); footfalls every 1/1.8 s"
   },
   {
    "at_s": 10.9,
    "what": "Jax stops at the counter"
   },
   {
-   "at_s": 18.1,
-   "what": "Mira lifts the form"
+   "at_s": 15.75,
+   "what": "form lift starts (OTS), continues 18.1, settles 18.95-19.2"
   },
   {
-   "at_s": 19.2,
-   "what": "Mira taps the form (2 taps 19.8, 20.1)"
+   "at_s": 20.38,
+   "what": "finger tap 1 contact"
   },
   {
-   "at_s": 22.2,
-   "what": "Jax open-palm plea"
+   "at_s": 20.8,
+   "what": "finger tap 2 contact"
   },
   {
-   "at_s": 25.0,
-   "what": "plea, emphatic beat on 'Section twelve'"
+   "at_s": 21.1,
+   "what": "form lowered 21.1-21.85"
   },
   {
-   "at_s": 26.45,
-   "what": "hands down"
+   "at_s": 22.0,
+   "what": "Jax open-palm plea in (22.0-23.2)"
+  },
+  {
+   "at_s": 25.35,
+   "what": "plea emphatic beat"
+  },
+  {
+   "at_s": 26.05,
+   "what": "hands down 26.05-27.05"
   },
   {
    "at_s": 29.2,
-   "what": "Jax leans in, confidential"
+   "what": "Jax leans in, confidential (in progress at the cut)"
   },
   {
    "at_s": 32.4,
