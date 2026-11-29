@@ -43,7 +43,12 @@ for si, sh in enumerate(T.SHOTS):
         rows_y = np.nonzero((sub > 0.5).any(1))[0]
         if len(rows_y):
             ylow = rows_y.max(); xs = np.nonzero(sub[max(0, ylow - 3):ylow + 1] > 0.5)[1]; chin_x = cx - 0.6 * mw + xs.mean()
-        rows.append(dict(f=f, mouth_cx=round(float(mcx), 2), chin_x=round(float(chin_x), 2)))
+        # brow boxes: must not change at all (brows are the base drawing in every frame)
+        bdiff = 0.0
+        for bkey in ("brow_l", "brow_r"):
+            bx0, by0, bx1, by1 = [int(v) for v in l[bkey]]
+            bdiff = max(bdiff, float(np.abs(c[by0 - 4:by1 + 2, bx0 - 4:bx1 + 4] - ref[by0 - 4:by1 + 2, bx0 - 4:bx1 + 4]).max()))
+        rows.append(dict(f=f, mouth_cx=round(float(mcx), 2), chin_x=round(float(chin_x), 2), brow_maxdiff=round(bdiff, 4), shape=T.mouth(sh, t)))
         if prev is not None:
             fl = dis.calc(prev, g, None)
             # above: nose and upper cheeks (between the eyes' lower lids and the top of the mouth patch)
@@ -66,6 +71,8 @@ for si, sh in enumerate(T.SHOTS):
         mouth_minus_nose_x=[round(float(np.nanmin(mcs - nose_x)), 2), round(float(np.nanmax(mcs - nose_x)), 2)],
         mouth_x_range_1080=round(float((np.nanmax(mcs) - np.nanmin(mcs)) * s1080), 2),
         chin_x_range_1080=round(float((np.nanmax(chs) - np.nanmin(chs)) * s1080), 2),
+        brow_max_change_vs_base=max(r["brow_maxdiff"] for r in rows),
+        rest_vs_talk_mouth_x_step_1080=round(float(abs(np.nanmedian([r["mouth_cx"] for r in rows if r["shape"] == "X"] or [np.nan]) - np.nanmedian([r["mouth_cx"] for r in rows if r["shape"] != "X"] or [np.nan])) * s1080), 2),
         flow_x_above_mouth_p99_max=round(max(fx_above), 2) if fx_above else 0,
         flow_x_below_mouth_p99_max=round(max(fx_below), 2) if fx_below else 0)
 json.dump(res, open(f"{OUT}/measure.json", "w"), indent=1)

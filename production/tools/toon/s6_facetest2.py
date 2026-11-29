@@ -71,6 +71,7 @@ def track(L, k):
         v = {"F": "E"}.get(v, v)                       # OO plays the slightly-rounded cell (the OO cell reads as a kiss)
         if k == "B" and v == "H": v = "C"              # the Baron's L cell pushes the tongue out
         if k == "M" and v == "A": v = "X"              # Mira's pressed cell steps sideways: her rest lips are the closure
+        if k == "J" and v == "B": v = "A"              # Jax's teeth-together cell has over-large square teeth: closure instead
         if L["quiet"] and v == "D": v = "C"
         if (L["quiet"] or e < 0.3) and v == "C" and k != "M": v = "B"
         seq.append(v)
@@ -270,7 +271,7 @@ _JW = {}
 def jaw_warp(img, k, jaw):
     """purely vertical warp of the base lower face: zero above the lip line, full from the lower lip to the
     chin, back to zero below the chin and toward the cheeks/ears. No horizontal component."""
-    if jaw < 0.05: return img
+    if abs(jaw) < 0.05: return img
     h, w = img.shape[:2]
     if k not in _JW:
         l = B.LM[BASE[k]]; (cx, cy), mw = l["mouth_c"], l["mouth_w"]; lb, ch = l["lip_bot"][1], l["chin"][1]
@@ -285,7 +286,7 @@ def jaw_warp(img, k, jaw):
 _PM = {}
 def mouth_patch(img, k, m, jaw):
     """only the mouth (lips, opening, teeth, tongue) from the aligned chart cell, on the face midline"""
-    if m == "X": return img
+    if m == "X" and k == "B": return img
     c = cell2(k, m)
     if c is None: return img
     l = B.LM[BASE[k]]; (cx, cy), mw = l["mouth_c"], l["mouth_w"]; lt, lb = l["lip_top"][1], l["lip_bot"][1]
@@ -296,12 +297,29 @@ def mouth_patch(img, k, m, jaw):
         top = lt - (3 if k == "J" else 0.10 * mw) if k != "B" else 462
         bot = lb + d + 0.07 * mw
         rx = 0.64 * mw if k != "B" else 0.40 * mw
-        # rounded box (not an ellipse): reaches the rest-lip corners at full strength so no old corner dot survives
-        cv2.rectangle(msk, (int(cx - rx), int(top)), (int(cx + rx), int(bot)), 1.0, -1)
-        msk = cv2.GaussianBlur(msk, (0, 0), max(2.5, 0.035 * mw))
+        if k == "B":
+            cv2.rectangle(msk, (int(cx - rx), int(top)), (int(cx + rx), int(bot)), 1.0, -1)
+            msk = cv2.GaussianBlur(msk, (0, 0), max(2.5, 0.035 * mw))
+        else:
+            # the drawn mouth itself: where this shape OR the chart's rest shape differs from the base, plus the
+            # base lips; closed, holes filled, a soft edge that lands on skin (never a box)
+            basei = B.pic(BASE[k])[..., :3]; cX = cell2(k, "X")
+            region = np.zeros((h, w), np.uint8); cv2.rectangle(region, (int(cx - rx), int(top)), (int(cx + rx), int(bot)), 1, -1)
+            lipc = basei[int(lb - 0.06 * mw), int(cx)]
+            dd = ((np.abs(c - basei).sum(2) > 0.45) | (np.abs(cX - basei).sum(2) > 0.45) | (np.linalg.norm(basei - lipc, axis=2) < 0.12)) & (region > 0)
+            if k == "J":   # stubble is drawn differently in every cell: only strong, non-stubble changes count
+                lum = c.mean(2); dd &= ~((lum < 0.35) & (np.abs(c - basei).sum(2) < 0.9))
+            dd = cv2.morphologyEx(dd.astype(np.uint8), cv2.MORPH_CLOSE, np.ones((9, 9), np.uint8))
+            n_, lab, st, _ = cv2.connectedComponentsWithStats(dd, 8)
+            if n_ > 1:
+                keep = [i for i in range(1, n_) if st[i, 4] > 0.15 * st[1:, 4].max()]
+                dd = np.isin(lab, keep).astype(np.uint8)
+            cnts, _ = cv2.findContours(dd, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)
+            dd = np.zeros_like(dd); cv2.drawContours(dd, cnts, -1, 1, -1)
+            msk = cv2.GaussianBlur(cv2.dilate(dd, np.ones((7, 7), np.uint8)).astype(np.float32), (0, 0), max(2.5, 0.03 * mw))
         # never outside the face: inside the (eroded) base face outline, never where the cell shows green
         face = np.zeros((h, w), np.float32); cv2.fillPoly(face, [np.array(l["oval"], np.int32)], 1.0)
-        face = cv2.GaussianBlur(cv2.erode(face, np.ones((int(0.10 * mw) | 1, int(0.10 * mw) | 1), np.uint8)), (0, 0), 2)
+        face = cv2.GaussianBlur(cv2.erode(face, np.ones((int(0.16 * mw) | 1, int(0.16 * mw) | 1), np.uint8)), (0, 0), 2)
         cg = (c[..., 1] - np.maximum(c[..., 0], c[..., 2])) > 0.15
         msk *= face * (1 - cv2.GaussianBlur(cv2.dilate(cg.astype(np.uint8), np.ones((7, 7), np.uint8)).astype(np.float32), (0, 0), 2))
         if k == "J":                                    # hard top edge under the moustache
@@ -319,20 +337,44 @@ def mouth_patch(img, k, m, jaw):
     msk, cc = _PM[key]
     # the patch's lower lip sits at the shape's own drop; follow the smoothed jaw for the remainder
     if abs(jaw - d) > 0.5:
-        M = np.float64([[1, 0, 0], [0, 1, 0]]); 
-        lower = jaw_warp(np.dstack([cc, msk]), k, jaw - d) if jaw > d else np.dstack([cc, msk])
+        lower = jaw_warp(np.dstack([cc, msk]), k, jaw - d)          # the patch's lower lip rides with the jaw
         cc2, msk2 = lower[..., :3], lower[..., 3:4]
     else: cc2, msk2 = cc, msk
     out = img.copy(); out[..., :3] = img[..., :3] * (1 - msk2) + cc2 * msk2 * img[..., 3:4]
+    return out
+
+_EP = {}
+def eye_patch(img, k, name):
+    key = (k, name)
+    if key not in _EP:
+        pth = f"{OV2}/{k}_eye_{name}.png"
+        if not os.path.exists(pth): pth = f"{OV2}/{k}_eye_open.png"
+        c = cv2.imread(pth)[:, :, ::-1].astype(np.float32) / 255
+        l = B.LM[BASE[k]]; h, w = c.shape[:2]; msk = np.zeros((h, w), np.float32)
+        for e, b in (("eye_l", "brow_l"), ("eye_r", "brow_r")):
+            x0, y0, x1, y1 = l[e]; ew, eh = x1 - x0, y1 - y0
+            top = max(l[b][3] + 0.25 * eh, y0 - 0.9 * eh)          # never reaches the brow
+            cv2.ellipse(msk, (int((x0 + x1) / 2), int((top + y1 + 0.6 * eh) / 2)), (int(ew * 0.72), int((y1 + 0.6 * eh - top) / 2)), 0, 0, 360, 1.0, -1)
+        msk = cv2.GaussianBlur(msk, (0, 0), 2.0)
+        basei = B.pic(BASE[k])[..., :3]
+        ring = ((cv2.dilate((msk > 0.05).astype(np.uint8), np.ones((15, 15), np.uint8)) > 0) & (msk < 0.05))
+        core = basei[msk > 0.5]; skin = np.median(core.reshape(-1, 3), 0)
+        ring &= (np.linalg.norm(basei - skin, axis=2) < 0.18) & (np.linalg.norm(c - skin, axis=2) < 0.18)
+        off = (basei[ring] - c[ring]).mean(0) if ring.sum() > 20 else np.zeros(3)
+        _EP[key] = (msk[..., None], np.clip(c + off, 0, 1))
+    msk, cc = _EP[key]
+    out = img.copy(); out[..., :3] = img[..., :3] * (1 - msk) + cc * msk * img[..., 3:4]
     return out
 
 def char(sh, t):
     k = sh["k"]; base = BASE[k]; p = pose(sh, t)
     img = B.pic(base).copy()
     m = mouth(sh, t)
-    o = ovl(k, eye_state(sh, t))                         # eyes: one overlay in the head canvas
-    if o is not None:
-        a = o[..., 3:4]; img[..., :3] = img[..., :3] * (1 - a) + o[..., :3] * img[..., 3:4]
+    if k in "MJ": img = eye_patch(img, k, eye_state(sh, t))   # eyeballs + lids only; brows stay the base drawing
+    else:
+        o = ovl(k, eye_state(sh, t))
+        if o is not None:
+            a = o[..., 3:4]; img[..., :3] = img[..., :3] * (1 - a) + o[..., :3] * img[..., 3:4]
     jaw = jaw_at(sh, t)
     img = jaw_warp(img, k, jaw)                          # base jaw/chin/stubble, vertical only
     img = mouth_patch(img, k, m, jaw)                    # lips + opening only, midline-locked

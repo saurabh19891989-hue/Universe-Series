@@ -681,3 +681,12 @@ Gemini API key is saved as a network secret on the Default environment
   ±7 px during blinks. Also: Mira's rest mouth is a different drawing ~5 px off her talking
   shapes (8 visible steps); Jax's lower lip vanishes on some frames; one block-teeth shape.
   Builder on a final targeted pass; then to the owner together with the simple-style test.
+- **Simple-style fallback landed (29 Nov):** `samples/e01/E01-sample6-facetest-simple-720p.mp4`
+  (21.5 s, same lines and stems), designs sheet `E01-sample6-simple-designs.jpg`, 12 frames,
+  `production/TOON-SIMPLE.md`, code `production/tools/toon_simple/`. Flat bold-outline style of
+  our own; one blank head per character with mouths (10 shapes), eyes, lids and brows drawn in
+  code at fixed anchors; jaw vertical-only; gestures as whole flat drawings. Builder's
+  measurement: mouth and chin within ±1 px of the nose on all 516 frames. 34 pictures; render
+  2.7 min. Showrunner looked at the designs sheet and two full-size frames: faces are solid and
+  clean, hands match; but the look is plainer — Mira's code-drawn eyes are small and she loses
+  glamour; windows mostly black. Not yet through the critic. Held to send with painted pass 5.

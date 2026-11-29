@@ -27,6 +27,54 @@ REST = {"mouth": "X", "eyes": "open", "eyes2": "hleft"}
 def nose_box(l, w):
     nx, ny = l["nose"]; return int(nx - 0.45 * w), int(ny - 0.55 * w), int(nx + 0.45 * w), int(ny + 0.10 * w)
 
+def register_translation(cell, base, roi, M0, exclude_boxes):
+    """same rotation/scale as M0; translation = median of SIFT matches that lie OUTSIDE the eyes and brows
+    (hair, forehead, nose bridge, cheeks do not change between eye cells)"""
+    x0, y0, x1, y1 = roi
+    b = cv2.cvtColor(base[y0:y1, x0:x1], cv2.COLOR_BGR2GRAY); c = cv2.cvtColor(cell, cv2.COLOR_BGR2GRAY)
+    cm = (~F.green(cell)).astype(np.uint8) * 255
+    kb, db = F.SIFT.detectAndCompute(b, None); kc, dc = F.SIFT.detectAndCompute(c, cm)
+    if db is None or dc is None: return None
+    m = cv2.BFMatcher().knnMatch(dc, db, k=2)
+    good = [a for a, bb in (p for p in m if len(p) == 2) if a.distance < 0.75 * bb.distance]
+    src = np.float32([kc[g.queryIdx].pt for g in good]); dst = np.float32([kb[g.trainIdx].pt for g in good]) + [x0, y0]
+    keep = np.ones(len(dst), bool)
+    for (ex0, ey0, ex1, ey1) in exclude_boxes:
+        keep &= ~((dst[:, 0] > ex0) & (dst[:, 0] < ex1) & (dst[:, 1] > ey0) & (dst[:, 1] < ey1))
+    if keep.sum() < 6: return None
+    pred = src[keep] @ M0[:, :2].T
+    t = np.median(dst[keep] - pred, axis=0)
+    M = M0.copy(); M[:, 2] = t
+    return M
+
+def build_eyes():
+    """eye charts: one frozen rotation/scale (the open cell's), per-cell translation from non-eye features"""
+    info = {}
+    for k, bn in BASE.items():
+        base = cv2.imread(f"{CX}/{bn}.png"); l = LM[bn]; w = l["mouth_w"]; h, wd = base.shape[:2]
+        ox = [p[0] for p in l["oval"]]; oy = [p[1] for p in l["oval"]]; pad = 0.25 * (max(ox) - min(ox))
+        roi = (int(max(0, min(ox) - pad)), int(max(0, min(oy) - pad)), int(min(wd, max(ox) + pad)), int(min(h, max(oy) + pad)))
+        ex = []
+        for e, bw in (("eye_l", "brow_l"), ("eye_r", "brow_r")):
+            a, b_ = l[e], l[bw]; px = 0.4 * (a[2] - a[0])
+            ex.append((min(a[0], b_[0]) - px, b_[1] - px, max(a[2], b_[2]) + px, a[3] + px))
+        for kind in ("eyes", "eyes2"):
+            rows, cols, names = CHARTS[kind]; p = f"{CX}/FC_{kind}_{k}.png"
+            if not os.path.exists(p): continue
+            cells, _ = F.cells(p, rows, cols)
+            ir = names.index("open") if kind == "eyes" else 0
+            M0, _ = F.register(cells[ir], base, roi)
+            if kind == "eyes2":   # same chart scale as the main eye chart's open cell
+                M0e = info.get(f"{k}_eyesM0")
+                if M0e is not None: M0 = np.array(M0e)
+            info[f"{k}_{kind}M0"] = M0.tolist()
+            for name, c in zip(names, cells):
+                M = register_translation(c, base, roi, M0, ex)
+                if M is None: continue
+                wc = cv2.warpAffine(c, M, (wd, h), flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE)
+                cv2.imwrite(f"{OUT}/{k}_eye_{name}.png", wc)
+    return info
+
 def build():
     os.makedirs(OUT, exist_ok=True); info = {}
     for k, bn in BASE.items():
@@ -133,6 +181,9 @@ def build():
     return info
 
 if __name__ == "__main__":
+    import sys
+    if sys.argv[1:] == ["eyes"]:
+        build_eyes(); print("eyes done"); raise SystemExit
     i = build()
     for k, v in i.items():
         if k.endswith("drop"): print(k, v)
