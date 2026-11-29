@@ -786,3 +786,18 @@ Gemini API key is saved as a network secret on the Default environment
 - Written: `PAUSE-HANDOVER.md` (summary, timeline, technical setup, where things are, how to
   resume), `production/ENVIRONMENT.md` (software to reinstall).
 - All production work stopped. No agents left running after the upload finishes.
+- **Pause archive DONE (29 Nov, ~16:10 UTC).** In the repo and pushed (head `5991882` plus this
+  note): `archive/pause-2026-11-29/` with 2,114 files, about 997 MB: `working-assets/` (644 MB:
+  every file the sample 7 renderers and sound scripts were traced reading, unchanged; face
+  charts, rigs, stems; all other tool-made pictures as WebP), `masters-1080p/` (305 MB; sample
+  5 master in three parts), `README-RESTORE.md`, `MANIFEST.tsv`. `.gitignore` now lets audio
+  files through under `archive/`. Software list: `production/ENVIRONMENT.md`, `production/env/`.
+  Left out on purpose: models, Python environments, most instrument libraries, raw NASA and
+  old-film downloads, old renders, and 237 picture-tool run logs that matched the credential
+  check. NOT verified: a real re-render from the restored files on a fresh machine.
+- Drive: handover uploaded as a Google Doc in `00-START-HERE (project paused 29 Nov 2026)`
+  (doc id `1_gsdXRZHbs2E4jrCvsbYW9ArHuiriCdd2a8hQZwvhx0`). The final sample video (8.9 MB) was
+  refused by the Drive connection (about 3 MB per call from this session); it is in the repo
+  and was sent to the owner in chat.
+- Known small bug for whoever resumes: `python3 production/tools/toon/s6_face2.py mid` fails
+  (`build_mid` is defined after the main block); import the file and call `build_mid()`.
