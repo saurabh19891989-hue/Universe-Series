@@ -91,7 +91,7 @@ def track(L, k):
     return out
 for s in SHOTS:
     s["line"]["track"] = track(s["line"], s["k"])
-    if s["k"] == "J": s["line"]["track"] = ["X" if v == "B" else v for v in s["line"]["track"]]
+    if s["k"] == "J": s["line"]["track"] = ["X" if v in ("B", "G") else v for v in s["line"]["track"]]   # G leaves a stubble smudge
 def mouth(sh, t):
     L = sh["line"]
     if L["start"] <= t < L["start"] + L["dur"]:
@@ -334,6 +334,9 @@ def mouth_patch(img, k, m, jaw):
                 down = int(d + 0.12 * mw) | 1
                 ker = np.zeros((2 * down + 1, 1), np.uint8); ker[down:] = 1
                 dd = cv2.dilate(dd, ker, anchor=(0, down)) & (region > 0)
+            if k == "M":   # the base's dark lip-corner marks are always replaced (they sat outside the open shapes)
+                for q in (l["mouth_l"], l["mouth_r"]):
+                    cv2.circle(dd, (int(q[0]), int(q[1])), int(0.09 * mw), 1, -1)
             cnts, _ = cv2.findContours(dd, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)
             dd = np.zeros_like(dd); cv2.drawContours(dd, cnts, -1, 1, -1)
             msk = cv2.GaussianBlur(cv2.dilate(dd, np.ones((5, 5), np.uint8)).astype(np.float32), (0, 0), max(3.0, 0.04 * mw))
@@ -384,6 +387,39 @@ def eye_patch(img, k, name):
         _EP[key] = (msk[..., None], np.clip(c + off, 0, 1))
     msk, cc = _EP[key]
     out = img.copy(); out[..., :3] = img[..., :3] * (1 - msk) + cc * msk * img[..., 3:4]
+    if k == "M" and name in ("closed", "near", "Lnear"): out = closed_lids(out, k)
+    return out
+_CL = {}
+def closed_lids(img, k):
+    """a drawn closed eyelid over each socket: lid in her skin tone, a hint of crease, the lash line curve with
+    the liner wing and a few lashes; same place and size as the open eye"""
+    if k not in _CL:
+        import skia
+        l = B.LM[BASE[k]]; basei = B.pic(BASE[k]); h, w = basei.shape[:2]
+        surf = skia.Surface(w, h); cv = surf.getCanvas(); cv.clear(skia.ColorTRANSPARENT)
+        for e, side in (("eye_l", -1), ("eye_r", 1)):
+            x0, y0, x1, y1 = l[e]; ew, eh = x1 - x0, y1 - y0; cxe = (x0 + x1) / 2
+            sk = basei[int(y0 - 0.5 * eh), int(cxe), :3]; sk2 = basei[int(y1 + 0.6 * eh), int(cxe), :3]
+            skin = skia.Color(*[int(v * 255) for v in (sk + sk2) / 2])
+            lid = skia.Path(); lid.addOval(skia.Rect(x0 - 0.12 * ew, y0 - 0.55 * eh, x1 + 0.12 * ew, y1 + 0.35 * eh))
+            cv.drawPath(lid, skia.Paint(AntiAlias=True, Color=skin))
+            shade = skia.Color(int(sk[0] * 200), int(sk[1] * 170), int(sk[2] * 160), 120)
+            cr = skia.Path(); cr.moveTo(x0, y0 - 0.05 * eh); cr.quadTo(cxe, y0 - 0.55 * eh, x1, y0 - 0.05 * eh)
+            cv.drawPath(cr, skia.Paint(AntiAlias=True, Color=shade, Style=skia.Paint.kStroke_Style, StrokeWidth=max(2, 0.05 * ew), StrokeCap=skia.Paint.kRound_Cap))
+            ly = y0 + 0.62 * eh
+            ink = skia.Paint(AntiAlias=True, Color=skia.Color(25, 15, 15), Style=skia.Paint.kStroke_Style, StrokeWidth=max(3, 0.075 * ew), StrokeCap=skia.Paint.kRound_Cap)
+            ln = skia.Path(); ln.moveTo(x0 - 0.05 * ew, ly - 0.15 * eh); ln.quadTo(cxe, ly + 0.45 * eh, x1 + 0.05 * ew, ly - 0.15 * eh)
+            # liner wing on the outer corner
+            ox_ = x1 if side > 0 else x0; ln.moveTo(ox_ + 0.04 * ew * side, ly - 0.15 * eh); ln.lineTo(ox_ + 0.22 * ew * side, ly - 0.45 * eh)
+            cv.drawPath(ln, ink)
+            thin = skia.Paint(AntiAlias=True, Color=skia.Color(25, 15, 15), Style=skia.Paint.kStroke_Style, StrokeWidth=max(1.5, 0.03 * ew), StrokeCap=skia.Paint.kRound_Cap)
+            for i in range(5):
+                u = 0.25 + i * 0.13; px = x0 + u * ew; py = ly - 0.15 * eh + 0.6 * eh * 4 * u * (1 - u) * 0.75
+                cv.drawLine(px, py, px + 0.05 * ew * side, py + 0.22 * eh, thin)
+        a = surf.makeImageSnapshot().toarray(colorType=skia.kRGBA_8888_ColorType).astype(np.float32) / 255
+        _CL[k] = a
+    a = _CL[k]; out = img.copy()
+    out[..., :3] = img[..., :3] * (1 - a[..., 3:4]) + a[..., :3] * a[..., 3:4] * img[..., 3:4]
     return out
 
 def char(sh, t):

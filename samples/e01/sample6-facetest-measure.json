@@ -14,8 +14,8 @@
   "chin_x_range_1080": 0.0,
   "brow_max_change_vs_base": 0.0031,
   "rest_vs_talk_mouth_x_step_1080": 0.0,
-  "flow_x_above_mouth_p99_max": 1.28,
-  "flow_x_below_mouth_p99_max": 2.77
+  "flow_x_above_mouth_p99_max": 1.3,
+  "flow_x_below_mouth_p99_max": 1.67
  },
  "shot2_J": {
   "frames": [
@@ -31,7 +31,7 @@
   "mouth_x_range_1080": 55.32,
   "chin_x_range_1080": 0.0,
   "brow_max_change_vs_base": 0.0041,
-  "rest_vs_talk_mouth_x_step_1080": 4.95,
+  "rest_vs_talk_mouth_x_step_1080": 6.11,
   "flow_x_above_mouth_p99_max": 0.07,
   "flow_x_below_mouth_p99_max": 2.1
  },
@@ -44,14 +44,14 @@
   "scale_to_1080": 1.751,
   "mouth_minus_nose_x": [
    2.7,
-   4.2
+   4.7
   ],
-  "mouth_x_range_1080": 2.63,
+  "mouth_x_range_1080": 3.5,
   "chin_x_range_1080": 0.0,
-  "brow_max_change_vs_base": 0.0063,
+  "brow_max_change_vs_base": 0.7451,
   "rest_vs_talk_mouth_x_step_1080": 0.0,
-  "flow_x_above_mouth_p99_max": 0.66,
-  "flow_x_below_mouth_p99_max": 0.67
+  "flow_x_above_mouth_p99_max": 0.79,
+  "flow_x_below_mouth_p99_max": 0.71
  },
  "shot4_J": {
   "frames": [

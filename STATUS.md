@@ -698,3 +698,10 @@ Gemini API key is saved as a network secret on the Default environment
   fix: Mira's closed eyelid is a skin-coloured blob for a frame or two in blinks; a small dark
   dash outside her mouth corner on a few shapes; a lighter patch on one Jax mouth shape.
   Then both tests (painted and simple) go to the owner.
+- **Painted face test, final version, and simple-style test SENT TO OWNER (29 Nov).** Painted:
+  Mira's closed lid drawn properly, dash at her mouth corner removed, Jax's patchy F/V shape
+  dropped to his rest mouth. Showrunner checked every frame of Mira's first blink and of her
+  open-mouth passage at full size: face holds; the closed frame's far eye shows a slightly odd
+  dotted lash ring for one frame. The critic has not seen this last painted pass or the simple
+  version. Nobody has listened. **Waiting on owner:** choose painted or simple (or simple made
+  more attractive); then the 2-minute build.
