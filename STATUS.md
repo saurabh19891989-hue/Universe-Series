@@ -559,3 +559,18 @@ Gemini API key is saved as a network secret on the Default environment
 - **Scripts now:** E01 v5 and E02 v5 locked (animated, ~24 min). E03–E09 are old-format
   drafts awaiting retargeting; E10 not written. Retargeting waits for the owner's verdict on
   sample 5.
+
+## 29 Nov — owner's verdict on sample 5; sample 6 started
+- Owner: sample 5 "still needs smoothness; very abrupt at places"; the Baron's voice sounds
+  young (should sound like an old sailor); Mira's voice is heavy (soften). More Codex pictures
+  wherever they smooth the motion. He wants another, better-refined 2-minute sample; only then
+  longer videos.
+- **Sample 6 (~2:10):** customs desk (locked v5 sc. 3) + the rim (v5 sc. 13 trimmed, the tale
+  drawn across the sky). Running: voice builder — recast Baron (old, weathered) and Mira
+  (softer, lighter), render every line of both scenes, casting reel
+  `samples/voices/recast-29nov/`, stems in scratchpad s6/dialogue/; animation builder stage A —
+  abruptness log of sample 5, layered arm/head rigs, drawn in-betweens, mouth size tied to
+  loudness, eased camera, brighter frames, before/after proof
+  `samples/e01/E01-sample6-proof-720p.mp4`. Then: timeline → score/mix (lighter chain on Mira)
+  ‖ full build → independent frame-level QA → fixes → owner.
+- E03–E10 script work and the cast/set redraw stay parked until sample 6 is judged.
