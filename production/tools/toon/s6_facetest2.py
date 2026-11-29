@@ -209,6 +209,7 @@ def moustache_warp(img, m):
     spread = np.clip((xx - cx) / 220.0, -1, 1) * lift * 0.45
     return cv2.remap(img, (xx - spread * wt).astype(np.float32), (yy + lift * wt).astype(np.float32), cv2.INTER_LINEAR, borderValue=(0, 0, 0, 0))
 
+CANVAS = [None]
 _ARM = {}
 def baron_arm_angle(t):
     """the whole raised arm as one painted piece, rotated about its root at the bottom of the picture:
@@ -217,8 +218,8 @@ def baron_arm_angle(t):
     if t < 17.2: return -95.0 * (1 - ease("io", (t - 16.0) / 1.2))
     if t < 19.35: return 0.0
     return -95.0 * ease("io", min(1.0, (t - 19.35) / 1.2))
-ARMS = {"B": dict(base="BS_cu", pose="BG2_finger", mask="armmask.png", pivot=(380.0, 930.0)),
-        "M": dict(base="M5_cu", pose="MG_form", mask="armmask_m.png", pivot=(300.0, 930.0))}
+ARMS = {"B": dict(base="BS_cu", pose="BG2_finger", mask="armmask.png", pivot=(380.0, 930.0), wrist=(290.0, 640.0)),
+        "M": dict(base="M5_cu", pose="MG_form", mask="armmask_m.png", pivot=(300.0, 930.0), wrist=(300.0, 640.0))}
 def mira_arm_angle(t):
     if t < 0.12: return -80.0
     return -80.0 * (1 - ease("io", min(1.0, (t - 0.12) / 1.1)))
@@ -234,7 +235,9 @@ def baron_pose(t, face_img, Tm_unused, k="B"):
     ang = baron_arm_angle(t) if k == "B" else mira_arm_angle(t)
     arm = finger_warp(A_["arm"], finger_angle(t)) if (k == "B" and ang > -1) else A_["arm"]
     if ang < -0.05:
-        R = cv2.getRotationMatrix2D(cfg["pivot"], -ang, 1.0)          # cv2: + = counter-clockwise -> arm swings out to the left
+        q = -ang / (95.0 if k == "B" else 80.0)          # 1 = fully down, 0 = up
+        R = cv2.getRotationMatrix2D(cfg["wrist"], 18.0 * q if k == "B" else -14.0 * q, 1.0)
+        R[1, 2] += q * (720.0 if k == "B" else 640.0)   # the arm comes up from below, out of the body
         arm = cv2.warpAffine(arm, R, (arm.shape[1], arm.shape[0]), flags=cv2.INTER_LINEAR, borderValue=(0, 0, 0, 0))
     body = A_["body"]
     Tm = A_["Tm"]
@@ -245,15 +248,95 @@ def baron_pose(t, face_img, Tm_unused, k="B"):
     out = body * (1 - hm) + face * hm
     return out * (1 - arm[..., 3:4]) + arm, Tm
 
+# ---------------------------------------------------------------- head-locked talking face (pass 4)
+OV2 = f"{S}/s5/s6f2"
+AL = json.load(open(f"{OV2}/align.json"))
+DROP = {k: dict(AL[f"{k}_drop"]) for k in "JM"}
+DROP["B"] = {"X": 0, "A": 0, "B": 4, "G": 4, "F": 6, "E": 12, "H": 10, "C": 12, "D": 18}
+_FC = {}
+def cell2(k, name):
+    key = (k, name)
+    if key not in _FC:
+        im = cv2.imread(f"{OV2}/{k}_mouth_{name}.png")
+        _FC[key] = None if im is None else im[:, :, ::-1].astype(np.float32) / 255
+    return _FC[key]
+def jaw_at(sh, t):
+    """jaw drop (base px): the shape's lower-lip drop, smoothed over 5 frames (1-2-3-2-1)"""
+    L = sh["line"]; k = sh["k"]; acc = 0.0
+    for d, wgt in zip((-2, -1, 0, 1, 2), (1, 2, 3, 2, 1)):
+        acc += wgt * DROP[k].get(mouth(sh, t + d / FPS), 0.0)
+    return acc / 9.0
+_JW = {}
+def jaw_warp(img, k, jaw):
+    """purely vertical warp of the base lower face: zero above the lip line, full from the lower lip to the
+    chin, back to zero below the chin and toward the cheeks/ears. No horizontal component."""
+    if jaw < 0.05: return img
+    h, w = img.shape[:2]
+    if k not in _JW:
+        l = B.LM[BASE[k]]; (cx, cy), mw = l["mouth_c"], l["mouth_w"]; lb, ch = l["lip_bot"][1], l["chin"][1]
+        yy, xx = np.mgrid[0:h, 0:w].astype(np.float32)
+        wy = np.clip((yy - cy) / max(4, lb - cy), 0, 1)
+        wy = np.where(yy > ch, np.clip(1 - (yy - ch) / (0.55 * mw), 0, 1), wy)
+        dxn = np.abs(xx - cx) / mw
+        wx = np.clip((1.15 - dxn) / 0.55, 0, 1); wx = wx * wx * (3 - 2 * wx)
+        _JW[k] = (xx, yy, wy * wx)
+    xx, yy, wt = _JW[k]
+    return cv2.remap(img, xx, (yy - jaw * wt).astype(np.float32), cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
+_PM = {}
+def mouth_patch(img, k, m, jaw):
+    """only the mouth (lips, opening, teeth, tongue) from the aligned chart cell, on the face midline"""
+    if m == "X": return img
+    c = cell2(k, m)
+    if c is None: return img
+    l = B.LM[BASE[k]]; (cx, cy), mw = l["mouth_c"], l["mouth_w"]; lt, lb = l["lip_top"][1], l["lip_bot"][1]
+    d = DROP[k].get(m, 0.0)
+    key = (k, m)
+    if key not in _PM:
+        h, w = img.shape[:2]; msk = np.zeros((h, w), np.float32)
+        top = lt - (3 if k == "J" else 0.10 * mw) if k != "B" else 462
+        bot = lb + d + 0.07 * mw
+        rx = 0.64 * mw if k != "B" else 0.40 * mw
+        # rounded box (not an ellipse): reaches the rest-lip corners at full strength so no old corner dot survives
+        cv2.rectangle(msk, (int(cx - rx), int(top)), (int(cx + rx), int(bot)), 1.0, -1)
+        msk = cv2.GaussianBlur(msk, (0, 0), max(2.5, 0.035 * mw))
+        # never outside the face: inside the (eroded) base face outline, never where the cell shows green
+        face = np.zeros((h, w), np.float32); cv2.fillPoly(face, [np.array(l["oval"], np.int32)], 1.0)
+        face = cv2.GaussianBlur(cv2.erode(face, np.ones((int(0.10 * mw) | 1, int(0.10 * mw) | 1), np.uint8)), (0, 0), 2)
+        cg = (c[..., 1] - np.maximum(c[..., 0], c[..., 2])) > 0.15
+        msk *= face * (1 - cv2.GaussianBlur(cv2.dilate(cg.astype(np.uint8), np.ones((7, 7), np.uint8)).astype(np.float32), (0, 0), 2))
+        if k == "J":                                    # hard top edge under the moustache
+            yy = np.arange(h)[:, None].astype(np.float32); msk *= np.clip((yy - top) / 2.0, 0, 1)
+        if k == "B":
+            b = B.pic(BASE[k])[..., :3] * 255; sat = b.max(2) - b.min(2)
+            mous = ((b.min(2) > 150) & (sat < 70)).astype(np.float32); msk *= 1 - cv2.GaussianBlur(mous, (0, 0), 1.2)
+        # skin colour offset on a ring round the patch (skin only)
+        base = B.pic(BASE[k])[..., :3]
+        ring = ((cv2.dilate((msk > 0.05).astype(np.uint8), np.ones((21, 21), np.uint8)) > 0) & (msk < 0.05))
+        core = base[msk > 0.5]; skin = np.median(core.reshape(-1, 3), 0) if len(core) else base.reshape(-1, 3).mean(0)
+        ring &= (np.linalg.norm(base - skin, axis=2) < 0.2) & (np.linalg.norm(c - skin, axis=2) < 0.2)
+        off = (base[ring] - c[ring]).mean(0) if ring.sum() > 20 else np.zeros(3)
+        _PM[key] = (msk[..., None], np.clip(c + off, 0, 1))
+    msk, cc = _PM[key]
+    # the patch's lower lip sits at the shape's own drop; follow the smoothed jaw for the remainder
+    if abs(jaw - d) > 0.5:
+        M = np.float64([[1, 0, 0], [0, 1, 0]]); 
+        lower = jaw_warp(np.dstack([cc, msk]), k, jaw - d) if jaw > d else np.dstack([cc, msk])
+        cc2, msk2 = lower[..., :3], lower[..., 3:4]
+    else: cc2, msk2 = cc, msk
+    out = img.copy(); out[..., :3] = img[..., :3] * (1 - msk2) + cc2 * msk2 * img[..., 3:4]
+    return out
+
 def char(sh, t):
     k = sh["k"]; base = BASE[k]; p = pose(sh, t)
     img = B.pic(base).copy()
     m = mouth(sh, t)
-    for name in (eye_state(sh, t), m):
-        o = ovl(k, name)
-        if o is None: continue
+    o = ovl(k, eye_state(sh, t))                         # eyes: one overlay in the head canvas
+    if o is not None:
         a = o[..., 3:4]; img[..., :3] = img[..., :3] * (1 - a) + o[..., :3] * img[..., 3:4]
-    img = chin_tuft(img, k, m)
+    jaw = jaw_at(sh, t)
+    img = jaw_warp(img, k, jaw)                          # base jaw/chin/stubble, vertical only
+    img = mouth_patch(img, k, m, jaw)                    # lips + opening only, midline-locked
+    CANVAS[0] = img
     if k == "B":
         img = moustache_warp(img, m)
         if sh.get("arm"):

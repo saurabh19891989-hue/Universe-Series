@@ -1,0 +1,82 @@
+{
+ "shot1_M": {
+  "frames": [
+   29,
+   57
+  ],
+  "nose_x": 805.8,
+  "scale_to_1080": 1.751,
+  "mouth_minus_nose_x": [
+   3.7,
+   5.2
+  ],
+  "mouth_x_range_1080": 2.63,
+  "chin_x_range_1080": 0.0,
+  "flow_x_above_mouth_p99_max": 1.69,
+  "flow_x_below_mouth_p99_max": 4.8
+ },
+ "shot2_J": {
+  "frames": [
+   109,
+   215
+  ],
+  "nose_x": 983.4,
+  "scale_to_1080": 1.165,
+  "mouth_minus_nose_x": [
+   -62.9,
+   -30.9
+  ],
+  "mouth_x_range_1080": 37.27,
+  "chin_x_range_1080": 0.0,
+  "flow_x_above_mouth_p99_max": 0.08,
+  "flow_x_below_mouth_p99_max": 8.83
+ },
+ "shot3_M": {
+  "frames": [
+   248,
+   301
+  ],
+  "nose_x": 805.8,
+  "scale_to_1080": 1.751,
+  "mouth_minus_nose_x": [
+   3.7,
+   4.7
+  ],
+  "mouth_x_range_1080": 1.75,
+  "chin_x_range_1080": 0.0,
+  "flow_x_above_mouth_p99_max": 1.17,
+  "flow_x_below_mouth_p99_max": 2.44
+ },
+ "shot4_J": {
+  "frames": [
+   328,
+   353
+  ],
+  "nose_x": 983.4,
+  "scale_to_1080": 1.537,
+  "mouth_minus_nose_x": [
+   -56.4,
+   -33.4
+  ],
+  "mouth_x_range_1080": 35.36,
+  "chin_x_range_1080": 0.0,
+  "flow_x_above_mouth_p99_max": 0.95,
+  "flow_x_below_mouth_p99_max": 4.27
+ },
+ "shot5_B": {
+  "frames": [
+   400,
+   460
+  ],
+  "nose_x": 940.0,
+  "scale_to_1080": 1.29,
+  "mouth_minus_nose_x": [
+   -48.5,
+   7.5
+  ],
+  "mouth_x_range_1080": 72.26,
+  "chin_x_range_1080": 0.0,
+  "flow_x_above_mouth_p99_max": 5.25,
+  "flow_x_below_mouth_p99_max": 1.66
+ }
+}

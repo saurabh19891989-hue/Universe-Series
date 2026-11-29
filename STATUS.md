@@ -666,3 +666,11 @@ Gemini API key is saved as a network secret on the Default environment
   `samples/e01/E01-sample6-facetest-simple-720p.mp4`, designs sheet, `production/TOON-SIMPLE.md`.
   Both go to the owner together so he can choose. Showrunner's suggestion to the owner: yes,
   simpler faces are the right fallback — our own designs, not any existing character or show.
+- **Face test pass 4 (painted style, last try) landed:** cause found — each mouth drawing was a
+  whole lower-face patch aligned on its own (Mira's cells up to 21.7 px apart sideways, and
+  ~10 px off her real lips). Now: mouth cells aligned once and frozen; only lips/teeth/tongue
+  from the chart; jaw, chin, cheeks, stubble are the base drawing moved straight down, eased.
+  Builder's numbers: Mira's lip midpoint within ±1.3 px ("aunt") and ±0.9 px ("blank") of the
+  nose line; Jax not measurable, "solid by eye". Stabilised side-by-side clip delivered.
+  Showrunner looked at a head-locked 12 fps strip of Jax: holds; one odd blocky-teeth frame.
+  Critic's stability check running. Simple-style fallback still building.
