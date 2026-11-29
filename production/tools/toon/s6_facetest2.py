@@ -71,9 +71,10 @@ def track(L, k):
         v = {"F": "E"}.get(v, v)                       # OO plays the slightly-rounded cell (the OO cell reads as a kiss)
         if k == "B" and v == "H": v = "C"              # the Baron's L cell pushes the tongue out
         if k == "M" and v == "A": v = "X"              # Mira's pressed cell steps sideways: her rest lips are the closure
-        if k == "J" and v == "B": v = "A"              # Jax's teeth-together cell has over-large square teeth: closure instead
+        if k == "J" and v in ("B", "A"): v = "X"      # Jax: closures and the square-teeth cell play his base rest mouth
         if L["quiet"] and v == "D": v = "C"
         if (L["quiet"] or e < 0.3) and v == "C" and k != "M": v = "B"
+        if k == "J" and v == "B": v = "G" if False else "X"   # Jax's teeth-together cell (square teeth) is never used
         seq.append(v)
     for i in range(1, n - 1):                          # 2-frame minimum hold; closures never dropped
         if seq[i] != seq[i - 1] and seq[i] != seq[i + 1] and seq[i] not in ("A", "X", "G"): seq[i] = seq[i - 1]
@@ -88,7 +89,9 @@ def track(L, k):
         run = run + 1 if out[i] == out[i - 1] else 1
         if out[i] in ("B", "C") and run == 6: out[i] = "E" if k != "M" else "B"; run = 0
     return out
-for s in SHOTS: s["line"]["track"] = track(s["line"], s["k"])
+for s in SHOTS:
+    s["line"]["track"] = track(s["line"], s["k"])
+    if s["k"] == "J": s["line"]["track"] = ["X" if v == "B" else v for v in s["line"]["track"]]
 def mouth(sh, t):
     L = sh["line"]
     if L["start"] <= t < L["start"] + L["dur"]:
@@ -286,7 +289,7 @@ def jaw_warp(img, k, jaw):
 _PM = {}
 def mouth_patch(img, k, m, jaw):
     """only the mouth (lips, opening, teeth, tongue) from the aligned chart cell, on the face midline"""
-    if m == "X" and k == "B": return img
+    if m == "X" and k in "BJ": return img                # Jax/Baron at rest: the base mouth itself
     c = cell2(k, m)
     if c is None: return img
     l = B.LM[BASE[k]]; (cx, cy), mw = l["mouth_c"], l["mouth_w"]; lt, lb = l["lip_top"][1], l["lip_bot"][1]
@@ -306,17 +309,34 @@ def mouth_patch(img, k, m, jaw):
             basei = B.pic(BASE[k])[..., :3]; cX = cell2(k, "X")
             region = np.zeros((h, w), np.uint8); cv2.rectangle(region, (int(cx - rx), int(top)), (int(cx + rx), int(bot)), 1, -1)
             lipc = basei[int(lb - 0.06 * mw), int(cx)]
-            dd = ((np.abs(c - basei).sum(2) > 0.45) | (np.abs(cX - basei).sum(2) > 0.45) | (np.linalg.norm(basei - lipc, axis=2) < 0.12)) & (region > 0)
-            if k == "J":   # stubble is drawn differently in every cell: only strong, non-stubble changes count
-                lum = c.mean(2); dd &= ~((lum < 0.35) & (np.abs(c - basei).sum(2) < 0.9))
+            if k == "J":   # by colour: lips (sampled from the cell's own rest lips), teeth, mouth interior, tongue
+                cl = cX[int(lb - 0.06 * mw), int(cx)]
+                lum = c.mean(2); r_, g_, b_ = c[..., 0], c[..., 1], c[..., 2]
+                lips = np.linalg.norm(c - cl, axis=2) < 0.13
+                teeth = (lum > 0.72) & ((r_ - b_) < 0.25)
+                inner = (r_ - g_ > 0.22) & (lum < 0.45)
+                dd = (lips | teeth | inner | (np.linalg.norm(basei - lipc, axis=2) < 0.10)) & (region > 0)
+            else:
+                dd = ((np.abs(c - basei).sum(2) > 0.45) | (np.abs(cX - basei).sum(2) > 0.45) | (np.linalg.norm(basei - lipc, axis=2) < 0.12)) & (region > 0)
+            if k == "J":   # stubble is drawn differently in every cell: stubble-coloured pixels (dark, unsaturated) never count
+                for im_ in (c, cX):
+                    lum = im_.mean(2); stub = (lum < 0.5) & ((im_[..., 0] - im_[..., 2]) < 0.30)
+                    dd &= ~stub
+                # and never near the cheek outline: keep 0.22 w inside it
+                fo = np.zeros((h, w), np.uint8); cv2.fillPoly(fo, [np.array(l["oval"], np.int32)], 1)
+                dd &= cv2.erode(fo, np.ones((int(0.22 * mw) | 1, int(0.22 * mw) | 1), np.uint8)) > 0
             dd = cv2.morphologyEx(dd.astype(np.uint8), cv2.MORPH_CLOSE, np.ones((9, 9), np.uint8))
             n_, lab, st, _ = cv2.connectedComponentsWithStats(dd, 8)
             if n_ > 1:
-                keep = [i for i in range(1, n_) if st[i, 4] > 0.15 * st[1:, 4].max()]
+                keep = [i for i in range(1, n_) if st[i, 4] > (0.35 if k == "J" else 0.15) * st[1:, 4].max()]
                 dd = np.isin(lab, keep).astype(np.uint8)
+            if k == "J":   # cover down to below the lowered lip so the base lip (moved by the jaw) never shows twice
+                down = int(d + 0.12 * mw) | 1
+                ker = np.zeros((2 * down + 1, 1), np.uint8); ker[down:] = 1
+                dd = cv2.dilate(dd, ker, anchor=(0, down)) & (region > 0)
             cnts, _ = cv2.findContours(dd, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)
             dd = np.zeros_like(dd); cv2.drawContours(dd, cnts, -1, 1, -1)
-            msk = cv2.GaussianBlur(cv2.dilate(dd, np.ones((7, 7), np.uint8)).astype(np.float32), (0, 0), max(2.5, 0.03 * mw))
+            msk = cv2.GaussianBlur(cv2.dilate(dd, np.ones((5, 5), np.uint8)).astype(np.float32), (0, 0), max(3.0, 0.04 * mw))
         # never outside the face: inside the (eroded) base face outline, never where the cell shows green
         face = np.zeros((h, w), np.float32); cv2.fillPoly(face, [np.array(l["oval"], np.int32)], 1.0)
         face = cv2.GaussianBlur(cv2.erode(face, np.ones((int(0.16 * mw) | 1, int(0.16 * mw) | 1), np.uint8)), (0, 0), 2)

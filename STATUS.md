@@ -690,3 +690,11 @@ Gemini API key is saved as a network secret on the Default environment
   2.7 min. Showrunner looked at the designs sheet and two full-size frames: faces are solid and
   clean, hands match; but the look is plainer — Mira's code-drawn eyes are small and she loses
   glamour; windows mostly black. Not yet through the critic. Held to send with painted pass 5.
+- **Painted face test pass 5 landed:** Jax's box beside the mouth gone (patch cut by colour,
+  soft edge, inside the face outline); Mira's brows always from the base drawing (0 px change
+  through blinks); her rest mouth from the same aligned chart (0.0 px rest-to-talk step);
+  Jax's lower lip and square teeth fixed. Showrunner checked enlarged 12 fps strips of Mira
+  (1.2–3.2 s) and Jax's close-up: both faces hold together. Seen and sent back for a quick
+  fix: Mira's closed eyelid is a skin-coloured blob for a frame or two in blinks; a small dark
+  dash outside her mouth corner on a few shapes; a lighter patch on one Jax mouth shape.
+  Then both tests (painted and simple) go to the owner.
