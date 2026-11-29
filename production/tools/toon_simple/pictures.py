@@ -152,6 +152,9 @@ WAVE5 = {
                "reference image 3 (finger raised high beside the bubble helmet): the gloved hand at the height of his epaulette, index "
                "finger pointing up; the other hand exactly as in reference image 3."),
 }
+WAVE5["mira_g5b"] = ("mira", "mira_g4", "mira_g5", "her RIGHT index finger now presses onto the middle of the form (tapping it), "
+              "the pointing hand moved only a finger's length from where it is in reference image 1; the form and her LEFT hand stay EXACTLY "
+              "where they are in reference image 1 (same size, same position, same angle).")
 def wave5():
     for n, (c, base, other, pose) in WAVE5.items():
         JOBS[n] = (STY + "\n" + INB.format(pose=pose, fingers=FING[c]) + "\n" + GREEN,
