@@ -65,3 +65,17 @@ What that does to the result:
 - **Honest figure at this finish level, today: about one episode a week, not two.** The first
   episodes will be slower (every character, set and gesture is new); later ones faster.
 - Still unproven on anything longer than 2:42.
+
+## Revision after sample 7, third pass (29 Nov, 11:00 UTC)
+
+- **Render:** blur now only on what moves fast: 62.8 CPU-seconds per second of video (was 155).
+  A full 24-minute pass is about 25 CPU-hours, about 6.5 hours of clock time on 4 cores.
+- **Pictures:** 9 for the whole 37.5 s sample, about 15 per finished minute, with the cast's
+  face charts and the set already made. New places, guests and poses come on top (estimate
+  unchanged: 80–120 per minute where everything is new).
+- **Builder time, measured:** three passes took about 25 min + 1 h 27 min + 47 min = about
+  2 h 40 min for 37.5 s, plus two independent checks of about 10 min each and a 6-minute score
+  and mix. Much of that was building tools that now exist. A steady-state figure needs a second
+  scene built with the finished tools.
+- **Result stands: about one episode a week at this finish level** on the Plus picture
+  allowance and this machine, slower for the first episodes. Not proven beyond 2:42.
