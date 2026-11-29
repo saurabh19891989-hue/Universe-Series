@@ -153,6 +153,6 @@ grep -rlZ 3757f133-43aa-510b-bfaf-b45b089ed136 production/tools --exclude-dir=__
 A later clean-up could read one `SU_SCRATCH` variable everywhere (`sfx/fx3.py` already reads `SU_SCRATCH_ROOT`).
 
 ## Restoring the working files
-Working assets (pictures, face charts, plates, dialogue, sound) are in the pause archive on Google Drive
-(`pause-archive/`, see its `README-RESTORE.txt`). Unpack `B-working-assets` into the new scratchpad
-before running `toon/s7.py`.
+The working assets (pictures, face charts, plates, dialogue, sound) are in the repo under
+`archive/pause-2026-11-29/` (see its `README-RESTORE.md`). Copy `working-assets/*` into the new
+scratchpad before running `toon/s7.py`.

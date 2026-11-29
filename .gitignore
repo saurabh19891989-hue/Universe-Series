@@ -8,3 +8,6 @@ venv/
 *.sf2
 *.sfz
 .DS_Store
+
+# The pause archive keeps audio and instrument files on purpose (owner, 29 Nov 2026)
+!archive/**

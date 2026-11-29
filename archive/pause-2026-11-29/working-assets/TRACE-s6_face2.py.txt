@@ -1,0 +1,17 @@
+# files under the scratchpad opened for reading by s6_face2.py (Python audit hook 'open' + strace openat), relative to the scratchpad
+cx/s5/BS_cu.png	1732994
+cx/s5/FC_eyes2_B.png	2731807
+cx/s5/FC_eyes2_J.png	2313509
+cx/s5/FC_eyes2_M.png	2012919
+cx/s5/FC_eyes_B.png	2319033
+cx/s5/FC_eyes_J.png	2437787
+cx/s5/FC_eyes_M.png	1965852
+cx/s5/FC_mouth2_J.png	2405094
+cx/s5/FC_mouth2_M.png	1931053
+cx/s5/FC_mouth_B.png	2626717
+cx/s5/FC_mouth_J.png	2441979
+cx/s5/FC_mouth_M.png	1906384
+cx/s5/J5_cu.png	1767944
+cx/s5/M5_cu.png	1532534
+s5/lm_all.json	63225
+# 15 files, 30188831 bytes

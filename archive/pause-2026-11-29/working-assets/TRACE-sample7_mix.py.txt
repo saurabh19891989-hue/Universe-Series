@@ -1,0 +1,29 @@
+# files under the scratchpad opened for reading by sample7_mix.py (Python audit hook 'open' + strace openat), relative to the scratchpad
+audio2/fx_real/bang_table_desk.wav	205734
+audio2/fx_real/clothes_walking_foley.wav	7097176
+audio2/fx_real/clothing_movement.wav	1153168
+audio2/fx_real/fluorescent_hum_store.wav	16076964
+audio2/fx_real/footsteps_shoes_hard_floor.wav	1017876
+audio2/fx_real/office_chair_creaky.wav	4820244
+audio2/fx_real/paper_rustling.wav	1258248
+audio2/fx_real/roomtone_empty_office_hallway.wav	14658114
+audio2/fx_real/roomtone_large_interior_ac.wav	23491686
+audio2/fx_real/rubber_stamp_plastic.wav	4486422
+audio2/fx_real/stamp_es.wav	753910
+audio2/libs/voxengo/Masonic Lodge.wav	214052
+e01/sfx/customs_desk_stamp_heavy_a.wav	616364
+e01/sfx/customs_hall_roomtone_loop.wav	8640044
+e01/sfx/paper_card_slide_and_tap.wav	90764
+e01/sfx/paper_slip_rustle.wav	211724
+s6/dialogue/E01v5_S03_L01_MIRA.wav	72612
+s6/dialogue/E01v5_S03_L02_JAX.wav	158282
+s6/dialogue/E01v5_S03_L03_MIRA.wav	194144
+s6/dialogue/E01v5_S03_L04_MIRA.wav	503780
+s6/dialogue/E01v5_S03_L05_JAX.wav	247718
+s6/dialogue/E01v5_S03_L06_MIRA.wav	137322
+s6/dialogue/E01v5_S03_L07_JAX.wav	122040
+s6/dialogue/E01v5_S03_L08_MIRA.wav	328092
+s6/dialogue/E01v5_S03_L09_JAX.wav	607538
+s6/dialogue/E01v5_S03_L10_MIRA.wav	189026
+s6/dialogue/E01v5_S03_L11_JAX.wav	236520
+# 27 files, 87589564 bytes

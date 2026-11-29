@@ -1,0 +1,13 @@
+# files under the scratchpad opened for reading by s7_pieces.py (Python audit hook 'open' + strace openat), relative to the scratchpad
+cx/s5/J5_cu.png	1767944
+cx/s5/J7_knee.png	1582152
+cx/s5/J7_knee_noarms.png	1495744
+cx/s5/JG2_plea2.png	1857710
+cx/s5/JG_plea.png	1848682
+cx/s5/M5_cu.png	1532534
+cx/s5/M7_page.png	1597648
+cx/s5/M7_stamp.png	1653356
+cx/s5/MG_form.png	1639576
+cx/s5/MG_tap.png	1642301
+s5/lm_all.json	63225
+# 11 files, 16680872 bytes

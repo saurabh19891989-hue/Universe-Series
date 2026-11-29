@@ -1,0 +1,68 @@
+# files under the scratchpad opened for reading by sample7_score.py (Python audit hook 'open' + strace openat), relative to the scratchpad
+audio2/libs/freepats/SpanishClassicalGuitar-SFZ-20190618/SpanishClassicalGuitar-20190618.sfz	2402
+audio2/libs/freepats/SpanishClassicalGuitar-SFZ-20190618/samples/A3.wav	222782
+audio2/libs/freepats/SpanishClassicalGuitar-SFZ-20190618/samples/B3.wav	200306
+audio2/libs/freepats/SpanishClassicalGuitar-SFZ-20190618/samples/C4.wav	213298
+audio2/libs/freepats/SpanishClassicalGuitar-SFZ-20190618/samples/D3.wav	466262
+audio2/libs/freepats/SpanishClassicalGuitar-SFZ-20190618/samples/D4.wav	269726
+audio2/libs/freepats/SpanishClassicalGuitar-SFZ-20190618/samples/F#4.wav	277368
+audio2/libs/freepats/SpanishClassicalGuitar-SFZ-20190618/samples/F3.wav	370212
+audio2/libs/freepats/SpanishClassicalGuitar-SFZ-20190618/samples/F4.wav	274344
+audio2/libs/freepats/SpanishClassicalGuitar-SFZ-20190618/samples/G2.wav	461614
+audio2/libs/vcsl/Chordophones/Composite Chordophones/Concert Harp.sfz	6822
+audio2/libs/vcsl/Chordophones/Composite Chordophones/Concert Harp/KSHarp_A4_f1.wav	2057694
+audio2/libs/vcsl/Chordophones/Composite Chordophones/Concert Harp/KSHarp_A4_mf1.wav	2143618
+audio2/libs/vcsl/Chordophones/Composite Chordophones/Concert Harp/KSHarp_B3_f1.wav	2095102
+audio2/libs/vcsl/Chordophones/Composite Chordophones/Concert Harp/KSHarp_B3_mf1.wav	1981130
+audio2/libs/vcsl/Chordophones/Composite Chordophones/Concert Harp/KSHarp_C5_f1.wav	2238054
+audio2/libs/vcsl/Chordophones/Composite Chordophones/Concert Harp/KSHarp_C5_mf1.wav	1237142
+audio2/libs/vcsl/Chordophones/Composite Chordophones/Concert Harp/KSHarp_E3_f1.wav	2811614
+audio2/libs/vcsl/Chordophones/Composite Chordophones/Concert Harp/KSHarp_E3_mf1.wav	2461138
+audio2/libs/vcsl/Chordophones/Composite Chordophones/Concert Harp/KSHarp_F4_f1.wav	1873242
+audio2/libs/vcsl/Chordophones/Composite Chordophones/Concert Harp/KSHarp_F4_mf1.wav	1913498
+audio2/libs/vcsl/Idiophones/Struck Idiophones/Vibraphone - Soft Mallets.sfz	3494
+audio2/libs/vcsl/Idiophones/Struck Idiophones/Vibraphone/Soft Mallets/Vibes_soft_A4_v1_rr1_Main.wav	1465148
+audio2/libs/vcsl/Idiophones/Struck Idiophones/Vibraphone/Soft Mallets/Vibes_soft_C5_v1_rr1_Main.wav	641932
+audio2/libs/vcsl/Idiophones/Struck Idiophones/Vibraphone/Soft Mallets/Vibes_soft_E5_v1_rr1_Main.wav	1019012
+audio2/libs/voxengo/Scala Milan Opera Hall.wav	354420
+music/libs/vpo_dl/x/Virtual-Playing-Orchestra3/Strings/all-strings-SEC-pizzicato.sfz	12927
+music/libs/vpo_dl/x/Virtual-Playing-Orchestra3/Strings/viola-SEC-staccato.sfz	4696
+music/libs/vpo_dl/x/Virtual-Playing-Orchestra3/Strings/viola-SEC-sustain.sfz	6098
+music/libs/vpo_dl/x/Virtual-Playing-Orchestra3/Woodwinds/bassoon-SOLO-staccato.sfz	9681
+music/libs/vpo_dl/x/Virtual-Playing-Orchestra3/Woodwinds/bassoon-SOLO-sustain.sfz	2847
+music/libs/vpo_dl/x/Virtual-Playing-Orchestra3/Woodwinds/clarinet-SOLO-staccato.sfz	4863
+music/libs/vpo_dl/x/Virtual-Playing-Orchestra3/Woodwinds/clarinet-SOLO-sustain.sfz	4726
+music/libs/vpo_dl/x/Virtual-Playing-Orchestra3/libs/Mattias-Westlund/ViolaSect/Samples/Violas_a4.wav	1071032
+music/libs/vpo_dl/x/Virtual-Playing-Orchestra3/libs/Mattias-Westlund/ViolaSect/Samples/Violas_c4.wav	1043152
+music/libs/vpo_dl/x/Virtual-Playing-Orchestra3/libs/Mattias-Westlund/ViolaSect/Samples/Violas_f#3.wav	1076008
+music/libs/vpo_dl/x/Virtual-Playing-Orchestra3/libs/Mattias-Westlund/ViolaSect/Samples/Violas_f#4.wav	853272
+music/libs/vpo_dl/x/Virtual-Playing-Orchestra3/libs/NoBudgetOrch/SoloClarinet/Sustain/3_A_f-PB.wav	337226
+music/libs/vpo_dl/x/Virtual-Playing-Orchestra3/libs/NoBudgetOrch/SoloClarinet/Sustain/3_A_mf-PB-loop.wav	352694
+music/libs/vpo_dl/x/Virtual-Playing-Orchestra3/libs/NoBudgetOrch/SoloClarinet/Sustain/4_A_f-PB-loop.wav	497776
+music/libs/vpo_dl/x/Virtual-Playing-Orchestra3/libs/NoBudgetOrch/SoloClarinet/Sustain/4_A_mf-PB.wav	361786
+music/libs/vpo_dl/x/Virtual-Playing-Orchestra3/libs/NoBudgetOrch/SoloClarinet/Sustain/4_Db_f-PB.wav	414832
+music/libs/vpo_dl/x/Virtual-Playing-Orchestra3/libs/NoBudgetOrch/SoloClarinet/Sustain/4_Eb_mf-PB.wav	329688
+music/libs/vpo_dl/x/Virtual-Playing-Orchestra3/libs/NoBudgetOrch/SoloClarinet/Sustain/4_F_f-PB.wav	392176
+music/libs/vpo_dl/x/Virtual-Playing-Orchestra3/libs/NoBudgetOrch/SoloClarinet/Sustain/4_F_mf-PB.wav	252400
+music/libs/vpo_dl/x/Virtual-Playing-Orchestra3/libs/NoBudgetOrch/SoloClarinet/Sustain/5_Db_mf-PB.wav	377454
+music/libs/vpo_dl/x/Virtual-Playing-Orchestra3/libs/NoBudgetOrch/SoloClarinet/Sustain/5_F_f-PB.wav	398256
+music/libs/vpo_dl/x/Virtual-Playing-Orchestra3/libs/NoBudgetOrch/SoloClarinet/Sustain/5_F_mf-PB.wav	370352
+music/libs/vpo_dl/x/Virtual-Playing-Orchestra3/libs/SSO/Samples/Basses/basses-piz-rr1-a2-PB.wav	115484
+music/libs/vpo_dl/x/Virtual-Playing-Orchestra3/libs/SSO/Samples/Basses/basses-piz-rr1-c3-PB.wav	126420
+music/libs/vpo_dl/x/Virtual-Playing-Orchestra3/libs/SSO/Samples/Basses/basses-piz-rr1-d#2-PB.wav	116560
+music/libs/vpo_dl/x/Virtual-Playing-Orchestra3/libs/SSO/Samples/Basses/basses-piz-rr1-d#3-PB.wav	91584
+music/libs/vpo_dl/x/Virtual-Playing-Orchestra3/libs/SSO/Samples/Basses/basses-piz-rr2-f#1-PB.wav	108828
+music/libs/vpo_dl/x/Virtual-Playing-Orchestra3/libs/SSO/Samples/Bassoon/bassoon-a#2-PB-loop.wav	379574
+music/libs/vpo_dl/x/Virtual-Playing-Orchestra3/libs/SSO/Samples/Bassoon/bassoon-g2-PB-loop.wav	258734
+music/libs/vpo_dl/x/Virtual-Playing-Orchestra3/libs/SSO/Samples/Violas/violas-piz-rr1-c3-PB.wav	74596
+music/libs/vpo_dl/x/Virtual-Playing-Orchestra3/libs/SSO/Samples/Violas/violas-piz-rr1-d#3-PB.wav	74596
+music/libs/vpo_dl/x/Virtual-Playing-Orchestra3/libs/VSCO2-CE/Strings/Cello Section/pizzT/pizzT_B1_v1_RR1.wav	890366
+music/libs/vpo_dl/x/Virtual-Playing-Orchestra3/libs/VSCO2-CE/Strings/Cello Section/pizzT/pizzT_B1_v2_RR1.wav	1058144
+music/libs/vpo_dl/x/Virtual-Playing-Orchestra3/libs/VSCO2-CE/Strings/Cello Section/pizzT/pizzT_C1_v1_RR1.wav	829634
+music/libs/vpo_dl/x/Virtual-Playing-Orchestra3/libs/VSCO2-CE/Strings/Cello Section/pizzT/pizzT_C1_v2_RR1.wav	981176
+music/libs/vpo_dl/x/Virtual-Playing-Orchestra3/libs/VSCO2-CE/Strings/Cello Section/pizzT/pizzT_D2_v1_RR2.wav	769676
+music/libs/vpo_dl/x/Virtual-Playing-Orchestra3/libs/VSCO2-CE/Strings/Cello Section/pizzT/pizzT_D2_v2_RR1.wav	770222
+music/libs/vpo_dl/x/Virtual-Playing-Orchestra3/libs/VSCO2-CE/Strings/Viola Section/susvib/ViolaEns_susvib_A3_v2_1-PB-loop.wav	1049568
+music/libs/vpo_dl/x/Virtual-Playing-Orchestra3/libs/VSCO2-CE/Strings/Viola Section/susvib/ViolaEns_susvib_B2_v2_1-PB-loop.wav	705384
+music/libs/vpo_dl/x/Virtual-Playing-Orchestra3/libs/VSCO2-CE/Strings/Viola Section/susvib/ViolaEns_susvib_E2_v2_1-PB-loop.wav	1026300
+# 66 files, 44662162 bytes
