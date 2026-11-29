@@ -758,3 +758,12 @@ Gemini API key is saved as a network secret on the Default environment
   f527–531); torn leftovers behind the walk arm (f99–104, f124–133). Should fix: paper patch
   on Mira's fingertip, one-frame jolts at f321 and f643, stamp hit not visible. Sent to the
   builder as pass 4; then a final re-check, mux, owner.
+- **Sample 7 pass 4 SENT TO OWNER (29 Nov, ~11:40 UTC):** `samples/e01/E01-sample7-720p.mp4`,
+  37.5 s, 10 shots, with the score and mix (−16.1 LUFS, −2.1 dB peak). Independent final
+  check: READY WITH NAMED CAVEATS, no blockers (`samples/e01/E01-sample7-QA.md`). Caveats:
+  nobody has listened (sound and lip-sync unchecked by ear); Jax's back near-still on his line
+  in the over-shoulder shot; stamp small in the wide shot; mouths step between drawn shapes;
+  last shot's almost-smile is in the eyes only. Showrunner checked full-size strips of Jax's
+  eyes, the stamp, the walk and Mira's blink; not every frame. Cost: 9 pictures, four builder
+  passes of about 3 h 15 min in all, three independent checks, render 64 CPU-s per second.
+  **Waiting on owner:** proceed or hold; if proceed, the 2–2.5 minute video.

@@ -1,6 +1,74 @@
 # E01 sample 7: independent frame-level QA
 
-## Pass 3 (29 Nov): the last gate before the owner
+## Pass 4 (29 Nov, render 11:17)
+
+**Verdict: READY WITH NAMED CAVEATS.** All six fixes I checked are confirmed. I found no new
+fault from them, and nothing that passed earlier has regressed.
+
+**Caveats to pass to the owner, in plain words:**
+1. **Nobody has listened to it.** The sound and how well the mouths match the words have not
+   been checked by anyone who can hear.
+2. **In the over-the-shoulder shot, Jax's back hardly moves while he is talking**
+   (13.2–14.9 s). It is the back of the speaker, but it is nearly still.
+3. **The stamp at the very start is small in the wide shot.** It now lands and holds, but you
+   have to be looking for it.
+4. **The mouths jump between fixed shapes rather than flowing.** They are clean and in place,
+   but this is drawn-cartoon style, not smooth 3D-style lip motion.
+5. **In the last shot Mira does not speak and her lips do not move.** Her "almost smile" is in
+   her eyes only.
+
+**Method:**
+- Every frame was exported again.
+- I made every-frame strips of:
+  - Jax's eyes in S2b, S4, S6 and S8;
+  - the walk arm over f96–135;
+  - Mira's fingertip over f481–497;
+  - the stamp over f8–26;
+  - the over-shoulder shot over f300–365.
+- I measured frame-to-frame shifts of the face, body and background in every shot, looking
+  for one-frame jumps.
+- Regression sweep: mouth strips for S5 and S6, blink strips for S5 and S9, and a re-run of
+  cut detection.
+- **No audio.**
+
+### The six fixes plus the back motion, checked
+
+| # | Claim | Result |
+|---|---|---|
+| 1 | Jax's double iris | **FIXED.** One iris per eye at f424–434, f527–531 and f702–730. The larger mask clips no brow and leaves no skin patch or lid edge. I also stepped through S2b (f144–273), including both blinks (f203–209, f245–251): clean drawn steps, brows intact. A faint diagonal lid-crease line shows on the half-lid cell; it reads as a crease. Evidence p4-01. |
+| 2 | Walk arm shards | **FIXED.** No loose pieces through f96–135 (a full cycle both ways). A thin dark armhole line shows at the near shoulder on the forward swing; at full size it reads as a jacket seam. **Acceptable at speed.** Evidence p4-02. |
+| 3 | Paper patch on Mira's fingertip | **FIXED.** No extra paper pixels on either tap (0 px at f481–487 and f492–497, against about 1,900 px before). The fingertip, nail and outline are intact. Evidence p4-03. |
+| 4 | Jump at f321 | **FIXED.** The background and Mira move a steady +0.1 to +0.2 px a frame through f316–325. |
+| 5 | Jump at f643 | **FIXED.** Jax's face and body move a steady +0.2 to +0.3 px a frame through f638–647. |
+| 6 | Stamp rebuilt | **Reads now, at full size.** The stamp comes down in f12–13 (1–2 smear frames), sits on the stack and holds over f14–20, then lifts (f21–26). The hard cuts where her arm meets the sill and tray: the stamp's base is cut flat at the sill line while it is down. Too small to see at speed in the wide shot. Evidence p4-04. |
+| 7 | Jax's back moves on his line (f316–357) | **Not visible.** I measured his head and shoulders moving under 1 px over the whole line. It is caveat 2. Evidence p4-05. |
+
+### Regression sweep
+
+- **Cuts:** the same 9, at 3.42, 6.0, 11.42, 16.21, 18.13, 21.92, 27.21, 29.21 and 31.5 s.
+- **One-frame jumps:** I swept every shot and found none, apart from the cut into the first
+  shot from black. One flagged frame in S7, f666, is the mouth changing shape, not a movement.
+- **Blinks:** still drawn steps (Mira f503–512 and f771–780; Jax f203–209 and f245–251).
+- **Mouths:** still hard cuts and in register (Mira f444–502, Jax f550–590). Jax's mouth patch
+  stays clean.
+- **Hands:** Jax's plea and Mira's form and tap are unchanged from pass 3, which was smooth.
+
+### "Not smooth" moments that remain (all small)
+
+1. Jax's still back while he speaks in the over-shoulder shot.
+2. The mouths stepping between shapes, most noticeable on Jax's wide open shapes (S6 f569–580).
+3. The quick 1–2 frame smears on the stamp down-stroke and on the finger lift-off.
+
+### Not checked
+
+- Audio and lip-sync to sound.
+- Collar, hood, strap and braid lag, and earring swing (not measured).
+- Colour on other displays.
+
+---
+
+
+## Pass 3 (29 Nov, earlier render)
 
 **Verdict: NOT READY.** It is close. Two faults are left in the places the owner looks first
 (eyes, then hands), plus two one-frame jolts. All of them look small to fix. After they are
