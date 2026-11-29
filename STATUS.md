@@ -775,11 +775,14 @@ Gemini API key is saved as a network secret on the Default environment
 - Owner after sample 7: "this is not working correctly for now, and we will need to pause this
   project for now." May resume in 15 days to a month. He asked for everything to be saved to
   Google Drive with a summary and the technical setup, so a new session can pick it up.
-- Drive folder renamed to **Universe Undelivered Series for YouTube** (same id). New subfolder
-  `06-pause-archive-2026-11-29` (id `1DRSHs0Yd9Vs8BHPaCVP11MafsWCEWRi4`): A repo snapshot
-  (`1Q4VK8ORm2s4Um-f8B0JXY5gNGggLepGP`), B working assets (`11OwkqojxXpQ-QbGp8FxVJbfLdD8ExI5L`),
-  C 1080p masters (`1a2f4DpDoYKkVmBi76YqKiFvfc0TN0X-q`), D watch-and-listen copies
-  (`1WYONwXJauJNcMcnHQi9tlUjA5Hen31Ym`).
+- Drive folder renamed to **Universe Undelivered Series for YouTube** (same id).
+- Owner (later the same evening): 10 MB parts on Drive are not good enough; if everything is in
+  the GitHub repo, a Drive copy is not needed. **So GitHub holds everything:** the files that
+  lived only on the cloud machine go into `archive/pause-2026-11-29/` in the repo. This
+  replaces the old rule "large media never goes in git" for the pause archive only. Drive gets
+  only the handover document and the final sample, in `00-START-HERE (project paused 29 Nov
+  2026)` (id `1DRSHs0Yd9Vs8BHPaCVP11MafsWCEWRi4`). rclone was not used: it needs the owner's
+  Google sign-in saved in the environment settings and a new session.
 - Written: `PAUSE-HANDOVER.md` (summary, timeline, technical setup, where things are, how to
   resume), `production/ENVIRONMENT.md` (software to reinstall).
 - All production work stopped. No agents left running after the upload finishes.

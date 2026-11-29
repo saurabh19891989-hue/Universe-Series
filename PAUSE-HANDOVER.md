@@ -83,7 +83,7 @@ reached the quality the owner wants with free, in-house tools on a small machine
 - **Repo:** GitHub `saurabh19891989-hue/Universe-Series`, branch `claude/fervent-dirac-kbkcyh`.
 - **Google Drive:** the owner's alumni.iitd account, folder **Universe Undelivered Series for
   YouTube** (id `1b128WbDC7xrUCYKpxGzg6PyYXZ_s4Z98`). The Drive connection takes files of at
-  most 10 MB each from a cloud session, so large files are stored as numbered parts.
+  most 10 MB each from a cloud session, so the full archive is kept in GitHub instead.
 - **Pictures:** OpenAI **Codex CLI 0.172.0** on the owner's ChatGPT **Plus** plan, signed in on
   the cloud machine by device code (`codex login --device-auth`, done by the owner; the login
   dies with the machine). Measured limits: about 200 pictures per 5-hour window, about 1,000 a
@@ -162,26 +162,31 @@ environment, tool versions, model names, and where the scratch path is hard-code
 
 ## 5. Where everything is saved
 
-**GitHub** (the full repo, with history): all code, canon, scripts, research, logs and review
-samples. This is the easiest place to start from.
+**GitHub holds everything** (owner's decision, 29 Nov: if it is all in the repo, a second copy on
+Drive is not needed). Repo `saurabh19891989-hue/Universe-Series`, branch
+`claude/fervent-dirac-kbkcyh`.
 
-**Google Drive**, folder *Universe Undelivered Series for YouTube*:
+| In the repo | What it is |
+|---|---|
+| `CLAUDE.md`, `PAUSE-HANDOVER.md`, `STATUS.md` | Rules, this handover, the full running log |
+| `canon/`, `episodes/`, `research/`, `channel/` | Bible, season plan, scripts, reviews, research, channel kit |
+| `production/` | All code (`production/tools/`), pipeline notes, pinned voice references, software list (`ENVIRONMENT.md`, `env/`) |
+| `assets/` | Footage and audio source logs with credits and licences; approved pictures |
+| `samples/` | Every review sample made: video (`samples/e01/`), voices, music, sound, look tests. The last one is `samples/e01/E01-sample7-720p.mp4` |
+| `archive/pause-2026-11-29/working-assets/` | Files that used to live only on the cloud machine: character art, mouth and eye charts, rigs, arm pieces, dialogue and sound stems. Laid out by their path in the scratch folder, so copying them into a new scratch folder restores the working state |
+| `archive/pause-2026-11-29/masters-1080p/` | Full-size masters of the last samples (files over 90 MB are in parts) |
+| `archive/pause-2026-11-29/README-RESTORE.md`, `MANIFEST.tsv` | How to restore, and checksums |
+
+**Google Drive** (owner's alumni.iitd account), folder *Universe Undelivered Series for
+YouTube* (id `1b128WbDC7xrUCYKpxGzg6PyYXZ_s4Z98`), is a convenience copy only:
 
 | Folder | What is in it |
 |---|---|
-| `00 START HERE` documents at the top | This handover |
-| `01-samples-for-review` | Early review files |
-| `02-episodes` | Empty: no finished episode exists |
-| `03-channel-kit` | Channel kit |
+| `00-START-HERE (project paused 29 Nov 2026)` | This handover as a document, and the final sample to watch |
+| `01-samples-for-review` | A few early review files |
+| `02-episodes`, `03-channel-kit` | Empty or early files: no finished episode exists |
 | `04-locked-cast-masters` | 14 photoreal cast masters from 27 Nov (that look is retired; kept for reference) |
 | `05-backups-not-in-github` | Some large NASA plates put there earlier |
-| `06-pause-archive-2026-11-29/A-repo-snapshot` | The whole repo as a zip in parts |
-| `06-pause-archive-2026-11-29/B-working-assets` | Character art, mouth and eye charts, rigs, dialogue stems and sound stems that were never in Git, as a tar in parts |
-| `06-pause-archive-2026-11-29/C-masters-1080p` | Full-size masters of the last samples, in parts |
-| `06-pause-archive-2026-11-29/D-watch-and-listen` | Every sample in order, small enough to play in Drive |
-
-Each archive folder has a `README-RESTORE.txt` and a `MANIFEST.tsv` with checksums. To join
-parts: `cat name.part* > name`.
 
 **Not saved (re-downloadable or rebuildable):** voice and speech models (about 10 GB), Python
 environments, CC0 instrument libraries (about 3 GB; sources logged), raw NASA downloads and
@@ -196,8 +201,9 @@ renders and caches. Logins (Codex, Antigravity) are never saved and must be redo
    still stand? The answer decides the route (see section 7).
 3. If continuing the animated route: the owner signs in to Codex once
    (`bash production/tools/setup/codex_setup.sh`, then the device-code login); reinstall per
-   `production/ENVIRONMENT.md`; download `B-working-assets` from Drive, join and unpack it into
-   the new session's scratch folder; repoint the scratch path in the tools (the doc lists where).
+   `production/ENVIRONMENT.md`; copy `archive/pause-2026-11-29/working-assets/` into the new
+   session's scratch folder (see its `README-RESTORE.md`); repoint the scratch path in the
+   tools (`production/ENVIRONMENT.md` lists where).
 4. Re-render sample 7 with `production/tools/toon/s7.py` to prove the setup works before
    building anything new.
 5. Then: the 2 to 2.5 minute sample the owner had asked for before pausing, or whatever he
