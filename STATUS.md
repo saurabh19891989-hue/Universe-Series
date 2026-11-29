@@ -618,3 +618,11 @@ Gemini API key is saved as a network secret on the Default environment
   a Chatterbox take. All lines of v5 scenes 3 and 13 rendered: scratchpad s6/dialogue/ (42
   stems, manifest). Scene 3 = 41 s end to end; scene 13 = 76.5 s with the Baron +8% (needs
   trims to reach ~70 s). NOBODY HAS LISTENED. Reel sent to owner.
+- **Face test QA (29 Nov):** `samples/e01/E01-sample6-facetest-QA.md` — NOT ready for the
+  owner: 3 blockers (seam and redrawn moustache/nose on Jax's wide mouths; Mira's floating
+  tapping hand; smudged brow on Jax's wide eyes), 10 noticeable (eyes change design or snap,
+  the Baron's finger frozen 4.4 s, gestures too few drawings, a cut on closed eyes), 8 minor.
+  Fixed versus the earlier proof: kiss mouths gone, Mira's lips consistent, no generic hands,
+  closures land. Builder is fixing against the table and rebuilding the test on the recast
+  stems; the critic re-checks before the owner sees it. Ruling: the Baron's suit gloves are
+  pale grey-white with a gold cuff (to lock in CHARACTER-LOCKS when the redrawn cast is locked).
