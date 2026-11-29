@@ -741,3 +741,12 @@ Gemini API key is saved as a network secret on the Default environment
 - **Capacity revised** (`production/CAPACITY.md`): at this finish level render is 155
   CPU-seconds per second (17 h per full episode pass unless reduced) and posing 3–4 agent-hours
   per minute; honest figure is about one episode a week, not two. Owner not yet told.
+- **Sample 7 pass 2, independent QA: NOT READY** (`samples/e01/E01-sample7-QA.md`). Three
+  blockers, all blends between drawings: Mira's and Jax's blinks and gaze changes are
+  cross-fades (ghost double eyes), mouth changes are blended (ghost lips). Showrunner confirmed
+  the Mira blink crop. Probable cause: blur sub-frames averaged across drawing switches plus
+  opacity ramps. Also: skin patch beside Jax's wide mouth, walk arm loose at the shoulder,
+  paper floating in the wide shot, hands arriving as smears. Measured fine: jaw and brows no
+  longer slide. All findings sent to the builder for pass 3.
+- **Sample 7 mix done** (`episodes/E01/sample7-cue-sheet.md`): −16.1 LUFS, −2.2 dBTP, 37.5 s,
+  cut to pass 2's picture. Nobody has listened. Effect times must be re-synced to pass 3.
