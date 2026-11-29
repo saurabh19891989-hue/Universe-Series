@@ -11,6 +11,7 @@ W = "zero one two three four five six seven eight nine ten eleven twelve thirtee
 def norm(t):
     t = re.sub(r"\[[^\]]+\]", " ", t).lower().replace("—", " ").replace("-", " ").replace("’", "'")
     t = t.replace("dr ", "doctor ").replace("ochakoff", "ochakov").replace("ochakow", "ochakov").replace("oczakow", "ochakov")
+    t = t.replace("midair", "mid air")
     t = re.sub(r"\b14[: ]?19\b", "fourteen nineteen", t)
     t = re.sub(r"\b(\d{1,2})\b", lambda m: W[int(m.group(1))] if int(m.group(1)) <= 20 else m.group(1), t)
     t = re.sub(r"[^a-z0-9' ]", " ", t)

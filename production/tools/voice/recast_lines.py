@@ -71,6 +71,18 @@ for l in lines:
         d = delivery([l["note"]] if l["note"] else [])
         l["kokoro"] = dict(voice=c["voice"], speed=round(min(max(c["speed"] * d["speed"], 0.55), 1.7), 3), pitch=c["pitch"],
                            formant=c["formant"], lang=c["lang"], gain_db=d["gain"])
+        if l["id"] == "E01v5_S03_L13_JAX":  # at 1.08 Whisper heard "Leap Bloomer"; 1.0 reads clean
+            l["kokoro"].update(speed=1.0, override='speed 1.0 (at 1.08 Whisper heard "Leap Bloomer")')
+# extra Mira takes added after the first scoring pass (29 Nov): short lines under 0.75 similarity, and slow dry lines
+# re-read with commas instead of full stops (punctuation only; words unchanged) for pace
+EXTRA = {"E01v5_S03_L01_MIRA": ["Next.", "[sarcastic] Next."],
+         "E01v5_S03_L03_MIRA": ["It's procedure, next.", "[sarcastic] It's procedure, next."],
+         "E01v5_S03_L04_MIRA": ["Parcel one, sealed, seized at fourteen-nineteen.", "[sarcastic] Parcel one, sealed, seized at fourteen-nineteen."],
+         "E01v5_S03_L14_MIRA": ["It isn't late, Captain, it's blank.", "[sarcastic] It isn't late, Captain, it's blank."],
+         "E01v5_S03_L15_MIRA": ["Holding bay.", "[sarcastic] Holding bay."]}
+for l in lines:
+    for i, t in enumerate(EXTRA.get(l["id"], [])):
+        l["takes"].append(dict(take=3 + i, text=t))
 json.dump(lines, open(f"{S6}/lines.json", "w"), indent=1)
 
 jobs = []

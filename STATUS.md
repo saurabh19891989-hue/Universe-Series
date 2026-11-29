@@ -600,3 +600,12 @@ Gemini API key is saved as a network secret on the Default environment
   drawn as part of the character's pose with 3–5 drawn in-betweens (no generic hand sprites).
   Deliverable: 20–30 s face-and-hands test `samples/e01/E01-sample6-facetest-720p.mp4`, face
   sheets, 12 full-size frames. The 2-minute build waits for this test to pass.
+- **Stage A2 face test landed (29 Nov):** `samples/e01/E01-sample6-facetest-720p.mp4` (20 s,
+  old stems), face sheets, 12 frames. One 3×3 mouth chart and one 3×4 eye chart per character,
+  registered on the head; expression held per line; blinks between phrases; gestures as whole
+  drawings with 3 drawn in-betweens (no generic hands). 22 pictures. Showrunner checked three
+  full-size frames and a 12 fps strip of Mira: lips now consistent, Mira's hand belongs to
+  her; a visible seam line on Jax's cheek beside the mouth; builder reports the Baron's bare
+  hand where a glove should be, enlarged "wide" eyes on Jax and the Baron, a darker lip on
+  Mira's widest shape, mild boil between in-betweens. NOT sent to the owner yet: an
+  independent frame-level QA critic (Opus) is reviewing it first; fixes follow.
