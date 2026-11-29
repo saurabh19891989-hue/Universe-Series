@@ -12408,5 +12408,407 @@
    "rate_limit_reached_type": null
   },
   "errors": []
+ },
+ {
+  "time": "2026-11-29T02:38:26",
+  "job": "s5j/R_mira_sleeves",
+  "name": "R_mira_sleeves",
+  "purpose": "sample 5 stage 2b",
+  "refs": [
+   "master.jpg",
+   "mira_B.png",
+   "M5_cu.png"
+  ],
+  "seconds": 293.6,
+  "tokens_used": 14489,
+  "success": true,
+  "images_generated": 1,
+  "returncode": 0,
+  "session": "01a22527-2fce-7153-8a52-2d19b827afcd",
+  "rate_limits": {
+   "limit_id": "codex",
+   "limit_name": null,
+   "primary": {
+    "used_percent": 2.0,
+    "window_minutes": 300,
+    "resets_at": 1795937871
+   },
+   "secondary": {
+    "used_percent": 24.0,
+    "window_minutes": 10080,
+    "resets_at": 1796402291
+   },
+   "credits": {
+    "has_credits": false,
+    "unlimited": false,
+    "balance": "0"
+   },
+   "individual_limit": null,
+   "spend_control_reached": null,
+   "plan_type": "plus",
+   "rate_limit_reached_type": null
+  },
+  "errors": []
+ },
+ {
+  "time": "2026-11-29T02:38:28",
+  "job": "s5j/R_jax_sleeves",
+  "name": "R_jax_sleeves",
+  "purpose": "sample 5 stage 2b",
+  "refs": [
+   "master.jpg",
+   "jax_B.png",
+   "J5_cu.png"
+  ],
+  "seconds": 295.5,
+  "tokens_used": 19902,
+  "success": true,
+  "images_generated": 1,
+  "returncode": 0,
+  "session": "01a22527-2fce-7be3-8a7d-d70fbe5a2386",
+  "rate_limits": {
+   "limit_id": "codex",
+   "limit_name": null,
+   "primary": {
+    "used_percent": 2.0,
+    "window_minutes": 300,
+    "resets_at": 1795937871
+   },
+   "secondary": {
+    "used_percent": 24.0,
+    "window_minutes": 10080,
+    "resets_at": 1796402291
+   },
+   "credits": {
+    "has_credits": false,
+    "unlimited": false,
+    "balance": "0"
+   },
+   "individual_limit": null,
+   "spend_control_reached": null,
+   "plan_type": "plus",
+   "rate_limit_reached_type": null
+  },
+  "errors": []
+ },
+ {
+  "time": "2026-11-29T02:38:31",
+  "job": "s5j/R_mira_hands",
+  "name": "R_mira_hands",
+  "purpose": "sample 5 stage 2b",
+  "refs": [
+   "master.jpg",
+   "mira_B.png",
+   "M5_cu.png"
+  ],
+  "seconds": 298.5,
+  "tokens_used": 14007,
+  "success": true,
+  "images_generated": 1,
+  "returncode": 0,
+  "session": "01a22527-2fd7-7152-b0c6-be2314b4d2bc",
+  "rate_limits": {
+   "limit_id": "codex",
+   "limit_name": null,
+   "primary": {
+    "used_percent": 2.0,
+    "window_minutes": 300,
+    "resets_at": 1795937871
+   },
+   "secondary": {
+    "used_percent": 24.0,
+    "window_minutes": 10080,
+    "resets_at": 1796402291
+   },
+   "credits": {
+    "has_credits": false,
+    "unlimited": false,
+    "balance": "0"
+   },
+   "individual_limit": null,
+   "spend_control_reached": null,
+   "plan_type": "plus",
+   "rate_limit_reached_type": null
+  },
+  "errors": []
+ },
+ {
+  "time": "2026-11-29T02:38:42",
+  "job": "s5j/R_jax_hands",
+  "name": "R_jax_hands",
+  "purpose": "sample 5 stage 2b",
+  "refs": [
+   "master.jpg",
+   "jax_B.png",
+   "J5_cu.png"
+  ],
+  "seconds": 309.0,
+  "tokens_used": 13552,
+  "success": true,
+  "images_generated": 1,
+  "returncode": 0,
+  "session": "01a22527-2fce-7a90-85aa-ec3419bd847b",
+  "rate_limits": {
+   "limit_id": "codex",
+   "limit_name": null,
+   "primary": {
+    "used_percent": 3.0,
+    "window_minutes": 300,
+    "resets_at": 1795937871
+   },
+   "secondary": {
+    "used_percent": 25.0,
+    "window_minutes": 10080,
+    "resets_at": 1796402291
+   },
+   "credits": {
+    "has_credits": false,
+    "unlimited": false,
+    "balance": "0"
+   },
+   "individual_limit": null,
+   "spend_control_reached": null,
+   "plan_type": "plus",
+   "rate_limit_reached_type": null
+  },
+  "errors": []
+ },
+ {
+  "time": "2026-11-29T02:38:56",
+  "job": "s5j/JS_laugh1",
+  "name": "JS_laugh1",
+  "purpose": "sample 5 stage 2b",
+  "refs": [
+   "JS_cu.png"
+  ],
+  "seconds": 24.9,
+  "tokens_used": 9652,
+  "success": true,
+  "images_generated": 1,
+  "returncode": 0,
+  "session": "01a2252b-1c98-7e32-8cf0-5f852b75ed10",
+  "rate_limits": {
+   "limit_id": "codex",
+   "limit_name": null,
+   "primary": {
+    "used_percent": 4.0,
+    "window_minutes": 300,
+    "resets_at": 1795937871
+   },
+   "secondary": {
+    "used_percent": 25.0,
+    "window_minutes": 10080,
+    "resets_at": 1796402291
+   },
+   "credits": {
+    "has_credits": false,
+    "unlimited": false,
+    "balance": "0"
+   },
+   "individual_limit": null,
+   "spend_control_reached": null,
+   "plan_type": "plus",
+   "rate_limit_reached_type": null
+  },
+  "errors": []
+ },
+ {
+  "time": "2026-11-29T02:39:08",
+  "job": "s5j/R_baron_sleeves",
+  "name": "R_baron_sleeves",
+  "purpose": "sample 5 stage 2b",
+  "refs": [
+   "master.jpg",
+   "BS_sheet.png",
+   "BS_cu.png"
+  ],
+  "seconds": 41.2,
+  "tokens_used": 13938,
+  "success": true,
+  "images_generated": 1,
+  "returncode": 0,
+  "session": "01a2252b-0b5f-78d1-badf-f50f57a6ca45",
+  "rate_limits": {
+   "limit_id": "codex",
+   "limit_name": null,
+   "primary": {
+    "used_percent": 4.0,
+    "window_minutes": 300,
+    "resets_at": 1795937871
+   },
+   "secondary": {
+    "used_percent": 25.0,
+    "window_minutes": 10080,
+    "resets_at": 1796402292
+   },
+   "credits": {
+    "has_credits": false,
+    "unlimited": false,
+    "balance": "0"
+   },
+   "individual_limit": null,
+   "spend_control_reached": null,
+   "plan_type": "plus",
+   "rate_limit_reached_type": null
+  },
+  "errors": []
+ },
+ {
+  "time": "2026-11-29T02:39:12",
+  "job": "s5j/R_baron_hands",
+  "name": "R_baron_hands",
+  "purpose": "sample 5 stage 2b",
+  "refs": [
+   "master.jpg",
+   "BS_sheet.png",
+   "BS_cu.png"
+  ],
+  "seconds": 43.9,
+  "tokens_used": 15930,
+  "success": true,
+  "images_generated": 1,
+  "returncode": 0,
+  "session": "01a2252b-0ffa-7613-b444-cf943f94974d",
+  "rate_limits": {
+   "limit_id": "codex",
+   "limit_name": null,
+   "primary": {
+    "used_percent": 4.0,
+    "window_minutes": 300,
+    "resets_at": 1795937871
+   },
+   "secondary": {
+    "used_percent": 25.0,
+    "window_minutes": 10080,
+    "resets_at": 1796402291
+   },
+   "credits": {
+    "has_credits": false,
+    "unlimited": false,
+    "balance": "0"
+   },
+   "individual_limit": null,
+   "spend_control_reached": null,
+   "plan_type": "plus",
+   "rate_limit_reached_type": null
+  },
+  "errors": []
+ },
+ {
+  "time": "2026-11-29T02:39:14",
+  "job": "s5j/JS_laugh2",
+  "name": "JS_laugh2",
+  "purpose": "sample 5 stage 2b",
+  "refs": [
+   "JS_cu.png"
+  ],
+  "seconds": 32.3,
+  "tokens_used": 11128,
+  "success": true,
+  "images_generated": 1,
+  "returncode": 0,
+  "session": "01a2252b-44af-7af3-a760-e8376fc60d7f",
+  "rate_limits": {
+   "limit_id": "codex",
+   "limit_name": null,
+   "primary": {
+    "used_percent": 4.0,
+    "window_minutes": 300,
+    "resets_at": 1795937871
+   },
+   "secondary": {
+    "used_percent": 25.0,
+    "window_minutes": 10080,
+    "resets_at": 1796402291
+   },
+   "credits": {
+    "has_credits": false,
+    "unlimited": false,
+    "balance": "0"
+   },
+   "individual_limit": null,
+   "spend_control_reached": null,
+   "plan_type": "plus",
+   "rate_limit_reached_type": null
+  },
+  "errors": []
+ },
+ {
+  "time": "2026-11-29T02:39:32",
+  "job": "s5j/JS_laugh_out",
+  "name": "JS_laugh_out",
+  "purpose": "sample 5 stage 2b",
+  "refs": [
+   "JS_cu.png"
+  ],
+  "seconds": 35.7,
+  "tokens_used": 7784,
+  "success": true,
+  "images_generated": 1,
+  "returncode": 0,
+  "session": "01a2252b-7dae-7b33-85d0-21c0614c2b9d",
+  "rate_limits": {
+   "limit_id": "codex",
+   "limit_name": null,
+   "primary": {
+    "used_percent": 5.0,
+    "window_minutes": 300,
+    "resets_at": 1795937871
+   },
+   "secondary": {
+    "used_percent": 25.0,
+    "window_minutes": 10080,
+    "resets_at": 1796402291
+   },
+   "credits": {
+    "has_credits": false,
+    "unlimited": false,
+    "balance": "0"
+   },
+   "individual_limit": null,
+   "spend_control_reached": null,
+   "plan_type": "plus",
+   "rate_limit_reached_type": null
+  },
+  "errors": []
+ },
+ {
+  "time": "2026-11-29T02:39:43",
+  "job": "s5j/Jk_elbow_noarm",
+  "name": "Jk_elbow_noarm",
+  "purpose": "sample 5 stage 2b",
+  "refs": [
+   "Jk_elbow.png"
+  ],
+  "seconds": 34.5,
+  "tokens_used": 10345,
+  "success": true,
+  "images_generated": 1,
+  "returncode": 0,
+  "session": "01a2252b-ada7-7e60-9468-00ca7729ce29",
+  "rate_limits": {
+   "limit_id": "codex",
+   "limit_name": null,
+   "primary": {
+    "used_percent": 5.0,
+    "window_minutes": 300,
+    "resets_at": 1795937871
+   },
+   "secondary": {
+    "used_percent": 25.0,
+    "window_minutes": 10080,
+    "resets_at": 1796402291
+   },
+   "credits": {
+    "has_credits": false,
+    "unlimited": false,
+    "balance": "0"
+   },
+   "individual_limit": null,
+   "spend_control_reached": null,
+   "plan_type": "plus",
+   "rate_limit_reached_type": null
+  },
+  "errors": []
  }
 ]

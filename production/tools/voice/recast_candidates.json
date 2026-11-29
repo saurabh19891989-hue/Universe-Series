@@ -1,0 +1,30 @@
+{
+ "note": "Recast 29 Nov 2026 (owner: Baron sounds young -> old sailor; Mira too heavy -> softer). Candidate voices are written descriptions of OUR invented characters (no real person, no existing character), rendered once by Qwen3-TTS 1.7B VoiceDesign as a ~10 s casting clip, then cloned by Chatterbox-Turbo for every line. Kokoro stock candidates use a Kokoro-rendered casting clip instead. Seeds fixed.",
+ "casting_text": {
+  "BARON": "Hieronymus Karl Friedrich, Baron von Munchowzen. Hussar. Ambassador. Twice to the Moon, once on purpose. A postilion played this for me, long ago. A very cold night.",
+  "MIRA": "Someone should write down what's there before it's sold. A laser has measured every metre of this wall. I've read all of it, in my own time."
+ },
+ "candidates": {
+  "BARON_D1": {"engine": "qwen-design", "seed": 11, "desc": "A man in his late seventies, a weathered old sea captain: a deep, gravelly, slightly breathy old voice with a warm rasp. Grand and unhurried, a natural storyteller with a twinkle in his eye. Slow, rolling phrases."},
+  "BARON_D2": {"engine": "qwen-design", "seed": 12, "desc": "An elderly gentleman of about seventy-five, a retired cavalry officer who has told his tales a thousand times. A rich, rolling, slightly hoarse low voice, clearly aged and a little tremulous, theatrical but very warm, with a faint continental European accent."},
+  "BARON_D3": {"engine": "qwen-design", "seed": 13, "desc": "A very old man with a low, rumbling, husky voice, worn by sea wind and pipe smoke. Kindly and amused, unhurried, savouring every word, a little breath between phrases."},
+  "BARON_D4": {"engine": "qwen-design", "seed": 14, "desc": "A grand old showman in his seventies with a big, round but cracked old voice, audible age and gravel in it, booming softly, proud and lovable, speaking slowly like a sailor telling a tall tale by the fire."},
+  "BARON_D5": {"engine": "qwen-design", "seed": 15, "desc": "An old sailor of about eighty: a weather-beaten, gravelly, breathy baritone, gentle and warm, slow and deliberate, with quiet pride and humour in every line."},
+  "MIRA_D1": {"engine": "qwen-design", "seed": 21, "desc": "A woman in her early thirties with a soft, light, clear voice and a gentle Indian-English accent. Warm, intelligent and dryly amused; relaxed and natural, never stern or heavy."},
+  "MIRA_D2": {"engine": "qwen-design", "seed": 22, "desc": "A warm, bright, gentle female voice in her early thirties, light and airy, with an educated Indian-English accent. Softly spoken with a smile in it, crisp diction, quick wit."},
+  "MIRA_D3": {"engine": "qwen-design", "seed": 23, "desc": "A woman in her thirties with a light, smooth, mellow voice and a mild British-Indian accent. Calm, witty and quietly amused, speaking lightly and briskly."},
+  "MIRA_K1": {"engine": "kokoro", "voice": "bf_emma", "speed": 1.0, "lang": "en-gb"},
+  "MIRA_K2": {"engine": "kokoro", "voice": "hf_beta", "speed": 1.0, "lang": "en-us"},
+  "MIRA_K3": {"engine": "kokoro", "voice": "bf_isabella", "speed": 1.0, "lang": "en-gb"}
+ },
+ "test_lines": {
+  "BARON": [
+   {"id": "grand", "text": "Ochakov. The general wanted to count the guns inside the Turkish fortress. So I stood by our biggest cannon, and when it fired, I jumped on the ball.", "tags": "[happy]"},
+   {"id": "sincere", "text": "Young man, it is the only kind I make.", "tags": ""}
+  ],
+  "MIRA": [
+   {"id": "dry", "text": "It isn't late, Captain. It's blank.", "tags": "[sarcastic]"},
+   {"id": "soft", "text": "That's the first true thing you've said to me.", "tags": ""}
+  ]
+ }
+}

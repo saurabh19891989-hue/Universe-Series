@@ -574,3 +574,17 @@ Gemini API key is saved as a network secret on the Default environment
   `samples/e01/E01-sample6-proof-720p.mp4`. Then: timeline → score/mix (lighter chain on Mira)
   ‖ full build → independent frame-level QA → fixes → owner.
 - E03–E10 script work and the cast/set redraw stay parked until sample 6 is judged.
+- **Sample 6 stage A landed (29 Nov):** abruptness log of sample 5
+  (`samples/e01/sample5-abruptness-log.md`: 36 hard cuts, 27 one-frame pose swaps, 752
+  one-frame mouth swaps ignoring loudness, plate stutter in Part B, frozen 0:54). Toolkit
+  (`production/tools/toon/s6_smooth.py`): picture-made arm rigs (upper arm, forearm, 8 hands)
+  for Jax, Mira, Baron with eased arcs; mouths held ≥2 frames and sized to loudness; eased
+  brows/blinks; head moves from speech stress; blended plate frames; eased push-ins; the tale
+  drawn across the sky; laugh on drawn in-betweens. Proof
+  `samples/e01/E01-sample6-proof-720p.mp4` (27.7 s, before/after of two passages). Showrunner
+  checked a contact sheet and a 12 fps strip of one gesture: arm sweeps continuously, Mira's
+  quiet line uses small mouths; one blink frame shows blank white eyes (warp artefact — needs
+  a drawn half-closed eye). Not built yet: arm-less bodies for Mira, Noakes, Baron, suited Jax;
+  in-betweens for big pose changes; drawn cutaway transitions. Only 9 pictures used so far
+  (5-hour window 5%, weekly 25%). Proof sent to owner. Waiting for the recast voice stems to
+  start the timeline.
