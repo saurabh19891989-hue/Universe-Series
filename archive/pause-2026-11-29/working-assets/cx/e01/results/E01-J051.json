@@ -1,0 +1,10 @@
+{
+ "rc": 0,
+ "out": "{\"name\": \"e01-j051_jax_office_amused\", \"seconds\": 49.6, \"tokens_used\": 9921, \"success\": true, \"images_generated\": 1, \"errors\": []}\nrate_limits: {\"primary\": {\"used_percent\": 10.0, \"window_minutes\": 300, \"resets_at\": 1795815491}, \"secondary\": {\"used_percent\": 2.0, \"window_minutes\": 10080, \"resets_at\": 1796402291}}\n",
+ "name": "e01-j051_jax_office_amused",
+ "seconds": 49.6,
+ "tokens_used": 9921,
+ "success": true,
+ "images_generated": 1,
+ "errors": []
+}

@@ -1,0 +1,10 @@
+{
+ "rc": 0,
+ "out": "{\"name\": \"e01-j058_lucia_driving_from_behind\", \"seconds\": 55.0, \"tokens_used\": 14238, \"success\": true, \"images_generated\": 1, \"errors\": []}\nrate_limits: {\"primary\": {\"used_percent\": 51.0, \"window_minutes\": 300, \"resets_at\": 1795815491}, \"secondary\": {\"used_percent\": 8.0, \"window_minutes\": 10080, \"resets_at\": 1796402291}}\n",
+ "name": "e01-j058_lucia_driving_from_behind",
+ "seconds": 55.0,
+ "tokens_used": 14238,
+ "success": true,
+ "images_generated": 1,
+ "errors": []
+}

@@ -1,0 +1,10 @@
+{
+ "rc": 0,
+ "out": "{\"name\": \"e01-j022_stamp_seized_hit\", \"seconds\": 45.5, \"tokens_used\": 22383, \"success\": true, \"images_generated\": 1, \"errors\": []}\nrate_limits: {\"primary\": {\"used_percent\": 21.0, \"window_minutes\": 300, \"resets_at\": 1795815491}, \"secondary\": {\"used_percent\": 3.0, \"window_minutes\": 10080, \"resets_at\": 1796402291}}\n",
+ "name": "e01-j022_stamp_seized_hit",
+ "seconds": 45.5,
+ "tokens_used": 22383,
+ "success": true,
+ "images_generated": 1,
+ "errors": []
+}

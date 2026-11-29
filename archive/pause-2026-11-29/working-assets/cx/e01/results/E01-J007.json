@@ -1,0 +1,10 @@
+{
+ "rc": 0,
+ "out": "{\"name\": \"e01-j007_pip_fg_jax_bg\", \"seconds\": 48.4, \"tokens_used\": 14446, \"success\": true, \"images_generated\": 1, \"errors\": []}\nrate_limits: {\"primary\": {\"used_percent\": 46.0, \"window_minutes\": 300, \"resets_at\": 1795815492}, \"secondary\": {\"used_percent\": 7.0, \"window_minutes\": 10080, \"resets_at\": 1796402292}}\n",
+ "name": "e01-j007_pip_fg_jax_bg",
+ "seconds": 48.4,
+ "tokens_used": 14446,
+ "success": true,
+ "images_generated": 1,
+ "errors": []
+}

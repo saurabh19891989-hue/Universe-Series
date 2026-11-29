@@ -1,0 +1,10 @@
+{
+ "rc": 0,
+ "out": "{\"name\": \"e01-j002_bridge_wide_jax_back\", \"seconds\": 66.8, \"tokens_used\": 15982, \"success\": true, \"images_generated\": 1, \"errors\": []}\nrate_limits: {\"primary\": {\"used_percent\": 32.0, \"window_minutes\": 300, \"resets_at\": 1795815491}, \"secondary\": {\"used_percent\": 5.0, \"window_minutes\": 10080, \"resets_at\": 1796402291}}\n",
+ "name": "e01-j002_bridge_wide_jax_back",
+ "seconds": 66.8,
+ "tokens_used": 15982,
+ "success": true,
+ "images_generated": 1,
+ "errors": []
+}

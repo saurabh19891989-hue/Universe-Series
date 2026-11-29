@@ -1,0 +1,10 @@
+{
+ "rc": 0,
+ "out": "{\"name\": \"e01-j046_fingers_on_padlock\", \"seconds\": 73.2, \"tokens_used\": 15258, \"success\": true, \"images_generated\": 1, \"errors\": []}\nrate_limits: {\"primary\": {\"used_percent\": 9.0, \"window_minutes\": 300, \"resets_at\": 1795815491}, \"secondary\": {\"used_percent\": 1.0, \"window_minutes\": 10080, \"resets_at\": 1796402291}}\n",
+ "name": "e01-j046_fingers_on_padlock",
+ "seconds": 73.2,
+ "tokens_used": 15258,
+ "success": true,
+ "images_generated": 1,
+ "errors": []
+}

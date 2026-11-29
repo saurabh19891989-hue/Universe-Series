@@ -1,0 +1,10 @@
+{
+ "rc": 0,
+ "out": "{\"name\": \"e01-j044_mira_key_lanyard\", \"seconds\": 45.0, \"tokens_used\": 14607, \"success\": true, \"images_generated\": 1, \"errors\": []}\nrate_limits: {\"primary\": {\"used_percent\": 26.0, \"window_minutes\": 300, \"resets_at\": 1795815491}, \"secondary\": {\"used_percent\": 4.0, \"window_minutes\": 10080, \"resets_at\": 1796402291}}\n",
+ "name": "e01-j044_mira_key_lanyard",
+ "seconds": 45.0,
+ "tokens_used": 14607,
+ "success": true,
+ "images_generated": 1,
+ "errors": []
+}

@@ -1,0 +1,10 @@
+{
+ "rc": 0,
+ "out": "{\"name\": \"e01-j056_baron_arm_window\", \"seconds\": 43.3, \"tokens_used\": 27771, \"success\": true, \"images_generated\": 1, \"errors\": []}\nrate_limits: {\"primary\": {\"used_percent\": 47.0, \"window_minutes\": 300, \"resets_at\": 1795815492}, \"secondary\": {\"used_percent\": 7.0, \"window_minutes\": 10080, \"resets_at\": 1796402292}}\n",
+ "name": "e01-j056_baron_arm_window",
+ "seconds": 43.3,
+ "tokens_used": 27771,
+ "success": true,
+ "images_generated": 1,
+ "errors": []
+}

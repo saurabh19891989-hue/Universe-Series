@@ -1,0 +1,10 @@
+{
+ "rc": 0,
+ "out": "{\"name\": \"e01-j057_hands_on_wheel\", \"seconds\": 41.3, \"tokens_used\": 27398, \"success\": true, \"images_generated\": 1, \"errors\": []}\nrate_limits: {\"primary\": {\"used_percent\": 49.0, \"window_minutes\": 300, \"resets_at\": 1795815491}, \"secondary\": {\"used_percent\": 8.0, \"window_minutes\": 10080, \"resets_at\": 1796402291}}\n",
+ "name": "e01-j057_hands_on_wheel",
+ "seconds": 41.3,
+ "tokens_used": 27398,
+ "success": true,
+ "images_generated": 1,
+ "errors": []
+}

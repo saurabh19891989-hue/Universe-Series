@@ -1,0 +1,10 @@
+{
+ "rc": 0,
+ "out": "{\"name\": \"e01-j001_pip_lens_dark\", \"seconds\": 43.4, \"tokens_used\": 24346, \"success\": true, \"images_generated\": 1, \"errors\": []}\nrate_limits: {\"primary\": {\"used_percent\": 31.0, \"window_minutes\": 300, \"resets_at\": 1795815491}, \"secondary\": {\"used_percent\": 5.0, \"window_minutes\": 10080, \"resets_at\": 1796402291}}\n",
+ "name": "e01-j001_pip_lens_dark",
+ "seconds": 43.4,
+ "tokens_used": 24346,
+ "success": true,
+ "images_generated": 1,
+ "errors": []
+}

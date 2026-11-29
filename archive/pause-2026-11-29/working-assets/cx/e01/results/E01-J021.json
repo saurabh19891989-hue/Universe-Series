@@ -1,0 +1,10 @@
+{
+ "rc": 0,
+ "out": "{\"name\": \"e01-j021_mira_reflection_glass\", \"seconds\": 58.7, \"tokens_used\": 24562, \"success\": true, \"images_generated\": 1, \"errors\": []}\nrate_limits: {\"primary\": {\"used_percent\": 53.0, \"window_minutes\": 300, \"resets_at\": 1795815491}, \"secondary\": {\"used_percent\": 8.0, \"window_minutes\": 10080, \"resets_at\": 1796402291}}\n",
+ "name": "e01-j021_mira_reflection_glass",
+ "seconds": 58.7,
+ "tokens_used": 24562,
+ "success": true,
+ "images_generated": 1,
+ "errors": []
+}

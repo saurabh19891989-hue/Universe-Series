@@ -1,0 +1,10 @@
+{
+ "rc": 0,
+ "out": "{\"name\": \"e01-j027_bench_wide_jax\", \"seconds\": 61.7, \"tokens_used\": 15082, \"success\": true, \"images_generated\": 1, \"errors\": []}\nrate_limits: {\"primary\": {\"used_percent\": 89.0, \"window_minutes\": 300, \"resets_at\": 1795807550}, \"secondary\": {\"used_percent\": 98.0, \"window_minutes\": 10080, \"resets_at\": 1796232609}}\n",
+ "name": "e01-j027_bench_wide_jax",
+ "seconds": 61.7,
+ "tokens_used": 15082,
+ "success": true,
+ "images_generated": 1,
+ "errors": []
+}

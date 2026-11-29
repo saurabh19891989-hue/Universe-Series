@@ -1,0 +1,10 @@
+{
+ "rc": 1,
+ "out": "{\"name\": \"e01-j080_straw_rope\", \"seconds\": 16.2, \"tokens_used\": 13892, \"success\": false, \"images_generated\": 0, \"errors\": []}\nrate_limits: {\"primary\": {\"used_percent\": 64.0, \"window_minutes\": 300, \"resets_at\": 1795815491}, \"secondary\": {\"used_percent\": 10.0, \"window_minutes\": 10080, \"resets_at\": 1796402291}}\n",
+ "name": "e01-j080_straw_rope",
+ "seconds": 16.2,
+ "tokens_used": 13892,
+ "success": false,
+ "images_generated": 0,
+ "errors": []
+}

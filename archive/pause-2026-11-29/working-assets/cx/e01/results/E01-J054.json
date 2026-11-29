@@ -1,0 +1,10 @@
+{
+ "rc": 0,
+ "out": "{\"name\": \"e01-j054_rim_road_plate\", \"seconds\": 39.0, \"tokens_used\": 5891, \"success\": true, \"images_generated\": 1, \"errors\": []}\nrate_limits: {\"primary\": {\"used_percent\": 45.0, \"window_minutes\": 300, \"resets_at\": 1795815491}, \"secondary\": {\"used_percent\": 7.0, \"window_minutes\": 10080, \"resets_at\": 1796402291}}\n",
+ "name": "e01-j054_rim_road_plate",
+ "seconds": 39.0,
+ "tokens_used": 5891,
+ "success": true,
+ "images_generated": 1,
+ "errors": []
+}

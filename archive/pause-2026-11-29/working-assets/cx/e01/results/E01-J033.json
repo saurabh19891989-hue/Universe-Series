@@ -1,0 +1,10 @@
+{
+ "rc": 0,
+ "out": "{\"name\": \"e01-j033_card_on_bench\", \"seconds\": 38.5, \"tokens_used\": 11812, \"success\": true, \"images_generated\": 1, \"errors\": []}\nrate_limits: {\"primary\": {\"used_percent\": 99.0, \"window_minutes\": 300, \"resets_at\": 1795807550}, \"secondary\": {\"used_percent\": 99.0, \"window_minutes\": 10080, \"resets_at\": 1796232609}}\n",
+ "name": "e01-j033_card_on_bench",
+ "seconds": 38.5,
+ "tokens_used": 11812,
+ "success": true,
+ "images_generated": 1,
+ "errors": []
+}

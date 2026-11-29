@@ -1,0 +1,10 @@
+{
+ "rc": 0,
+ "out": "{\"name\": \"e01-j063_gloved_fist_knock\", \"seconds\": 36.5, \"tokens_used\": 10583, \"success\": true, \"images_generated\": 1, \"errors\": []}\nrate_limits: {\"primary\": {\"used_percent\": 58.0, \"window_minutes\": 300, \"resets_at\": 1795815491}, \"secondary\": {\"used_percent\": 9.0, \"window_minutes\": 10080, \"resets_at\": 1796402291}}\n",
+ "name": "e01-j063_gloved_fist_knock",
+ "seconds": 36.5,
+ "tokens_used": 10583,
+ "success": true,
+ "images_generated": 1,
+ "errors": []
+}
