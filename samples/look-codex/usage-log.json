@@ -14788,5 +14788,128 @@
    "rate_limit_reached_type": null
   },
   "errors": []
+ },
+ {
+  "time": "2026-11-29T08:10:17",
+  "job": "s5j/M7_back",
+  "name": "M7_back",
+  "purpose": "sample 5 stage 2b",
+  "refs": [
+   "master.jpg",
+   "mira_B.png",
+   "M5_cu.png"
+  ],
+  "seconds": 47.8,
+  "tokens_used": 13606,
+  "success": true,
+  "images_generated": 1,
+  "returncode": 0,
+  "session": "01a2265a-273c-7ff0-96a6-144796051bb3",
+  "rate_limits": {
+   "limit_id": "codex",
+   "limit_name": null,
+   "primary": {
+    "used_percent": 1.0,
+    "window_minutes": 300,
+    "resets_at": 1795957788
+   },
+   "secondary": {
+    "used_percent": 32.0,
+    "window_minutes": 10080,
+    "resets_at": 1796402291
+   },
+   "credits": {
+    "has_credits": false,
+    "unlimited": false,
+    "balance": "0"
+   },
+   "individual_limit": null,
+   "spend_control_reached": null,
+   "plan_type": "plus",
+   "rate_limit_reached_type": null
+  },
+  "errors": []
+ },
+ {
+  "time": "2026-11-29T08:10:23",
+  "job": "s5j/J7_back",
+  "name": "J7_back",
+  "purpose": "sample 5 stage 2b",
+  "refs": [
+   "master.jpg",
+   "jax_B.png",
+   "J5_cu.png"
+  ],
+  "seconds": 52.9,
+  "tokens_used": 12308,
+  "success": true,
+  "images_generated": 1,
+  "returncode": 0,
+  "session": "01a2265a-2758-7fc3-83c0-5b3dfef6c02d",
+  "rate_limits": {
+   "limit_id": "codex",
+   "limit_name": null,
+   "primary": {
+    "used_percent": 1.0,
+    "window_minutes": 300,
+    "resets_at": 1795957788
+   },
+   "secondary": {
+    "used_percent": 32.0,
+    "window_minutes": 10080,
+    "resets_at": 1796402291
+   },
+   "credits": {
+    "has_credits": false,
+    "unlimited": false,
+    "balance": "0"
+   },
+   "individual_limit": null,
+   "spend_control_reached": null,
+   "plan_type": "plus",
+   "rate_limit_reached_type": null
+  },
+  "errors": []
+ },
+ {
+  "time": "2026-11-29T08:10:43",
+  "job": "s5j/J7_stroll",
+  "name": "J7_stroll",
+  "purpose": "sample 5 stage 2b",
+  "refs": [
+   "master.jpg",
+   "jax_B.png",
+   "J5_cu.png"
+  ],
+  "seconds": 72.8,
+  "tokens_used": 17102,
+  "success": true,
+  "images_generated": 1,
+  "returncode": 0,
+  "session": "01a2265a-273d-7820-b019-60fa42e11f5e",
+  "rate_limits": {
+   "limit_id": "codex",
+   "limit_name": null,
+   "primary": {
+    "used_percent": 2.0,
+    "window_minutes": 300,
+    "resets_at": 1795957788
+   },
+   "secondary": {
+    "used_percent": 32.0,
+    "window_minutes": 10080,
+    "resets_at": 1796402291
+   },
+   "credits": {
+    "has_credits": false,
+    "unlimited": false,
+    "balance": "0"
+   },
+   "individual_limit": null,
+   "spend_control_reached": null,
+   "plan_type": "plus",
+   "rate_limit_reached_type": null
+  },
+  "errors": []
  }
 ]

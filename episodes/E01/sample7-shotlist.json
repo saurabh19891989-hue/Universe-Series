@@ -1,0 +1,219 @@
+{
+ "name": "E01-sample7",
+ "episode": "E01",
+ "mix_version": 3,
+ "duration_s": 35.0,
+ "note": "SAMPLE 7: continuous E01 scene 3 opening (v5 script, recast stems). Built by production/tools/toon/s7.py.",
+ "dialogue": [
+  {
+   "id": "E01v5_S03_L01_MIRA",
+   "start_s": 1.0,
+   "dur": 0.504,
+   "text": "Next.",
+   "src": "/tmp/claude-0/-home-user-Universe-Series/3757f133-43aa-510b-bfaf-b45b089ed136/scratchpad/s6/dialogue/E01v5_S03_L01_MIRA.wav"
+  },
+  {
+   "id": "E01v5_S03_L02_JAX",
+   "start_s": 3.75,
+   "dur": 1.099,
+   "text": "There's no one else here.",
+   "src": "/tmp/claude-0/-home-user-Universe-Series/3757f133-43aa-510b-bfaf-b45b089ed136/scratchpad/s6/dialogue/E01v5_S03_L02_JAX.wav"
+  },
+  {
+   "id": "E01v5_S03_L03_MIRA",
+   "start_s": 5.25,
+   "dur": 1.348,
+   "text": "It's procedure. Next.",
+   "src": "/tmp/claude-0/-home-user-Universe-Series/3757f133-43aa-510b-bfaf-b45b089ed136/scratchpad/s6/dialogue/E01v5_S03_L03_MIRA.wav"
+  },
+  {
+   "id": "E01v5_S03_L04_MIRA",
+   "start_s": 6.9,
+   "dur": 3.498,
+   "text": "Parcel, one. Sealed. Seized at fourteen-nineteen.",
+   "src": "/tmp/claude-0/-home-user-Universe-Series/3757f133-43aa-510b-bfaf-b45b089ed136/scratchpad/s6/dialogue/E01v5_S03_L04_MIRA.wav"
+  },
+  {
+   "id": "E01v5_S03_L05_JAX",
+   "start_s": 10.75,
+   "dur": 1.72,
+   "text": "Here's my situation. My aunt\u2014",
+   "src": "/tmp/claude-0/-home-user-Universe-Series/3757f133-43aa-510b-bfaf-b45b089ed136/scratchpad/s6/dialogue/E01v5_S03_L05_JAX.wav"
+  },
+  {
+   "id": "E01v5_S03_L06_MIRA",
+   "start_s": 12.85,
+   "dur": 0.953,
+   "text": "You don't have an aunt.",
+   "src": "/tmp/claude-0/-home-user-Universe-Series/3757f133-43aa-510b-bfaf-b45b089ed136/scratchpad/s6/dialogue/E01v5_S03_L06_MIRA.wav"
+  },
+  {
+   "id": "E01v5_S03_L07_JAX",
+   "start_s": 14.2,
+   "dur": 0.847,
+   "text": "You don't know that.",
+   "src": "/tmp/claude-0/-home-user-Universe-Series/3757f133-43aa-510b-bfaf-b45b089ed136/scratchpad/s6/dialogue/E01v5_S03_L07_JAX.wav"
+  },
+  {
+   "id": "E01v5_S03_L08_MIRA",
+   "start_s": 16.15,
+   "dur": 2.278,
+   "text": "Your form says next of kin: none.",
+   "src": "/tmp/claude-0/-home-user-Universe-Series/3757f133-43aa-510b-bfaf-b45b089ed136/scratchpad/s6/dialogue/E01v5_S03_L08_MIRA.wav"
+  },
+  {
+   "id": "E01v5_S03_L09_JAX",
+   "start_s": 19.7,
+   "dur": 4.219,
+   "text": "She's very distant. Look. There's the Lunar Courier Exemption. Section twelve.",
+   "src": "/tmp/claude-0/-home-user-Universe-Series/3757f133-43aa-510b-bfaf-b45b089ed136/scratchpad/s6/dialogue/E01v5_S03_L09_JAX.wav"
+  },
+  {
+   "id": "E01v5_S03_L10_MIRA",
+   "start_s": 24.95,
+   "dur": 1.312,
+   "text": "There are nine sections.",
+   "src": "/tmp/claude-0/-home-user-Universe-Series/3757f133-43aa-510b-bfaf-b45b089ed136/scratchpad/s6/dialogue/E01v5_S03_L10_MIRA.wav"
+  },
+  {
+   "id": "E01v5_S03_L11_JAX",
+   "start_s": 27.0,
+   "dur": 1.642,
+   "text": "Which is why twelve is so exclusive.",
+   "src": "/tmp/claude-0/-home-user-Universe-Series/3757f133-43aa-510b-bfaf-b45b089ed136/scratchpad/s6/dialogue/E01v5_S03_L11_JAX.wav"
+  }
+ ],
+ "shots": [
+  {
+   "id": "S1",
+   "kind": "wide",
+   "who": "M",
+   "start_s": 0.0,
+   "end_s": 3.2
+  },
+  {
+   "id": "S2",
+   "kind": "track",
+   "who": "J",
+   "start_s": 3.2,
+   "end_s": 9.6
+  },
+  {
+   "id": "S3",
+   "kind": "ots",
+   "who": "M",
+   "start_s": 9.6,
+   "end_s": 14.0
+  },
+  {
+   "id": "S4",
+   "kind": "cu",
+   "who": "J",
+   "start_s": 14.0,
+   "end_s": 15.85
+  },
+  {
+   "id": "S5",
+   "kind": "cu",
+   "who": "M",
+   "start_s": 15.85,
+   "end_s": 19.55
+  },
+  {
+   "id": "S6",
+   "kind": "cu",
+   "who": "J",
+   "start_s": 19.55,
+   "end_s": 24.8
+  },
+  {
+   "id": "S7",
+   "kind": "cu",
+   "who": "M",
+   "start_s": 24.8,
+   "end_s": 26.85
+  },
+  {
+   "id": "S8",
+   "kind": "cu",
+   "who": "J",
+   "start_s": 26.85,
+   "end_s": 29.1
+  },
+  {
+   "id": "S9",
+   "kind": "cu",
+   "who": "M",
+   "start_s": 29.1,
+   "end_s": 35.0
+  }
+ ],
+ "cuts_s": [
+  3.2,
+  9.6,
+  14.0,
+  15.85,
+  19.55,
+  24.8,
+  26.85,
+  29.1
+ ],
+ "gesture_beats": [
+  {
+   "shot": "S5",
+   "at_s": 15.85,
+   "what": "Mira lifts the form",
+   "dur_s": 1.1
+  },
+  {
+   "shot": "S5",
+   "at_s": 17.2,
+   "what": "Mira taps the form",
+   "dur_s": 0.42
+  },
+  {
+   "shot": "S5",
+   "at_s": 17.75,
+   "what": "Mira taps the form",
+   "dur_s": 0.5
+  },
+  {
+   "shot": "S6",
+   "at_s": 19.75,
+   "what": "Jax open-palm plea",
+   "dur_s": 0.55
+  },
+  {
+   "shot": "S6",
+   "at_s": 22.75,
+   "what": "Jax open-palm plea",
+   "dur_s": 0.4
+  },
+  {
+   "shot": "S6",
+   "at_s": 23.35,
+   "what": "Jax open-palm plea",
+   "dur_s": 0.4
+  },
+  {
+   "shot": "S6",
+   "at_s": 24.0,
+   "what": "Jax open-palm plea",
+   "dur_s": 0.6
+  }
+ ],
+ "buttons": [
+  {
+   "what": "Mira's almost-smile",
+   "at_s": 30.0
+  },
+  {
+   "what": "Jax stops at the counter",
+   "at_s": 8.7
+  }
+ ],
+ "loudness": {
+  "integrated": -16.0,
+  "true_peak_ceiling": -2.0
+ }
+}

@@ -720,3 +720,11 @@ Gemini API key is saved as a network secret on the Default environment
   hair, braid, earrings), gestures on ones with drawn in-betweens plus interpolation, eased
   eyes and brows, camera life and cuts on movement, motion blur. Up to 250 Codex pictures.
   Then: mix by the music builder, independent frame-level QA, fixes, owner.
+- **Sample 7 first pass (not sent to owner):** 35 s continuous scene built in ~25 minutes with
+  3 pictures; only part of the finesse brief done (one blended mouth in-between per change —
+  some smudgy; body follows the head and breathes; eased push-ins; blur on the walk and one
+  arm). Not built: gestures on ones (still on twos, spikes at Mira's tap and Jax's plea), hair
+  and collar secondary motion, eased saccades, cuts on movement, a visible walk. Builder's own
+  checks incomplete. Sent back with no time box: rigid arm pieces cut from the character's own
+  drawings animated on every frame, secondary motion regions, clean mouth in-betweens,
+  listener acting, proper walk-up, blur on all fast moves, full frame-level self-check.
