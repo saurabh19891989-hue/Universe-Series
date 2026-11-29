@@ -33,29 +33,56 @@ LN = {1: L(1, 1.6, True), 2: L(2, 6.25), 3: L(3, 7.7, True), 4: L(4, 9.35, True)
 for k_, l_ in LN.items():
     l_["track"] = T.track(l_, "J" if k_ in JAXN else "M")
     if k_ in JAXN: l_["track"] = ["X" if v in ("B", "G") else v for v in l_["track"]]
+MIDS = {frozenset(("X", "C")): "XC", frozenset(("A", "C")): "XC", frozenset(("C", "D")): "CD", frozenset(("D", "E")): "DE",
+        frozenset(("E", "X")): "XC", frozenset(("X", "D")): "XC", frozenset(("X", "E")): "XC", frozenset(("A", "E")): "XC", frozenset(("A", "D")): "XC",
+        frozenset(("X", "G")): "XG", frozenset(("A", "G")): "XG", frozenset(("G", "C")): "GC", frozenset(("G", "E")): "GC", frozenset(("G", "D")): "GC",
+        frozenset(("H", "C")): "HC", frozenset(("H", "D")): "HC", frozenset(("H", "E")): "HC", frozenset(("B", "C")): "BC", frozenset(("B", "D")): "BC", frozenset(("B", "E")): "BC"}
+def add_mids(tr):
+    """one drawn half-way frame on each shape change; closures (A) still hit on the frame they are due"""
+    out = tr[:]; n = len(tr)
+    for i in range(1, n):
+        a, b = tr[i - 1], tr[i]
+        if a == b or b == "A": continue
+        mid = MIDS.get(frozenset((a, b)))
+        if not mid: continue
+        runb = 1
+        while i + runb < n and tr[i + runb] == b: runb += 1
+        runa = 1
+        while i - 1 - runa >= 0 and tr[i - 1 - runa] == a: runa += 1
+        if runb >= 3: out[i] = mid
+        elif runa >= 3 and a != "A": out[i - 1] = mid
+    return out
+for l_ in LN.values(): l_["track"] = add_mids(l_["track"])
 WHO = {n: ("J" if n in JAXN else "M") for n in LN}
 LINES = list(LN.values()); T.LINES[:] = LINES
 # piece channels: q = 1 out of shot (down inside the body) .. 0 in the drawn pose; rot = degrees about the pivot
 SHOTS = [
- dict(id="S1", kind="wide", k="M", t0=0.0, t1=3.4, eyes=[(0, "down"), (2.35, "Dhalf"), (2.45, "hleft"), (2.53, "open")], blinks=[1.05],
-      pieces={"form_A": dict(pivot=(430, 1000), dir=(0, 1), keys={"q": [[0, 1], [0.75, 0.45, "io", 0.55], [1.25, 0.62, "io", 0.3], [1.55, 0.5, "io", 0.3], [2.4, 1.0, "io", 0.55]]})}),
+ dict(id="S1", kind="wide", k="M", t0=0.0, t1=3.4,
+      eyes=[(0, "down"), (1.45, "hdown"), (1.53, "open"), (2.9, "hleft"), (2.98, "left")], blinks=[2.15],
+      turn=[[0, 0], [2.85, 0], [3.4, -4.0, "io", 0.55]],
+      shake=(0.62, 0.35),
+      pieces={"stamp_A": dict(pivot=(430, 1000), dir=(0, 1), shiftx=110, lift=-70, keys={"q": [[0, 0]], "dy": [[0, 0], [0.42, -22, "io", 0.3], [0.58, 300, "in", 0.16], [0.95, 300], [1.1, 700, "in", 0.15]]}),
+              "page_A": dict(pivot=(1250, 1000), dir=(0, 1), keys={"q": [[0.85, 1], [1.4, 0, "out", 0.55], [1.62, 0], [2.3, 1, "in", 0.68]], "rot": [[1.4, 0], [1.6, -6, "io", 0.2]]})}),
  dict(id="S2a", kind="walk", k="J", t0=3.4, t1=6.0, eyes=[(0, "open")], blinks=[], pieces={}),
  dict(id="S2b", kind="track", k="J", t0=6.0, t1=11.4, eyes=[(6.0, "hright"), (6.08, "right"), (6.7, "hright"), (6.78, "open"), (6.95, "hleft"), (7.03, "left"), (7.7, "hleft"), (7.78, "open")],
       blinks=[8.5, 10.2], pieces={}),
- dict(id="S3", kind="ots", k="M", t0=11.4, t1=16.2, eyes=[(11.4, "down"), (12.9, "Dhalf"), (12.98, "hdown"), (13.06, "open")], blinks=[12.55, 14.95], pieces={}),
- dict(id="S4", kind="cu", k="J", t0=16.2, t1=18.1, eyes=[(16.2, "open"), (16.32, "wider_h"), (16.4, "wider"), (17.2, "wider_h"), (17.28, "hleft"), (17.36, "left")], blinks=[], pieces={}),
+ dict(id="S3", kind="ots", k="M", t0=11.4, t1=16.2, eyes=[(11.4, "down"), (12.9, "Dhalf"), (12.98, "hdown"), (13.06, "open"), (15.85, "hdown"), (15.93, "down")], blinks=[12.55, 14.95],
+      pieces={"form_A": dict(pivot=(430, 1000), dir=(0, 1), keys={"q": [[15.75, 1], [16.2, 0.72, "in", 0.45]]})}),
+ dict(id="S4", kind="cu", k="J", t0=16.2, t1=18.1, eyes=[(16.2, "open"), (16.32, "wider_h"), (16.4, "wider"), (17.2, "wider_h"), (17.28, "hleft"), (17.36, "left"), (17.6, "hdown"), (17.68, "down")], blinks=[], pieces={}),
  dict(id="S5", kind="cu", k="M", t0=18.1, t1=21.9, eyes=[(18.1, "open")], blinks=[21.05],
-      pieces={"form_A": dict(pivot=(430, 1000), dir=(0, 1), keys={"q": [[18.1, 1], [19.2, -0.04, "io", 1.1], [19.45, 0, "io", 0.25]], "rot": [[0, 0]]}),
-              "tap_A": dict(pivot=(900, 980), dir=(0.55, 1), keys={"q": [[19.2, 1], [20.0, -0.04, "io", 0.8], [20.2, 0, "io", 0.2], [20.9, 0], [21.75, 1, "io", 0.85]],
+      pieces={"form_A": dict(pivot=(430, 1000), dir=(0, 1), keys={"q": [[18.1, 0.55], [18.95, -0.04, "out", 0.85], [19.2, 0, "io", 0.25]], "rot": [[0, 0]]}),
+              "tap_A": dict(pivot=(900, 980), dir=(0.55, 1), keys={"q": [[19.2, 1], [20.0, -0.04, "out", 0.8], [20.2, 0, "io", 0.2], [20.9, 0], [21.75, 1, "in", 0.85]],
                                                                    "rot": [[20.0, 0], [20.2, 2.6, "io", 0.2], [20.38, -0.3, "io", 0.18], [20.6, 2.6, "io", 0.22], [20.8, -0.3, "io", 0.2], [20.9, 0, "io", 0.1]]})}),
- dict(id="S6", kind="cu", k="J", t0=21.9, t1=27.2, eyes=[(21.9, "open")], blinks=[], pieces={
-      "plea_L": dict(pivot=(650, 1010), dir=(-0.2, 1), lift=-90, keys={"q": [[22.1, 1], [22.95, -0.04, "io", 0.85], [23.2, 0, "io", 0.25], [26.3, 0], [27.15, 1, "io", 0.85]],
+ dict(id="S6", kind="cu", k="J", t0=21.9, t1=27.2, eyes=[(21.9, "down"), (22.05, "hdown"), (22.13, "open")], blinks=[],
+      bodydy=[[21.9, 0], [22.15, 6, "io", 0.25], [22.6, -2, "io", 0.45], [22.9, 0, "io", 0.3], [25.95, 0], [26.2, 4, "io", 0.25], [26.6, 0, "io", 0.4]],
+      pieces={
+      "plea_L": dict(pivot=(650, 1010), dir=(-0.2, 1), lift=-90, keys={"q": [[22.0, 1], [22.95, -0.04, "out", 0.95], [23.2, 0, "io", 0.25], [26.05, 0], [27.0, 1, "in", 0.95]],
                                                           "rot": [[24.9, 0], [25.35, -7.6, "io", 0.45], [25.5, -7, "io", 0.15], [26.0, 0, "io", 0.5]]}),
-      "plea_R": dict(pivot=(1250, 1010), dir=(0.2, 1), lift=-90, keys={"q": [[22.18, 1], [23.03, -0.04, "io", 0.85], [23.28, 0, "io", 0.25], [26.33, 0], [27.18, 1, "io", 0.85]],
+      "plea_R": dict(pivot=(1250, 1010), dir=(0.2, 1), lift=-90, keys={"q": [[22.06, 1], [23.01, -0.04, "out", 0.95], [23.26, 0, "io", 0.25], [26.1, 0], [27.05, 1, "in", 0.95]],
                                                           "rot": [[24.98, 0], [25.43, 7.6, "io", 0.45], [25.58, 7, "io", 0.15], [26.08, 0, "io", 0.5]]})}),
- dict(id="S7", kind="cu", k="M", t0=27.2, t1=29.2, eyes=[(27.2, "open")], blinks=[28.85], pieces={}),
+ dict(id="S7", kind="cu", k="M", t0=27.2, t1=29.2, eyes=[(27.2, "down"), (27.28, "hdown"), (27.36, "open")], blinks=[28.85], pieces={}),
  dict(id="S8", kind="cu", k="J", t0=29.2, t1=31.5, eyes=[(29.2, "open"), (29.3, "hdown"), (29.38, "down"), (30.3, "hdown"), (30.38, "open")], blinks=[], pieces={},
-      lean=[[29.2, 0], [29.6, 1, "back", 0.4], [31.2, 1], [31.5, 0.7, "io", 0.3]]),
+      lean=[[29.2, 0.35], [29.6, 1, "back", 0.4], [31.2, 1], [31.5, 0.7, "io", 0.3]]),
  dict(id="S9", kind="cu", k="M", t0=31.5, t1=37.5, eyes=[(31.5, "open"), (32.6, "e34"), (35.0, "Dhalf"), (35.08, "down")], blinks=[32.2, 36.0], pieces={}, smile=(32.4, 34.2)),
 ]
 DUR = 37.5
@@ -106,6 +133,15 @@ def blink_frame(sh, t):
         f = int(round((t - bt) * FPS))
         if 0 <= f < 6 and bt + 0.26 <= sh["t1"] - 0.2: return f
     return -1
+GAZE_DIR = {"left": (-1, 0), "right": (1, 0), "down": (0, 1), "up": (0, -1), "open": (0, 0), "wider": (0, 0), "e34": (0, 0)}
+def eye_overshoot(sh, t):
+    """1-2 frames of overshoot past a new gaze target, then settle (base px offset of the eye content)"""
+    for at, st in sh["eyes"]:
+        f = int(round((t - at) * FPS))
+        if st in GAZE_DIR and 0 <= f < 3 and at > sh["t0"] + 0.01:
+            dx, dy = GAZE_DIR[st]; k = [3.5, 1.5, 0.0][f]
+            return dx * k, dy * k
+    return 0.0, 0.0
 def eye_state(sh, t):
     st = sh["eyes"][0][1]
     for at, s in sh["eyes"]:
@@ -121,6 +157,9 @@ def face_canvas(k, t, sh):
     img = B.pic(T.BASE[k]).copy()
     own = sh["k"] == k
     img = T.eye_patch(img, k, eye_state(sh, t) if own else "open")
+    if own:
+        ox, oy = eye_overshoot(sh, t)
+        if ox or oy: img = eye_shift(img, k, ox, oy)
     m = T.mouth(fsh, t)
     jaw = T.jaw_at(fsh, t)
     img = T.jaw_warp(img, k, jaw)
@@ -132,6 +171,14 @@ def face_canvas(k, t, sh):
     if f >= 0: lift += [0.5, 1.0, 1.5, 1.5, 1.0, 0.5][f]
     if abs(lift) > 0.05: img = brow_warp(img, k, lift)
     return img
+def eye_shift(img, k, ox, oy):
+    """move only what is inside the eye openings by a few px (the overshoot); lids/brows stay"""
+    msk = T._EP[next(kk for kk in T._EP if kk[0] == k)][0]
+    M = np.float64([[1, 0, ox], [0, 1, oy]])
+    sh_ = cv2.warpAffine(img, M, (img.shape[1], img.shape[0]), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
+    m = cv2.erode((msk[..., 0] > 0.6).astype(np.uint8), np.ones((9, 9), np.uint8)).astype(np.float32)
+    m = cv2.GaussianBlur(m, (0, 0), 3)[..., None]
+    return img * (1 - m) + sh_ * m
 _BW = {}
 def brow_warp(img, k, lift):
     if k not in _BW:
@@ -187,13 +234,13 @@ def piece_img(name):
         rgb = a[..., [2, 1, 0]] * a[..., 3:4]; _PI[name] = np.dstack([rgb, a[..., 3]])
     return _PI[name]
 def piece_layer(name, spec, t, shape):
-    ch = Channels(spec["keys"], {"q": 0.0, "rot": 0.0})
-    q, rot = ch("q", t), ch("rot", t)
+    ch = Channels(spec["keys"], {"q": 0.0, "rot": 0.0, "dy": 0.0})
+    q, rot, pdy = ch("q", t), ch("rot", t), ch("dy", t)
     if q > 0.995: return None   # q < 0 = a little past the drawn pose (overshoot), then settles
     dx, dy = spec["dir"]; dist = 620.0 * q
     px, py = spec["pivot"]
     R = cv2.getRotationMatrix2D((float(px), float(py)), -(rot + 22.0 * q * (1 if dx >= 0 else -1)), 1.0)
-    R[0, 2] += dx * dist; R[1, 2] += dy * dist + spec.get("lift", 0.0)
+    R[0, 2] += dx * dist + spec.get("shiftx", 0.0); R[1, 2] += dy * dist + spec.get("lift", 0.0) + pdy
     return cv2.warpAffine(piece_img(name), R, (shape[1], shape[0]), flags=cv2.INTER_LINEAR, borderValue=(0, 0, 0, 0))
 def character(sh, t, k=None):
     k = k or sh["k"]
@@ -221,7 +268,20 @@ def masks(k, shape):
         face = np.zeros(shape[:2], np.float32); cv2.fillPoly(face, [np.array(l["oval"], np.int32)], 1.0)
         face = cv2.GaussianBlur(cv2.dilate(face, np.ones((25, 25), np.uint8)), (0, 0), 8)
         hair = np.clip(head - face, 0, 1)
-        _HM[k] = (np.minimum(head, face)[..., None], hair[..., None])
+        fh_ = oy.max() - oy.min(); chy = l["chin"][1]; ncx = l["chin"][0]
+        # collar/hood (+ strap top for Jax): a band under the chin around the neck
+        col_ = np.zeros(shape[:2], np.float32)
+        cv2.ellipse(col_, (int(ncx), int(chy + 0.45 * fh_)), (int(0.95 * fh_), int(0.42 * fh_)), 0, 0, 360, 1.0, -1)
+        col_ = np.clip(cv2.GaussianBlur(col_, (0, 0), 14) - head, 0, 1)
+        # Mira's braid: dark hair pixels below the chin on her right (screen-left) side
+        br = np.zeros(shape[:2], np.float32)
+        if k == "M":
+            b = B.pic(T.BASE[k])[..., :3]; lum = b.mean(2)
+            dark = ((lum < 0.32) & (b[..., 0] > b[..., 2])).astype(np.uint8)
+            reg = np.zeros(shape[:2], np.uint8); reg[int(chy - 0.1 * fh_):, int(ox.min() - 0.5 * fh_):int(ncx + 0.05 * fh_)] = 1
+            br = cv2.GaussianBlur(cv2.morphologyEx(dark * reg, cv2.MORPH_CLOSE, np.ones((15, 15), np.uint8)).astype(np.float32), (0, 0), 6)
+            br = np.clip(br - head, 0, 1); col_ = np.clip(col_ - br, 0, 1)
+        _HM[k] = (np.minimum(head, face)[..., None], hair[..., None], col_[..., None], br[..., None])
     return _HM[k]
 def tilt_fn(k, seed):
     return lambda tt: 0.55 * math.sin(tt * 2 * math.pi / 5.3 + seed) + SM.stress_nod(lambda x: env_k(x, k), tt, 1.5)
@@ -242,7 +302,8 @@ def place_char(img, k, t, x, y, scale, seed, sh, bob=0.0, sway=0.0, lean=0.0, ex
         R = np.array([[cs * s, -sn * s * sy, 0], [sn * s, cs * s * sy, 0]], np.float64)
         R[:, 2] = np.array([x + sway + ex, y + bob + ey]) - R[:, :2] @ np.array(c)
         return R
-    Mb = Mfor(tb, 1 + breath, ws, shoulder * 0.5)
+    bdy = Channels({"d": sh["bodydy"]}, {"d": 0})("d", t) if sh.get("bodydy") and sh["k"] == k else 0.0
+    Mb = Mfor(tb, 1 + breath, ws, shoulder * 0.5 + bdy)
     body = cv2.warpAffine(img, Mb, (W, H), flags=cv2.INTER_LINEAR, borderValue=(0, 0, 0, 0))
     npt = Mb @ np.array([neck[0], neck[1], 1.0])
     def Mh_at(tt, over=1.0):
@@ -253,12 +314,25 @@ def place_char(img, k, t, x, y, scale, seed, sh, bob=0.0, sway=0.0, lean=0.0, ex
     # hair: the head's motion 0.1 s late with 20% overshoot (spring lag)
     th_now, th_lag = tf(t), tf(t - 0.1)
     Mhair = Mh_at(t - 0.1, 1.2) if abs(th_now - th_lag) > 1e-3 else Mh
-    fm, hm = masks(k, img.shape)
+    fm, hm, cm, bm = masks(k, img.shape)
     sw = 9.0 * (tf(t - 0.12) - tf(t)) + 3.0 * math.sin(t * 2 * math.pi / 2.3)    # earring swing
     face_src = earrings(img, k, sw) if k == "M" else img
     hair = cv2.warpAffine(img * hm, Mhair, (W, H), flags=cv2.INTER_LINEAR, borderValue=(0, 0, 0, 0))
     face = cv2.warpAffine(face_src * fm, Mh, (W, H), flags=cv2.INTER_LINEAR, borderValue=(0, 0, 0, 0))
-    out = body * (1 - hair[..., 3:4]) + hair
+    out = body
+    # braid: lags the BODY's sway/shift by 0.2 s with 30% overshoot
+    if bm.max() > 0:
+        def Mb_at(tt):
+            tbb = 0.4 * tf(tt - 0.15) + 0.35 * math.sin(tt * 2 * math.pi / 7.1 + seed * 2) + lean + 0.4 * extra_tilt
+            return Mfor(tbb, 1 + 0.006 * math.sin(tt * 2 * math.pi / 3.6 + seed), weight_shift(tt, k), -3.0 * pre_breath(tt, k))
+        Mb_lag = Mb_at(t - 0.2); Mbr = Mb + 1.3 * (Mb_lag - Mb)
+        braid = cv2.warpAffine(img * bm, Mbr, (W, H), flags=cv2.INTER_LINEAR, borderValue=(0, 0, 0, 0))
+        out = out * (1 - braid[..., 3:4]) + braid
+    # collar/hood: between body and head, following the head 0.12 s late at half strength
+    Mcol = Mb + 0.5 * (Mh_at(t - 0.12) - Mb)
+    colr = cv2.warpAffine(img * cm, Mcol, (W, H), flags=cv2.INTER_LINEAR, borderValue=(0, 0, 0, 0))
+    out = out * (1 - colr[..., 3:4]) + colr
+    out = out * (1 - hair[..., 3:4]) + hair
     return out * (1 - face[..., 3:4]) + face
 
 # ---------------------------------------------------------------- shots
@@ -288,30 +362,56 @@ def knee_parts():
         _KN["body"] = load(f"{CX}/J7_knee_noarms.png"); _KN["L"] = load(PC["walk"]["L"]["file"]); _KN["R"] = load(PC["walk"]["R"]["file"])
         h, w = _KN["body"].shape[:2]; yy, xx = np.mgrid[0:h, 0:w].astype(np.float32); _KN["xy"] = (xx, yy)
     return _KN
+ARMJ = {"L": dict(sh=(695, 335), el=(548, 645), amp=17), "R": dict(sh=(948, 385), el=(1045, 630), amp=12)}
+def arm_split(nm):
+    key = "split_" + nm
+    if key not in _KN:
+        a = knee_parts()[nm]; xx, yy = knee_parts()["xy"]; j = ARMJ[nm]
+        d = np.array(j["el"], np.float32) - np.array(j["sh"], np.float32); d /= np.linalg.norm(d)
+        proj = (xx - j["el"][0]) * d[0] + (yy - j["el"][1]) * d[1]
+        fore = np.clip((proj + 10) / 20.0, 0, 1)[..., None]            # 20 px overlap at the elbow
+        up = np.clip((10 - proj) / 20.0, 0, 1)[..., None]
+        _KN[key] = (a * up, a * fore)
+    return _KN[key]
 def walk_figure(t, ph):
     kp = knee_parts(); body = kp["body"]; xx, yy = kp["xy"]
-    # legs: the two thighs swing in opposition (shear about the hips), soft split between the legs
+    # legs: thighs swing in opposition (shear about the hips); shoulders counter-rotate against the hips
     leg = np.clip((yy - 735) / 200.0, 0, 1)
     side = np.clip((xx - 830) / 40.0, -1, 1)
-    dx = 34 * math.sin(ph) * leg * (-side)
-    bodyw = cv2.remap(body, (xx - dx).astype(np.float32), yy, cv2.INTER_LINEAR, borderValue=(0, 0, 0, 0))
-    out = bodyw
-    for nm, piv, amp in (("R", (965, 380), 12), ("L", (690, 380), 17)):
-        a = amp * math.sin(ph + (0 if nm == "L" else math.pi))
-        R = cv2.getRotationMatrix2D(piv, a, 1.0)
-        arm = cv2.warpAffine(kp[nm], R, (body.shape[1], body.shape[0]), flags=cv2.INTER_LINEAR, borderValue=(0, 0, 0, 0))
+    upper = np.clip((735 - yy) / 400.0, 0, 1)
+    cr = 7.0 * math.sin(ph)                                             # shoulder counter-rotation (px at the shoulders)
+    dx = 34 * math.sin(ph) * leg * (-side) + cr * upper
+    out = cv2.remap(body, (xx - dx).astype(np.float32), yy, cv2.INTER_LINEAR, borderValue=(0, 0, 0, 0))
+    for nm in ("R", "L"):
+        j = ARMJ[nm]; ph_n = ph + (0 if nm == "L" else math.pi)
+        a = j["amp"] * math.sin(ph_n)
+        a_lag = j["amp"] * math.sin(ph_n - 0.55)                         # forearm follows through
+        shx = j["sh"][0] + cr * (735 - j["sh"][1]) / 400.0
+        up, fore = arm_split(nm)
+        R1 = cv2.getRotationMatrix2D((j["sh"][0], j["sh"][1]), a, 1.0); R1[0, 2] += shx - j["sh"][0]
+        el = R1 @ np.array([j["el"][0], j["el"][1], 1.0])
+        R2 = cv2.getRotationMatrix2D((float(el[0]), float(el[1])), 0.6 * (a_lag - a) + 0.25 * a, 1.0)
+        Rf = (np.vstack([R2, [0, 0, 1]]) @ np.vstack([R1, [0, 0, 1]]))[:2]
+        lu = cv2.warpAffine(up, R1, (body.shape[1], body.shape[0]), flags=cv2.INTER_LINEAR, borderValue=(0, 0, 0, 0))
+        lf = cv2.warpAffine(fore, Rf, (body.shape[1], body.shape[0]), flags=cv2.INTER_LINEAR, borderValue=(0, 0, 0, 0))
+        arm = lf * (1 - lu[..., 3:4]) + lu
         out = out * (1 - arm[..., 3:4]) + arm
     return out
 def render(t):
     sh = shot_at(t); i = SHOTS.index(sh); u = ease("io", (t - sh["t0"]) / (sh["t1"] - sh["t0"]))
     dx, dy = drift(t, i + 1); ce, cx_ = cut_motion(sh, t, i)
     if sh["kind"] == "wide":
-        cam = (980 + 60 * u, 545 - 10 * u, 1.0 + 0.06 * u)
+        cam = [980 + 60 * u, 545 - 10 * u, 1.0 + 0.06 * u]
+        st0, sd = sh["shake"]; dt_ = t - st0
+        if 0 <= dt_ < sd:      # the stamp lands: a small desk/lamp shake
+            a = 3.2 * math.exp(-dt_ * 12); cam[0] += a * math.sin(dt_ * 90); cam[1] += 1.6 * a * math.cos(dt_ * 110)
         img, fgw, fgi, M = hall_bg(t, *cam, 0)
         mira = character(sh, t, "M")
         p = M @ np.array([MK["mira_head"][0] * KK, 405 * KK, 1.0])
-        dip = 6 * math.sin(max(0, min(1, (t - 0.55) / 1.2)) * math.pi * 2) if 0.55 < t < 1.75 else 0   # stamping bob
-        lay = place_char(mira, "M", t, float(p[0]), float(p[1]) + dip, MK["mira_face_h"] * KK * M[0, 0] * 1.35, 3, sh, extra_tilt=ce)
+        st0, sd = sh["shake"]; dt_ = t - st0
+        dip = (3.5 * math.sin(min(1.0, dt_ / 0.5) * math.pi) if 0 < dt_ < 0.5 else 0.0) - 2.5 * math.sin(min(1.0, max(0.0, (t - 0.3) / 0.32)) * math.pi)
+        turn = Channels({"a": sh["turn"]}, {"a": 0})("a", t)
+        lay = place_char(mira, "M", t, float(p[0]) + 30, float(p[1]) + dip, MK["mira_face_h"] * KK * M[0, 0] * 1.35, 3, sh, extra_tilt=ce + turn)
         img = B.over(img, B.rim(lay, 0.4))
         return img * (1 - fgw) + fgi * fgw
     if sh["kind"] == "walk":
@@ -362,16 +462,23 @@ import skia
 from rig import col, P
 SUB = [-0.375, -0.125, 0.125, 0.375]
 SUB8 = [(-0.4375 + i * 0.125) for i in range(8)]
-def fast(sh, t):
-    """anything moving fast on this frame (walk, piece entering/leaving/accenting): use 8 blur samples"""
-    if sh["kind"] in ("walk",): return True
+def speed(sh, t):
+    """largest screen speed (px per frame, rough) of anything on this frame"""
+    v = 0.0
+    if sh["kind"] == "walk": v = 12.0
+    if sh["kind"] == "track": v = 8.0 if t < 10.9 else 2.0
     for spec in sh["pieces"].values():
-        ch = Channels(spec["keys"], {"q": 0.0, "rot": 0.0})
-        if abs(ch("q", t + 0.02) - ch("q", t - 0.02)) > 0.005 or abs(ch("rot", t + 0.02) - ch("rot", t - 0.02)) > 0.05: return True
-    return False
+        ch = Channels(spec["keys"], {"q": 0.0, "rot": 0.0, "dy": 0.0})
+        dq = abs(ch("q", t + 0.5 / FPS) - ch("q", t - 0.5 / FPS)) * 620
+        dr = abs(ch("rot", t + 0.5 / FPS) - ch("rot", t - 0.5 / FPS)) * 8
+        dd = abs(ch("dy", t + 0.5 / FPS) - ch("dy", t - 0.5 / FPS))
+        v = max(v, dq, dr, dd)
+    return v
 def frame(t):
-    sh = shot_at(t)
-    subs = [min(max(t + s_ / FPS, sh["t0"]), sh["t1"] - 1e-4) for s_ in (SUB8 if fast(sh, t) else SUB)]
+    sh = shot_at(t); v = speed(sh, t)
+    n = 1 if v < 2 else 3 if v < 10 else 5 if v < 25 else 8          # adaptive shutter
+    offs = [0.0] if n == 1 else [(-0.4 + 0.8 * i / (n - 1)) for i in range(n)]
+    subs = [min(max(t + s_ / FPS, sh["t0"]), sh["t1"] - 1e-4) for s_ in offs]
     img = sum(render(x) for x in subs) / len(subs)
     o = B.finish(img, t)
     for l in LINES:

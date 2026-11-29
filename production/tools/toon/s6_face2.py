@@ -182,9 +182,70 @@ def build():
 
 if __name__ == "__main__":
     import sys
+    if sys.argv[1:] == ["mid"]:
+        print(build_mid()); raise SystemExit
     if sys.argv[1:] == ["eyes"]:
         build_eyes(); print("eyes done"); raise SystemExit
     i = build()
     for k, v in i.items():
         if k.endswith("drop"): print(k, v)
         elif isinstance(v, dict) and all(isinstance(x, dict) for x in v.values()): print(k, "min nose match", min(x["nose_match"] for x in v.values()), "max |dx|", max(abs(x["shift"][0]) for x in v.values()))
+
+MIDN = ["XC", "CD", "DE", "EX", "XG", "GC", "HC", "BC", "R2"]
+def build_mid():
+    """half-way mouth charts (FC_mouth2_<k>): same discipline as the main chart. The chart's own rest cell (R2) is
+    registered once; every cell is pinned by the nose (translation only); one chart-level shift puts the rest
+    lips on the base lips; each shape is centred like the main chart's shapes."""
+    info = json.load(open(f"{OUT}/align.json"))
+    for k in ("M", "J"):
+        bn = BASE[k]; base = cv2.imread(f"{CX}/{bn}.png"); l = LM[bn]; w = l["mouth_w"]; h, wd = base.shape[:2]
+        ox = [p[0] for p in l["oval"]]; oy = [p[1] for p in l["oval"]]; pad = 0.25 * (max(ox) - min(ox))
+        roi = (int(max(0, min(ox) - pad)), int(max(0, min(oy) - pad)), int(min(wd, max(ox) + pad)), int(min(h, max(oy) + pad)))
+        cells, _ = F.cells(f"{CX}/FC_mouth2_{k}.png", 3, 3)
+        M0, n0 = F.register(cells[8], base, roi)
+        x0, y0, x1, y1 = nose_box(l, w)
+        ref = cv2.warpAffine(cells[8], M0, (wd, h), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
+        tpl = cv2.cvtColor(ref[y0:y1, x0:x1], cv2.COLOR_BGR2GRAY)
+        warped = {}
+        for name, c in zip(MIDN, cells):
+            Mc, n = F.register(c, base, roi); Mf = M0.copy()
+            if Mc is not None: Mf[:, 2] = Mc[:, 2]
+            wc = cv2.warpAffine(c, Mf, (wd, h), flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE)
+            pad2 = 30; sx0, sy0 = max(0, x0 - pad2), max(0, y0 - pad2)
+            r = cv2.matchTemplate(cv2.cvtColor(wc[sy0:y1 + pad2, sx0:x1 + pad2], cv2.COLOR_BGR2GRAY), tpl, cv2.TM_CCOEFF_NORMED)
+            _, mv, _, ml = cv2.minMaxLoc(r)
+            Mf[:, 2] -= [sx0 + ml[0] - x0, sy0 + ml[1] - y0]
+            warped[name] = cv2.warpAffine(c, Mf, (wd, h), flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE)
+        # chart-level shift: this chart's rest lips onto the MAIN chart's (already aligned) rest lips
+        Xmain = cv2.imread(f"{OUT}/{k}_mouth_X.png")
+        cx_, cy_ = l["mouth_c"]
+        def lips_c(img):
+            yA, yB, xA, xB = int(cy_ - 0.35 * w), int(cy_ + 0.45 * w), int(cx_ - 0.9 * w), int(cx_ + 0.9 * w)
+            refc = base[int(l["lip_bot"][1] - 0.06 * w), int(cx_)].astype(np.float32)
+            m = (np.linalg.norm(img[yA:yB, xA:xB].astype(np.float32) - refc, axis=2) < 45).astype(np.uint8)
+            m = cv2.morphologyEx(m, cv2.MORPH_OPEN, np.ones((3, 3), np.uint8))
+            kk, lab, st, _ = cv2.connectedComponentsWithStats(m, 8)
+            if kk < 2: return None
+            i = 1 + int(np.argmax(st[1:, 4])); x, y, ww, hh = st[i, :4]; return xA + x + ww / 2, yA + y + hh / 2
+        a, b = lips_c(Xmain), lips_c(warped["R2"])
+        sx, sy = (a[0] - b[0], a[1] - b[1]) if (a and b) else (0, 0)
+        if k == "J": sx = sy = 0.0
+        if k == "J":   # stubble defeats the lip-colour finder: pin by the moustache/nose region against the main rest cell
+            tplm = cv2.cvtColor(Xmain[int(cy_ - 0.6 * w):int(cy_ - 0.05 * w), int(cx_ - 0.8 * w):int(cx_ + 0.6 * w)], cv2.COLOR_BGR2GRAY)
+            srch = cv2.cvtColor(warped["R2"][int(cy_ - 0.6 * w) - 20:int(cy_ - 0.05 * w) + 20, int(cx_ - 0.8 * w) - 20:int(cx_ + 0.6 * w) + 20], cv2.COLOR_BGR2GRAY)
+            _, _, _, ml = cv2.minMaxLoc(cv2.matchTemplate(srch, tplm, cv2.TM_CCOEFF_NORMED)); sx, sy = 20 - ml[0], 20 - ml[1]
+        rec = {"chart_shift": [round(float(sx), 2), round(float(sy), 2)]}
+        for name, im in warped.items():
+            im = cv2.warpAffine(im, np.float64([[1, 0, sx], [0, 1, sy]]), (wd, h), flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE)
+            if k == "M" and name != "R2":
+                c2 = lips_c(im)
+                if c2 and a and abs(a[0] - c2[0]) < 0.15 * w:
+                    im = cv2.warpAffine(im, np.float64([[1, 0, a[0] - c2[0]], [0, 1, 0]]), (wd, h), flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE)
+            cv2.imwrite(f"{OUT}/{k}_mouth_{name}.png", im)
+        # lower-lip drop: halfway between the neighbours' measured drops
+        D = info[f"{k}_drop"]
+        pair = {"XC": ("X", "C"), "CD": ("C", "D"), "DE": ("D", "E"), "EX": ("E", "X"), "XG": ("X", "G"), "GC": ("G", "C"), "HC": ("H", "C"), "BC": ("B", "C"), "R2": ("X", "X")}
+        for name, (p, q) in pair.items(): D[name] = round((D.get(p, 0) + D.get(q, 0)) / 2, 1)
+        info[f"{k}_drop"] = D; info[f"{k}_mid"] = rec
+    json.dump(info, open(f"{OUT}/align.json", "w"), indent=1)
+    return {k: info[f"{k}_mid"] for k in ("M", "J")}

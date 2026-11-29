@@ -47,6 +47,9 @@ if __name__ == "__main__":
     clip_only = True   # tap: the arm crosses her torso (indigo on indigo), so the piece is the drawn arm outline itself
     P["tap"], _ = cut("M5_cu", "MG_tap", "MG_form", "tap", thr=60, close=41, opn=11,
                       clip=[(425, 398), (480, 392), (610, 440), (680, 600), (760, 650), (1000, 860), (1010, 941), (830, 941), (700, 720), (610, 640), (470, 560), (430, 470)])
+    clip_only = False
+    P["stamp"], _ = cut("M5_cu", "M7_stamp", "M5_cu", "stamp")
+    P["page"], _ = cut("M5_cu", "M7_page", "M5_cu", "page")
     # Jax walk-up: both arms from the knee-up drawing (vs the same drawing with the arms removed)
     a = cv2.imread(f"{CX}/J7_knee.png"); b = cv2.imread(f"{CX}/J7_knee_noarms.png")
     d = ((np.abs(a.astype(int) - b).sum(2) > 90) & ~green(a)).astype(np.uint8)
