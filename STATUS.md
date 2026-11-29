@@ -728,3 +728,16 @@ Gemini API key is saved as a network secret on the Default environment
   checks incomplete. Sent back with no time box: rigid arm pieces cut from the character's own
   drawings animated on every frame, secondary motion regions, clean mouth in-betweens,
   listener acting, proper walk-up, blur on all fast moves, full frame-level self-check.
+- **Sample 7 second pass (not sent to owner):** 37.5 s, 10 shots. Built: arms as rigid pieces
+  moving on every frame (no doubled hands; Mira's tap spikes gone), three-layer bodies (body,
+  hair, face) with lag, earrings, 6-frame blinks, knee-up walk, blur on everything. Still
+  short: mouths on twos (no true half-way shapes), Jax's hands enter and leave too fast
+  (frames 547–548, 634–638), Mira idle in the wide shot, straight far arm in the walk, no
+  action carried across cuts, builder's own checks incomplete. Showrunner looked at ten
+  full-size frames and three strips (walk, hand entry): no broken hands or faces seen; not
+  every frame checked. Timing now LOCKED. Three jobs running in parallel: builder pass 3
+  (remaining items), independent frame-level QA of pass 2 (`samples/e01/E01-sample7-QA.md`),
+  score and mix to the shot list (`episodes/E01/sample7-cue-sheet.md`).
+- **Capacity revised** (`production/CAPACITY.md`): at this finish level render is 155
+  CPU-seconds per second (17 h per full episode pass unless reduced) and posing 3–4 agent-hours
+  per minute; honest figure is about one episode a week, not two. Owner not yet told.

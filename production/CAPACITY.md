@@ -45,3 +45,23 @@ been produced, and the look is not yet approved. Anything marked "estimate" is e
 4. A larger machine (16+ vCPU) once several builders render at the same time.
 
 With all four, 4–5 episodes a week is plausible; one a day would need proof on a full episode.
+
+## Revision after sample 7, second pass (29 Nov, later)
+
+Sample 7 is the first scene built at the "finesse" level (arms moving on every frame, layered
+hair and body, motion blur). It changes two rows above. Figures are from one 37.5-second scene.
+
+| Resource | First estimate | Now | How we know |
+|---|---|---|---|
+| Render per full episode pass | 5–8 CPU-hours | about 62 CPU-hours, about 17 hours of clock time on 4 cores | Measured 155 CPU-seconds per second of video with motion blur (27 min for 37.5 s). The builder is asked to cut this by blurring only what moves fast; new figure pending. |
+| Pictures per finished minute | 20–30 | 8 when the cast's face sets and the set already exist (measured: 5 pictures for 37.5 s); 80–120 for a minute with new poses and places (builder's estimate) | Sample 7 reused every face chart from the face test. |
+| Posing and checking per finished minute | about 2 agent-hours | 3–4 agent-hours (builder's estimate; sample 7 has taken about 2 h for 37.5 s so far and is not finished) | |
+
+What that does to the result:
+- An episode is 24 minutes in 8–12 places with guests. If half its minutes need new poses or
+  places, it needs roughly 1,000–1,500 pictures: one to one and a half weeks of the Plus allowance.
+- Agent work becomes about 70–100 builder-hours per episode.
+- The machine is no longer free: one full render pass is most of a day unless the blur cost comes down.
+- **Honest figure at this finish level, today: about one episode a week, not two.** The first
+  episodes will be slower (every character, set and gesture is new); later ones faster.
+- Still unproven on anything longer than 2:42.
