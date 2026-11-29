@@ -307,7 +307,9 @@ def mouth_patch(img, k, m, jaw):
             # the drawn mouth itself: where this shape OR the chart's rest shape differs from the base, plus the
             # base lips; closed, holes filled, a soft edge that lands on skin (never a box)
             basei = B.pic(BASE[k])[..., :3]; cX = cell2(k, "X")
-            region = np.zeros((h, w), np.uint8); cv2.rectangle(region, (int(cx - rx), int(top)), (int(cx + rx), int(bot)), 1, -1)
+            region = np.zeros((h, w), np.uint8)
+            if k == "J": cv2.ellipse(region, (int(cx), int((top + bot) / 2)), (int(rx), int((bot - top) / 2)), 0, 0, 360, 1, -1)   # no straight edges
+            else: cv2.rectangle(region, (int(cx - rx), int(top)), (int(cx + rx), int(bot)), 1, -1)
             lipc = basei[int(lb - 0.06 * mw), int(cx)]
             if k == "J":   # by colour: lips (sampled from the cell's own rest lips), teeth, mouth interior, tongue
                 cl = cX[int(lb - 0.06 * mw), int(cx)]
@@ -334,15 +336,19 @@ def mouth_patch(img, k, m, jaw):
                 down = int(d + 0.12 * mw) | 1
                 ker = np.zeros((2 * down + 1, 1), np.uint8); ker[down:] = 1
                 dd = cv2.dilate(dd, ker, anchor=(0, down)) & (region > 0)
+            if k == "M":   # the base lips are always fully replaced (no ghost lip under thin shapes)
+                bx0, by0, bx1, by1 = [int(v) for v in l["lips_box"]]
+                cv2.ellipse(dd, (int((bx0 + bx1) / 2), int((by0 + by1) / 2)), (int((bx1 - bx0) / 2 + 0.08 * mw), int((by1 - by0) / 2 + 0.10 * mw)), 0, 0, 360, 1, -1)
             if k == "M":   # the base's dark lip-corner marks are always replaced (they sat outside the open shapes)
                 for q in (l["mouth_l"], l["mouth_r"]):
                     cv2.circle(dd, (int(q[0]), int(q[1])), int(0.09 * mw), 1, -1)
             cnts, _ = cv2.findContours(dd, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)
             dd = np.zeros_like(dd); cv2.drawContours(dd, cnts, -1, 1, -1)
-            msk = cv2.GaussianBlur(cv2.dilate(dd, np.ones((5, 5), np.uint8)).astype(np.float32), (0, 0), max(3.0, 0.04 * mw))
+            msk = cv2.GaussianBlur(cv2.dilate(dd, np.ones((5, 5), np.uint8)).astype(np.float32), (0, 0), max(3.0, (0.07 if k == "J" else 0.04) * mw))
         # never outside the face: inside the (eroded) base face outline, never where the cell shows green
         face = np.zeros((h, w), np.float32); cv2.fillPoly(face, [np.array(l["oval"], np.int32)], 1.0)
-        face = cv2.GaussianBlur(cv2.erode(face, np.ones((int(0.16 * mw) | 1, int(0.16 * mw) | 1), np.uint8)), (0, 0), 2)
+        er = int((0.30 if k == "J" else 0.16) * mw) | 1
+        face = cv2.GaussianBlur(cv2.erode(face, np.ones((er, er), np.uint8)), (0, 0), 2 if k != "J" else 7)
         cg = (c[..., 1] - np.maximum(c[..., 0], c[..., 2])) > 0.15
         msk *= face * (1 - cv2.GaussianBlur(cv2.dilate(cg.astype(np.uint8), np.ones((7, 7), np.uint8)).astype(np.float32), (0, 0), 2))
         if k == "J":                                    # hard top edge under the moustache

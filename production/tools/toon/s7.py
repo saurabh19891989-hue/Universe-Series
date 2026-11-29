@@ -32,7 +32,7 @@ LN = {1: L(1, 1.6, True), 2: L(2, 6.25), 3: L(3, 7.7, True), 4: L(4, 9.35, True)
       7: L(7, 16.45), 8: L(8, 18.55, True), 9: L(9, 22.05), 10: L(10, 27.4, True), 11: L(11, 29.4)}
 for k_, l_ in LN.items():
     l_["track"] = T.track(l_, "J" if k_ in JAXN else "M")
-    if k_ in JAXN: l_["track"] = ["X" if v in ("B", "G") else v for v in l_["track"]]
+    if k_ in JAXN: l_["track"] = ["X" if v in ("B", "G") else ("C" if v == "H" else v) for v in l_["track"]]   # H (tongue) reads as lip-licking on Jax
 MIDS = {frozenset(("X", "C")): "XC", frozenset(("A", "C")): "XC", frozenset(("C", "D")): "CD", frozenset(("D", "E")): "DE",
         frozenset(("E", "X")): "XC", frozenset(("X", "D")): "XC", frozenset(("X", "E")): "XC", frozenset(("A", "E")): "XC", frozenset(("A", "D")): "XC",
         frozenset(("X", "G")): "XG", frozenset(("A", "G")): "XG", frozenset(("G", "C")): "GC", frozenset(("G", "E")): "GC", frozenset(("G", "D")): "GC",
@@ -70,7 +70,7 @@ SHOTS = [
       pieces={"form_A": dict(pivot=(430, 1000), dir=(0, 1), keys={"q": [[15.75, 1], [16.2, 0.72, "in", 0.45]]})}),
  dict(id="S4", kind="cu", k="J", t0=16.2, t1=18.1, eyes=[(16.2, "open"), (16.32, "wider_h"), (16.4, "wider"), (17.2, "wider_h"), (17.28, "hleft"), (17.36, "left"), (17.6, "hdown"), (17.68, "down")], blinks=[], pieces={}),
  dict(id="S5", kind="cu", k="M", t0=18.1, t1=21.9, eyes=[(18.1, "open")], blinks=[21.05],
-      pieces={"form_A": dict(pivot=(430, 1000), dir=(0, 1), keys={"q": [[18.1, 0.55], [18.95, -0.04, "out", 0.85], [19.2, 0, "io", 0.25]], "rot": [[0, 0]]}),
+      pieces={"form_A": dict(pivot=(430, 1000), dir=(0, 1), keys={"q": [[18.1, 0.55], [18.95, -0.04, "out", 0.85], [19.2, 0, "io", 0.25], [21.1, 0], [21.85, 1, "in", 0.75]], "rot": [[0, 0]]}),
               "tap_A": dict(pivot=(900, 980), dir=(0.55, 1), keys={"q": [[19.2, 1], [20.0, -0.04, "out", 0.8], [20.2, 0, "io", 0.2], [20.9, 0], [21.75, 1, "in", 0.85]],
                                                                    "rot": [[20.0, 0], [20.2, 2.6, "io", 0.2], [20.38, -0.3, "io", 0.18], [20.6, 2.6, "io", 0.22], [20.8, -0.3, "io", 0.2], [20.9, 0, "io", 0.1]]})}),
  dict(id="S6", kind="cu", k="J", t0=21.9, t1=27.2, eyes=[(21.9, "down"), (22.05, "hdown"), (22.13, "open")], blinks=[],
@@ -151,7 +151,9 @@ def eye_state(sh, t):
     return st
 
 # ---------------------------------------------------------------- face canvas
+CELL_T = [None]    # drawing states (mouth, eyes, lids, gaze, brows) are chosen ONCE per output frame, at its centre
 def face_canvas(k, t, sh):
+    if CELL_T[0] is not None: t = CELL_T[0]
     ln = cur_line(k, t) or dict(start=-99, dur=0, track=["X"], env=np.zeros(1), cues=[])
     fsh = dict(k=k, line=ln)
     img = B.pic(T.BASE[k]).copy()
@@ -476,10 +478,13 @@ def speed(sh, t):
     return v
 def frame(t):
     sh = shot_at(t); v = speed(sh, t)
-    n = 1 if v < 2 else 3 if v < 10 else 5 if v < 25 else 8          # adaptive shutter
-    offs = [0.0] if n == 1 else [(-0.4 + 0.8 * i / (n - 1)) for i in range(n)]
+    n = 1 if v < 2 else 3 if v < 25 else 5                            # adaptive shutter
+    span = 0.25 if sh["kind"] == "cu" else 0.4                          # shorter shutter on hands so their shape reads
+    offs = [0.0] if n == 1 else [(-span + 2 * span * i / (n - 1)) for i in range(n)]
     subs = [min(max(t + s_ / FPS, sh["t0"]), sh["t1"] - 1e-4) for s_ in offs]
+    CELL_T[0] = t
     img = sum(render(x) for x in subs) / len(subs)
+    CELL_T[0] = None
     o = B.finish(img, t)
     for l in LINES:
         if l["start"] - 0.05 <= t < l["start"] + l["dur"] + 0.25:
