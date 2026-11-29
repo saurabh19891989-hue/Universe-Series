@@ -633,3 +633,11 @@ Gemini API key is saved as a network secret on the Default environment
   17.3 s, his mouth barely shows under the moustache, slightly darker skin under Jax's widest
   mouth, mild boil between gesture drawings. Showrunner looked at two full-size frames (Jax
   talking: clean, no seam; the Baron's gloved hand: matches). Critic's re-check running.
+- **Face test re-check, pass 2 (29 Nov):** NOT READY, 1 new blocker: the Baron's finger drops
+  ~230 px for 3 frames and pops back; his hand pops in/out; his mouth barely shows under the
+  moustache; dark spill at his lip. Confirmed fixed: Jax's mouth seam, moustache, chin tuft,
+  brows; Mira's glance and blink timing; subtitles clear of hands. Still open: Mira's paper
+  rises with no hand for 4 frames and her tapping hand pops; Jax's second plea pose jumps;
+  no F/V mouth. Shots 3 and 4 pass. Builder on a third, targeted pass (the Baron's gesture
+  rebuilt, moustache as lip-sync, Mira's and Jax's hands, F/V shape); then to the owner with
+  named caveats.

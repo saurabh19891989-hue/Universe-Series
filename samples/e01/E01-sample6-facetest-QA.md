@@ -111,3 +111,100 @@ Evidence images (`samples/e01/sample6-facetest-QA/`):
 01 Jax mouth seam, 02 chin tuft, 03 smudged brow, 04 Mira floating hand,
 05 Jax eye snap and blink gaze, 06 Mira cut on blink, 07 Baron blink eyes, 08 Jax hands and
 subtitle.
+
+---
+
+# Re-check (pass 2) — rebuilt clip, 29 Nov
+
+Clip: the same path, rebuilt with recast dialogue (new lines). 1280x720, 24 fps, 516 frames,
+21.5 s. The rows above refer to the old frame numbers. The pass-1 evidence images have been
+replaced by the `p2-*` images in `samples/e01/sample6-facetest-QA/`.
+
+**Method:** the same as pass 1. Every frame was exported. I made enlarged 12 fps and 24 fps face,
+mouth, eye and hand strips per shot, read single frames at 2–4x wherever a strip changed,
+contrast-stretched Jax's mouth and Mira's eyes to look for seams, and measured frame-to-frame
+motion. **I did not hear the audio.** Lip-sync was judged only from the order of mouth shapes
+against the subtitles.
+
+New shots: 1 Mira f0–100 (0–4.2 s) · 2 Jax f101–239 (4.2–10.0 s, now a medium shot) ·
+3 Mira f240–321 (10.0–13.4 s) · 4 Jax f322–383 (13.4–16.0 s) · 5 Baron f384–515 (16.0–21.5 s,
+fade at the end).
+
+## Row-by-row status
+
+| Row | Was | Status now (new frames) |
+|---|---|---|
+| 1 Jax mouth seam (BLOCKER) | moustache, nose and cheek seam change on open shapes | **FIXED.** f135–137, f149–161, f333–336 and f348–349 keep the moustache, nostril line and cheek contour of the rest shape. I found no ghost moustache and no vertical line, even at 6x contrast. A new, smaller problem replaces it: see N3. |
+| 2 Jax chin tuft vanishes | — | **FIXED.** The tuft stays on every open shape and slides down with the jaw. See N3 for the skin between lip and tuft. |
+| 3 Jax smudged brow (BLOCKER) | — | **FIXED.** The 'wider' eyes (f329–354) have crisp brows on both sides (checked at 3x on f340). |
+| 4 Mira floating tap hand (BLOCKER) | — | **PARTLY FIXED, now NOTICEABLE.** The smear is gone, and there is now an in-between with forearm and cuff (f68–69, f73–81). The first drawing (f66–67, f70–72, f82–83) is still a hand cut off at the wrist by her shoulder, about 10–15% smaller than the tap drawing. The hand appears from nothing at f66 and vanishes in one frame at f84. Evidence p2-03. |
+| 5 Jax eyes snap | — | **MOSTLY FIXED.** The half-way states exist (f354 → f356 → f358). The brows still drop in one frame at f356. MINOR. |
+| 6, 7 Jax blink half-states look the wrong way | — | **FIXED BY REMOVAL.** Neither Jax shot has a blink. Fine for these lines. |
+| 8 Mira down-glance overlaps speech | — | **FIXED.** The glance (f10–25) has half-lid in-betweens and finishes before her first mouth shape (f34). |
+| 9 Form snaps up | — | **PARTLY FIXED, NOTICEABLE.** There are now 6 drawings, but at f10–13 the paper rises with no hand holding it, and between f13 and f14 it rotates about 40° in one step. Evidence p2-04. |
+| 10 Jax hands pop up; subtitle across palms | — | **Subtitle FIXED** (the hands no longer cross the text). **The entry is still quick:** nothing at f105–108, a low drawing at f109–110, the full plea at f111. MINOR. |
+| 11 Jax plea hands frozen | — | **CHANGED, NOTICEABLE.** A second plea drawing was added, but it plays with no in-between: at f193 (and back at about f206) the left hand jumps about 60 px and rotates in one frame. This is the "mild boil" the builder reported, and it reads as a jump rather than a boil. Evidence p2-07. |
+| 12 Mira stare, cut on a blink | — | **FIXED.** She blinks at the phrase gap (f280–284) and again at f303–307, 15 frames before the cut. |
+| 13 Mira's big dark open shape on a soft line | — | **MINOR, unchanged.** The wide cell is still used (f262–279, f290–295). The lips stay consistent, so it now reads as speech. The L/tongue cell at f259–261 and f288–289 fills the mouth with tongue: fine at speed. |
+| 14 Mira's closed cell steps sideways | — | **FIXED.** Her rest lips are used for closures (f271–273, f280–283, f299–303), with no sideways step. |
+| 15 No F/V shape | — | **NOT FIXED** (the builder says so). On "very" (shot 2) there is no lower-lip tuck. MINOR. |
+| 16 Baron's finger frozen | — | **NOT FIXED, and now abrupt (BLOCKER).** The "wag" drawing (f421–427) cannot be told apart from the hold drawing at full size. The "low" drawing (f441–443) drops the hand about 230 px and shifts it sideways in one frame, then it jumps back at f444. Otherwise the finger is the same drawing from f400 to f467. Evidence p2-01. |
+| 17 Baron's hand pops in | — | **NOT FIXED, NOTICEABLE.** Nothing at f393, then at f394 the hand is already at shoulder height pointing sideways. The exit mirrors it: the hand is at the shoulder at f473 and gone at f474. The arc between the drawings (pointing sideways, diagonal, up) is good. Evidence p2-02. |
+| 18 Baron's gritted grin | — | **FIXED, but replaced by N4:** no more teeth grin; the mouth is now mostly hidden. |
+| 19 Baron's tongue in the L cell | — | **FIXED** (the L cell is no longer used). |
+| 20 Baron's blink changes the design | — | **MOSTLY FIXED.** The blink now starts from his normal smiling eyes, same design. It is lopsided: at f419–421 and f471–473 the near eye shuts while the far eye stays half-open, so it reads as a wink (the builder says so). Evidence p2-08. NOTICEABLE. |
+| 21 Baron's manic wide eyes; glove colour | — | **FIXED.** Smiling variant-B eyes throughout; the glove is white/grey, matching the proof. |
+| 22 Head motion and cuts | — | **Still clean.** No jitter, and the cuts at f101, f240, f322 and f384 land on held poses. |
+
+## New defects introduced by the fixes
+
+| # | Shot | Frames (time) | What | Severity | Suggested fix |
+|---|---|---|---|---|---|
+| N1 | 5 | 441–444 (18.4 s) | The Baron's "low" accent is a single drawing about 230 px lower, cut in and out with no in-between. This is the most abrupt moment in the clip. Evidence p2-01. | BLOCKER | Add 2 drawings each way (on twos), or replace it with a small in-place wag of the finger and wrist. Make the "wag" drawing visibly different. |
+| N2 | 5 | 411–413 (17.1 s) | Paste artefact on the Baron's open mouth: a dark navy patch spills outside the lip line on the right, under the moustache. Evidence p2-06 (left). | NOTICEABLE | Clip the mouth interior to the lip contour in that cell. |
+| N3 | 2, 4 | 135–137, 149–161, 333–336, 348–349 | On Jax's widest shapes, the area between the lower lip and the chin tuft is smooth, slightly lighter skin with no stubble. The stubble pattern changes with each open shape. You do not see it at speed, but you do in a paused frame. The builder describes it as "darker"; I measured it as lighter and smoother. Evidence p2-05. | MINOR | Paint stubble texture into the open cells under the lip, or put the base stubble back over the patch the way the tuft now is. |
+| N4 | 5 | 402–471 (16.75–19.6 s) | The Baron's mouth is hidden under his moustache for most of the line. I count it visibly open for about 25 of the 70 speaking frames (f408, f411–413, f420, f425–437, f453–456). The rest of the time the face does not move while the subtitle runs, so he can look as if he is not the one talking (the builder says so). | NOTICEABLE | Let the moustache lift slightly on open shapes (a 2–3 px moustache layer move), and make the chin and jaw drop visible below the moustache. |
+| N5 | 2 | 193, ~206 | The plea→plea2 hand jump (row 11). | NOTICEABLE | One in-between each way. |
+| N6 | 1 | 59–61, 61 | Very faint ghost of the original upper-lid line at the inner corner of the near eye in Mira's blink cells (only visible with contrast boosted). | MINOR | None needed now. |
+
+## Per-shot verdicts (pass 2)
+
+1. **Mira, dry line:** her face is good: lips consistent, the glance before the line now
+   reads well, and the blink is clean. The hands are still the weak part: the paper floats
+   up without a hand for a moment, and the pointing hand appears from behind her shoulder
+   and disappears without leaving.
+2. **Jax, fast sell:** the face now holds together: no more moustache jump or seam, and it
+   reads as one person talking. The open-palm plea reads. The second plea pose snaps in
+   rather than moving.
+3. **Mira, soft line:** ready. It reads as a talking character with natural blinks.
+4. **Jax, caught out:** ready apart from the small brow drop on the look-away. The eyes
+   widening, then sliding away, sells the beat.
+5. **Baron:** the face is on-model now and the eyes twinkle. He barely seems to talk under
+   the moustache, his blink looks like a wink, and the finger is a statue that suddenly
+   drops for a moment. This is where the owner will say "abrupt".
+
+## Top five remaining (what the owner would most likely flag)
+
+1. The Baron's finger: frozen, then a one-frame drop and pop back (f441–444).
+2. The Baron's hand popping in and out at full height (f394, f474).
+3. The Baron barely seems to talk under the moustache, with a dark smear at the mouth edge
+   (f411–413).
+4. Mira's hands: the paper rising with no hand (f10–13) and the tapping hand appearing and
+   vanishing (f66, f84).
+5. Jax's second plea pose jumps in and out (f193, ~f206).
+
+## Overall (pass 2)
+
+1 BLOCKER (N1), 9 NOTICEABLE (rows 4, 9, 11/N5, 16, 17, 20; N2, N4), several MINOR.
+All three pass-1 blockers are verified: two are fixed outright (Jax mouth seam, Jax brow), and
+the third (Mira's floating hand) is improved to NOTICEABLE. Faces and lips (the owner's first
+concern) are now in good shape for Mira and Jax.
+
+**Verdict: NOT READY.** The Baron's shot is the problem: one obviously abrupt drop, pops in
+and out, and a mouth that barely moves. Fix N1, the Baron's hand in/out (add one drawing
+each way) and N2. Once that is done, this can go to the owner as **SHOW WITH NAMED CAVEATS**:
+the Baron's mouth is hidden by his moustache, there is no F/V shape, and Mira's hand
+entrance is still fast. Shots 3 and 4 could be shown today.
+
+Not checked: audio (lip-sync was judged only from the order of mouth shapes); other displays;
+anything outside this clip.
