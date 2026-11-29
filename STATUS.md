@@ -1,4 +1,7 @@
-# STATUS — Secret Universe
+# STATUS — Universe Undelivered (was: Secret Universe)
+
+> **PAUSED by the owner on 29 Nov 2026.** Start with `PAUSE-HANDOVER.md`. The newest entries
+> are at the bottom of this file.
 
 Last updated: 2026-11-27 (session 1)
 
@@ -767,3 +770,16 @@ Gemini API key is saved as a network secret on the Default environment
   eyes, the stamp, the walk and Mira's blink; not every frame. Cost: 9 pictures, four builder
   passes of about 3 h 15 min in all, three independent checks, render 64 CPU-s per second.
   **Waiting on owner:** proceed or hold; if proceed, the 2–2.5 minute video.
+
+## 29 Nov (evening IST) — PROJECT PAUSED by the owner
+- Owner after sample 7: "this is not working correctly for now, and we will need to pause this
+  project for now." May resume in 15 days to a month. He asked for everything to be saved to
+  Google Drive with a summary and the technical setup, so a new session can pick it up.
+- Drive folder renamed to **Universe Undelivered Series for YouTube** (same id). New subfolder
+  `06-pause-archive-2026-11-29` (id `1DRSHs0Yd9Vs8BHPaCVP11MafsWCEWRi4`): A repo snapshot
+  (`1Q4VK8ORm2s4Um-f8B0JXY5gNGggLepGP`), B working assets (`11OwkqojxXpQ-QbGp8FxVJbfLdD8ExI5L`),
+  C 1080p masters (`1a2f4DpDoYKkVmBi76YqKiFvfc0TN0X-q`), D watch-and-listen copies
+  (`1WYONwXJauJNcMcnHQi9tlUjA5Hen31Ym`).
+- Written: `PAUSE-HANDOVER.md` (summary, timeline, technical setup, where things are, how to
+  resume), `production/ENVIRONMENT.md` (software to reinstall).
+- All production work stopped. No agents left running after the upload finishes.

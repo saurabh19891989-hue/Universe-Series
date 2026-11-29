@@ -1,5 +1,10 @@
 # Universe Undelivered (channel: Legends Overheard) — project rules
 
+**PROJECT PAUSED by the owner on 29 Nov 2026. Read `PAUSE-HANDOVER.md` first:** it says what was
+tried, where we stopped, the technical setup, where everything is saved (GitHub and the Drive
+folder "Universe Undelivered Series for YouTube") and how to resume. Ask the owner what he wants
+before restarting any production work.
+
 Working title was "Secret Universe"; older files still use it.
 
 Original YouTube fiction series. Real space footage is the set; the story, characters and
@@ -78,8 +83,10 @@ mechanical work, Fable only for the showrunner. Do not spawn subagents on Fable.
 - `assets/` footage manifests and credits
 - `production/` tools and tests; `samples/` small review samples
 - `episodes/ENN/` brief, outline, script, shotlist, review, credits, WHERE-I-STOPPED.md
-- Google Drive (owner's alumni.iitd account): folder `Secret-Universe-Series`
+- Google Drive (owner's alumni.iitd account): folder `Universe Undelivered Series for YouTube`
+  (renamed 29 Nov from `Secret-Universe-Series`)
   id `1b128WbDC7xrUCYKpxGzg6PyYXZ_s4Z98`; subfolders `01-samples-for-review`
   (`1nONmvgycQCzwYwPkZwBzElXSnHrqFmN2`), `02-episodes` (`15smuw3a-OWq7rsEOB5aiJq4kQUT7ecQ8`),
-  `03-channel-kit` (`11vWxvyusNLGXtmJ90D6HAV1sH_lXo7OP`).
+  `03-channel-kit` (`11vWxvyusNLGXtmJ90D6HAV1sH_lXo7OP`), `06-pause-archive-2026-11-29`
+  (`1DRSHs0Yd9Vs8BHPaCVP11MafsWCEWRi4`).
 - Git: develop on branch `claude/fervent-dirac-kbkcyh`.
