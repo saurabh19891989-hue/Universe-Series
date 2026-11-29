@@ -674,3 +674,10 @@ Gemini API key is saved as a network secret on the Default environment
   nose line; Jax not measurable, "solid by eye". Stabilised side-by-side clip delivered.
   Showrunner looked at a head-locked 12 fps strip of Jax: holds; one odd blocky-teeth frame.
   Critic's stability check running. Simple-style fallback still building.
+- **Critic's stability check (pass 4):** sideways slide of the lower face is FIXED by the
+  critic's own measurement (chin within ~±1 px of the nose for Mira and Jax; rides with the
+  head). NOT READY for one blocker: a hard-edged lighter rectangle beside Jax's mouth on open
+  shapes. Likely cause of the owner's "top half moving different": Mira's brows jump up to
+  ±7 px during blinks. Also: Mira's rest mouth is a different drawing ~5 px off her talking
+  shapes (8 visible steps); Jax's lower lip vanishes on some frames; one block-teeth shape.
+  Builder on a final targeted pass; then to the owner together with the simple-style test.

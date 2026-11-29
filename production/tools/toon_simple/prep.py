@@ -98,5 +98,25 @@ def build(c):
         print(c, p, "inliers", n, "M", np.round(np.asarray(M), 3).tolist(), flush=True)
     json.dump(info, open(f"{RIG}/{c}_reg.json", "w"), indent=1)
 
+def tap_lift(c="mira", touch="g5b", under="g3b", out="g5t", pivot=(1080, 1560), ang=1.6):
+    """a code-made in-between for the tap: the tapping arm of `touch` (its own drawing, cut by the difference to `under`,
+    where the arm is down) rotated a little about the elbow, lifting the fingertip off the form; the vacated area
+    shows `under` (same form, same costume). Canvas (2x) coordinates."""
+    rd = lambda n: cv2.cvtColor(cv2.imread(f"{RIG}/{c}_{n}.png", cv2.IMREAD_UNCHANGED), cv2.COLOR_BGRA2RGBA).astype(np.float32) / 255
+    a, b = rd(touch), rd(under)
+    d = (np.abs(a - b).max(2) > 0.2).astype(np.uint8); d = cv2.morphologyEx(d, cv2.MORPH_OPEN, np.ones((5, 5), np.uint8))
+    n, lab, st, _ = cv2.connectedComponentsWithStats(d, 8); i = np.argmax(st[1:, 4]) + 1
+    m = cv2.dilate((lab == i).astype(np.uint8), np.ones((7, 7), np.uint8))
+    m = cv2.morphologyEx(m, cv2.MORPH_CLOSE, np.ones((25, 25), np.uint8)).astype(np.float32)
+    m = cv2.GaussianBlur(m, (0, 0), 1.2)[..., None]
+    R = cv2.getRotationMatrix2D(pivot, ang, 1.0)
+    arm = cv2.warpAffine(a * m, R, (a.shape[1], a.shape[0]), flags=cv2.INTER_LINEAR)
+    am = cv2.warpAffine(m, R, (a.shape[1], a.shape[0]))[..., None]
+    o = a * (1 - m) + b * m                                   # arm removed: what is under it
+    o = o * (1 - am) + arm                                    # the lifted arm on top (premultiplied by its mask)
+    cv2.imwrite(f"{RIG}/{c}_{out}.png", cv2.cvtColor((np.clip(o, 0, 1) * 255 + 0.5).astype(np.uint8), cv2.COLOR_RGBA2BGRA))
+    print("derived", c, out)
+
 if __name__ == "__main__":
     for c in (sys.argv[1:] or list(RIGS)): build(c)
+    if not sys.argv[1:] or "mira" in sys.argv[1:]: tap_lift()

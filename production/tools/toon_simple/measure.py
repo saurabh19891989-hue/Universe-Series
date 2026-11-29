@@ -28,7 +28,7 @@ for i in range(nf):
     nx = r["nose_base"][0] * K
     mo, (x0, y0) = F.mouth_only(c, st)
     ys, xs = np.nonzero(mo[..., 3] > 20)
-    mcx = (xs.min() + xs.max()) / 2 + x0 if len(xs) else float("nan")
+    mcx = (xs.min() + xs.max() + 1) / 2 + x0 if len(xs) else float("nan")
     full = F.render_head(c, body, st); bare = F.render_head(c, body, st, features=False)
     if c not in still: still[c] = F.render_head(c, Rr.body(c, "blank"), dict(mouth="X", jaw=0, lift=0), features=False)
     cx, cy = r["chin"][0] * K, r["chin"][1] * K; s = 24 * K
@@ -41,7 +41,7 @@ for i in range(nf):
         bx0, bx1, by0, by1 = int(mc[0] * K - hw), int(mc[0] * K + hw), int(mc[1] * K - hw * 0.8), int(mc[1] * K + hw * 1.2)
         d = np.abs(full[by0:by1, bx0:bx1, :3].astype(int) - bare[by0:by1, bx0:bx1, :3].astype(int)).max(2) > 30
         yy, xx = np.nonzero(d)
-        if len(xx): vis = (xx.min() + xx.max()) / 2 + bx0
+        if len(xx): vis = (xx.min() + xx.max() + 1) / 2 + bx0
     rows.append(dict(f=i, t=round(t, 3), char=c, mouth=st["mouth"], nose_x=nx, mouth_cx=mcx, mouth_dx=mcx - nx,
                      visible_mouth_dx=vis - nx, chin_dx=chin_dx, chin_dy=chin_dy, nose_dx=nose_dx))
 json.dump(rows, open(f"{OUT}/measure.json", "w"), indent=0)

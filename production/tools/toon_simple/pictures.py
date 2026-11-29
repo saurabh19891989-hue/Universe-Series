@@ -155,6 +155,15 @@ WAVE5 = {
 WAVE5["mira_g5b"] = ("mira", "mira_g4", "mira_g5", "her RIGHT index finger now presses onto the middle of the form (tapping it), "
               "the pointing hand moved only a finger's length from where it is in reference image 1; the form and her LEFT hand stay EXACTLY "
               "where they are in reference image 1 (same size, same position, same angle).")
+WAVE5["mira_g4b"] = ("mira", "mira_g5b", "mira_g4", "her RIGHT index finger is lifted just off the form - a small gap of about "
+              "one finger's width between the fingertip and the sheet, the hand moved back toward her by that much and nothing else; the "
+              "brown shoulder strap, the form and her LEFT hand stay EXACTLY as in reference image 1.")
+WAVE5["mira_g2b"] = ("mira", "mira_g3b", "mira_g2", "her LEFT hand holds the SAME white form (same size and design as reference image 1) "
+              "lower down, at the height of her belt, tilted slightly toward the viewer, as in reference image 3; her RIGHT arm hangs relaxed "
+              "exactly as in reference image 1.")
+WAVE5["mira_g25b"] = ("mira", "mira_g3b", "mira_g2", "her LEFT hand holds the SAME white form (same size and design as reference image 1) "
+              "halfway between belt height and where it is in reference image 1: at the height of her lower ribs; her RIGHT arm hangs "
+              "relaxed exactly as in reference image 1.")
 def wave5():
     for n, (c, base, other, pose) in WAVE5.items():
         JOBS[n] = (STY + "\n" + INB.format(pose=pose, fingers=FING[c]) + "\n" + GREEN,

@@ -5,11 +5,11 @@ import sys, os, cv2, numpy as np
 R, O = sys.argv[1], sys.argv[2]; os.makedirs(O, exist_ok=True)
 FPS = 24
 # shot: (name, first frame, last frame, face box (cx, cy, half), hand box (x0, y0, x1, y1))
-SH = [("1_mira", 0, 100, (720, 390, 230), (560, 520, 1260, 1080)),
-      ("2_jax", 101, 239, (1180, 400, 220), (640, 500, 1720, 1000)),
+SH = [("1_mira", 0, 100, (760, 380, 230), (560, 430, 1400, 1080)),
+      ("2_jax", 101, 239, (930, 370, 220), (0, 520, 1920, 1080)),
       ("3_mira_cu", 240, 321, (820, 520, 330), None),
       ("4_jax_cu", 322, 383, (1100, 520, 330), None),
-      ("5_baron", 384, 515, (760, 420, 260), (120, 380, 620, 900))]
+      ("5_baron", 384, 515, (760, 440, 260), (40, 280, 720, 1000))]
 def tile(f, box, w=380):
     im = cv2.imread(f"{R}/frames/f_{f:04d}.jpg")
     if len(box) == 3: cx, cy, h = box; x0, y0, x1, y1 = cx - h, cy - h, cx + h, cy + h

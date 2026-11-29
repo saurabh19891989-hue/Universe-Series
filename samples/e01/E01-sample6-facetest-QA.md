@@ -208,3 +208,153 @@ entrance is still fast. Shots 3 and 4 could be shown today.
 
 Not checked: audio (lip-sync was judged only from the order of mouth shapes); other displays;
 anything outside this clip.
+
+---
+
+# Check 3 (face stability) — rebuilt talking faces, 29 Nov
+
+The owner said Mira's face moves sideways, with the top and bottom halves behaving
+differently, and that Jax is better but could improve. The builder rebuilt the talking faces
+so that the jaw is the base drawing moved straight down, and only the lips, teeth and tongue
+come from the chart.
+
+Clips checked:
+- `E01-sample6-facetest-720p.mp4`: 516 frames, every one exported.
+- `E01-sample6-facetest-stabilised-720p.mp4`: 212 frames, every one exported. The left half
+  is a head-locked, enlarged canvas; the right half is the final picture.
+
+Canvas segments, matched to the final clip by image matching:
+
+| Line | Canvas frames | Final frames |
+|---|---|---|
+| Mira line 1 | 0–27 | 29–56 |
+| Jax line 2 | 28–133 | 109–214 |
+| Mira line 3 | 134–186 | 248–300 |
+| Jax line 4 | 187–211 | 328–352 |
+
+Converting canvas pixels to pixels at 1080p uses the measured scale for each shot: Mira ×0.743,
+Jax shot 2 ×0.585, Jax shot 4 ×0.773. **I did not hear the audio.** I used my own measurements
+throughout, not the builder's `measure.json`.
+
+## Numbers (my own measurements)
+
+**A. Head-locked canvas: the face below the nose measured against the nose.** I used template
+tracking for the nose and chin, and a lip-colour mask for the lip corners.
+
+| | Nose drift | Chin x vs nose | Lip-corner midpoint vs nose | Jaw drop (straight down) |
+|---|---|---|---|---|
+| Mira, line 1 | 0 | within ±1.1 px | 5.2 px spread (canvas 315→322) | up to 18.6 px |
+| Mira, line 3 | 0 | within ±0.8 px | 5.2 px spread | up to 18.6 px |
+| Jax, line 2 | 0 | within ±0.5 px | 2.9 px spread | up to 7.5 px |
+| Jax, line 4 | 0 | within ±0.7 px | 3.9 px spread | up to 7.7 px |
+
+All values are at 1080p.
+
+- **The chin and jaw are now locked to the nose.** There is no sideways swim of the lower face
+  on either character. This is the defect the owner described, and it is fixed.
+- **Mira's mouth centre: the builder's claim of about ±1.3 px is not what I measure.** Within
+  her speech shapes the corner midpoint stays inside 1.9 px. But her resting smile (the base
+  drawing's closed lips) sits about 5 px to the right of her speech shapes, and is tilted more
+  (5.4° against 2.6–3.7°). So every time she goes from rest to talking, or back, the mouth
+  steps about 5 px sideways, and the lip style changes at the same moment (see M2). This
+  happens 8 times in her two lines. It is the most likely remaining cause of "the bottom half
+  is shifting". Evidence p3-05.
+- **Jax's mouth centre** is within 3–4 px and changes smoothly between shapes.
+
+**B. Final clip, with head motion.** I tracked the upper face (eyes and nose) as the head with
+a rigid fit, and the jaw block below the mouth separately. The figure is how far the jaw sits
+from where the head says it should be, horizontally, at 1080p:
+
+| Shot | Range | Largest change in one frame | Head motion in the shot |
+|---|---|---|---|
+| Mira, shot 1 | −3.0 to −0.8 px | 0.66 px | ±1° turn, 15 px travel |
+| Mira, shot 3 | −2.6 to 0.0 px | 0.45 px | ±1.8° turn, 17 px travel |
+| Jax, shot 2 | +0.25 to +2.3 px | 0.17 px | ±0.4° turn |
+| Jax, shot 4 | within ±0.7 px | 0.54 px | ±1.7° turn |
+
+For Jax shot 4, the rigid fit jumps when his eye drawing changes, so I measured nose against
+chin directly. The value reaches −2.9 px only at f334–338, where the open mouth gets into the
+chin template.
+
+**The lower face rides with the head.** It does not lag, swim or slide. The only drift is a
+slow 2–3 px over several seconds, which is not visible. Blink frames were measured separately
+(next section).
+
+**C. The top half: eyes and brows against the head.** When Mira blinks, her brows move.
+- On the head-locked canvas, frames 165→170 (final f279–284), the brow centre goes
+  +10, +6, −4, +6, +10, 0 canvas px sideways and 0, +5, +3, −2, +3, +5 vertically. That is a
+  zigzag of up to about **±7 px sideways and 4 px vertically at 1080p**.
+- The blink drawings also have slightly different brow shapes (the area of the brow drawing
+  changes by up to 9%).
+- The same happens in all three of her blinks: final f59–63, f280–284 and f303–307.
+- This is very likely the owner's "top half is moving different". Evidence p3-04.
+- Outside blinks the eyes and brows are locked (0 px). Jax has no blinks in these shots.
+
+## Defects found
+
+| # | Who | Frames | What | Severity | Fix |
+|---|---|---|---|---|---|
+| J1 | Jax | Every wide or open shape; very clear in the close-up, final f333–336, f341–343 and f348–349 | **A hard-edged rectangular skin patch to the right of the mouth.** It is flat, stubble-free and lighter, with straight vertical and horizontal edges and a second copy of the cyan rim line inside it. It flashes on with every open shape and off at rest. Evidence p3-01. | BLOCKER (close-up) / NOTICEABLE (medium shot 2) | Clip the jaw-move region to the face outline, keep the rim line outside it, and carry the stubble texture across instead of a flat fill. |
+| J2 | Jax | Canvas 37, 92–93, 123–126 = final 118, 173–174, 204–207 | **The lower lip disappears.** Upper teeth or upper lip sit over bare, smooth skin, and the chin tuft floats lower and blotchy, about 10 px under where it should be. Evidence p3-02. | NOTICEABLE | Those cells (the near-closed and pressed shapes) need the lower lip drawn, and the tuft offset taken from the actual jaw drop of that cell. |
+| J3 | Jax | Final 133, 148, 170, 198 (shot 2) and 332, 339 (shot 4) | **The "teeth block" cell.** Over-large square teeth, and the lower lip is cut away at the left corner. It reads as a grimace or a denture, not speech. Evidence p3-03. | NOTICEABLE | Redraw the cell with normal-size teeth and an intact lip corner, or use the EH cell in its place. |
+| M1 | Mira | Final 59–63, 280–284, 303–307 | Brows slide and change shape during blinks (about ±7 px). Evidence p3-04. | NOTICEABLE (the owner's "top half") | Blink cells must reuse the base brows unchanged; animate only the lids. |
+| M2 | Mira | Every rest↔speech change (8 times) | The resting smile sits about 5 px right of the speech shapes and is drawn differently: lighter pink, a thin outline only on the upper lip, upturned dotted corners. The speech shapes are darker red with a heavy outline. The lips change style and position together. Evidence p3-05. | NOTICEABLE | Use a chart "rest" cell drawn in the speech-lip style and registered on the same centre, instead of the base drawing's lips. Or recolour and re-register the base lips to match. |
+| M3 | Mira | Final 39–42, 45, 49–50, 262–263, 266–270, 275–279, 290–294 | A stray short dark dash on her left jaw appears on open shapes only, so it flickers on and off. Evidence p3-06. | MINOR | Clean that stroke out of the jaw-move layer. |
+| M4 | Mira | Final 43–44 (canvas 14–15) and similar thin "teeth" shapes | A faint chin-crease shadow under the lower lip (the builder reported it). It is soft and small. Evidence p3-06. | MINOR | Lighten it or remove it. |
+| M5 | Mira | Final 280–282 | A faint ghost of the open-eye lid crease above the closed lid in the blink cells (also seen in pass 2). | MINOR | — |
+
+## Changed arms (checked once)
+
+- **Mira's paper arm (f10–29):** the paper and then the hand slide up from the bottom edge of
+  the frame on a continuous path, and the hand matches her skin and size. No pop and no
+  detached piece. Fixed compared with pass 2 (no more floating paper or 40° snap).
+- **The Baron's arm, in (f394–409) and out (f470–485):** it slides up from, and back down
+  past, the bottom of the frame at 20–27 px per frame. The glove's size is constant while fully
+  in frame (16.3–17.5 k pixels of glove, under 7% variation). The old one-frame 230 px drop is
+  gone: during the hold (f410–469) the finger does small in-place wags and tilts, with the
+  largest step 17 px, which reads as gesture. **N1 from pass 2 is fixed; row 17 (pops in and
+  out) is fixed.**
+- Not re-checked here: the Baron's face, which the builder says is unchanged, so the pass-2
+  issues still stand (mouth barely visible, wink-like blink, dark spill at f411–413 in the
+  pass-2 build). Also not re-checked: Jax's second plea step, which the builder says is not
+  fixed.
+
+## Per-character verdict
+
+- **Mira: MOSTLY HOLDS.** The chin and jaw are locked to the head (within ±1 px), and the lower
+  face rides with the head with no swimming. It does not hold in two places:
+  1. Her brows slide during each of her 3 blinks.
+  2. Her mouth steps about 5 px sideways and changes lip style every time it goes between
+     rest and talking.
+
+  Both are short, repeated events of the kind the owner noticed.
+- **Jax: MOSTLY HOLDS geometrically.** The chin is within ±0.7 px, the mouth centre within
+  3–4 px, and the lower face rides with the head. But on the close-up the face does not read
+  as one solid surface: a rectangular skin patch flashes beside his mouth on every open shape.
+  Add to that the lip-less frames with a floating tuft, and the block-teeth cell.
+
+## What a critical owner would still complain about (in order)
+
+1. Jax, close-up: "there's a box next to his mouth": the flat, hard-edged patch flashing with
+   every open shape (J1).
+2. Mira: "her eyebrows jump when she blinks" (M1).
+3. Mira: "her lips change when she stops talking": the resting smile is a different colour
+   and outline and sits about 5 px to one side (M2).
+4. Jax: "his lower lip disappears" and "the teeth look fake" (J2, J3).
+5. Small things he may catch on a second look: the dash on Mira's jaw (M3) and the chin
+   crease (M4).
+
+## Overall verdict (check 3)
+
+**NOT READY.** One blocker remains: Jax's hard patch in the close-up (J1). It is a mask fix and
+should be cheap. With J1 fixed, this becomes **SHOW WITH NAMED CAVEATS**:
+- Mira's brows move during blinks.
+- Mira's resting lips differ from her speaking lips.
+- Jax has a few lip-less and block-teeth frames.
+- The Baron's face is unchanged from pass 2.
+
+The main complaint, the lower face sliding against the upper face, is fixed for both
+characters by measurement.
+
+Evidence images (this check replaces the earlier ones) are in `samples/e01/sample6-facetest-QA/`,
+`p3-01` to `p3-06`.
