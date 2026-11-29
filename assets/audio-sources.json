@@ -73,7 +73,8 @@
    "retrieved": "2026-11-28",
    "credit": "\"Room Tone - Large Interior with AC.wav\" by qreiff (freesound.org, CC0)",
    "used_in": [
-    "samples/audio/upgrade-28nov/09-customs-scene-AFTER-56s.mp3"
+    "samples/audio/upgrade-28nov/09-customs-scene-AFTER-56s.mp3",
+    "E01 sample 7 mix (scratchpad s7/sample7-mix.wav)"
    ],
    "status": "used",
    "local_path": "${SCRATCH}/audio2/fx_real/roomtone_large_interior_ac.wav"
@@ -94,7 +95,8 @@
    "retrieved": "2026-11-28",
    "credit": "\"Ambience Empty Office Hallway (Stereo)\" by Sheyvan (freesound.org, CC0)",
    "used_in": [
-    "samples/audio/upgrade-28nov/09-customs-scene-AFTER-56s.mp3"
+    "samples/audio/upgrade-28nov/09-customs-scene-AFTER-56s.mp3",
+    "E01 sample 7 mix (scratchpad s7/sample7-mix.wav)"
    ],
    "status": "used",
    "local_path": "${SCRATCH}/audio2/fx_real/roomtone_empty_office_hallway.wav"
@@ -115,7 +117,8 @@
    "retrieved": "2026-11-28",
    "credit": "\"room tone depanneur corner store fluorescent light only hum Montreal, Canada.flac\" by kyles (freesound.org, CC0)",
    "used_in": [
-    "samples/audio/upgrade-28nov/09-customs-scene-AFTER-56s.mp3"
+    "samples/audio/upgrade-28nov/09-customs-scene-AFTER-56s.mp3",
+    "E01 sample 7 mix (scratchpad s7/sample7-mix.wav)"
    ],
    "status": "used",
    "local_path": "${SCRATCH}/audio2/fx_real/fluorescent_hum_store.wav"
@@ -136,7 +139,8 @@
    "retrieved": "2026-11-28",
    "credit": "\"footsteps shoes walk hard floor stone patio nice.flac\" by kyles (freesound.org, CC0)",
    "used_in": [
-    "samples/audio/upgrade-28nov/09-customs-scene-AFTER-56s.mp3"
+    "samples/audio/upgrade-28nov/09-customs-scene-AFTER-56s.mp3",
+    "E01 sample 7 mix (scratchpad s7/sample7-mix.wav)"
    ],
    "status": "used",
    "local_path": "${SCRATCH}/audio2/fx_real/footsteps_shoes_hard_floor.wav"
@@ -176,7 +180,8 @@
    "retrieved": "2026-11-28",
    "credit": "\"17_stamp, rubber, plastic.wav\" by 15FPanska_KristynaHaupt (freesound.org, CC0)",
    "used_in": [
-    "samples/audio/upgrade-28nov/09-customs-scene-AFTER-56s.mp3"
+    "samples/audio/upgrade-28nov/09-customs-scene-AFTER-56s.mp3",
+    "E01 sample 7 mix (scratchpad s7/sample7-mix.wav)"
    ],
    "status": "used",
    "local_path": "${SCRATCH}/audio2/fx_real/rubber_stamp_plastic.wav"
@@ -196,8 +201,10 @@
    "duration_s": 5.23477,
    "retrieved": "2026-11-28",
    "credit": "\"es-stamp.wav\" by eddies2000 (freesound.org, CC0)",
-   "used_in": [],
-   "status": "fetched, not yet used (library stock)",
+   "used_in": [
+    "E01 sample 7 mix (scratchpad s7/sample7-mix.wav)"
+   ],
+   "status": "used",
    "local_path": "${SCRATCH}/audio2/fx_real/stamp_es.wav"
   },
   {
@@ -237,7 +244,8 @@
    "retrieved": "2026-11-28",
    "credit": "\"paper rustling.wav\" by 12beesinatrenchcoat (freesound.org, CC0)",
    "used_in": [
-    "samples/audio/upgrade-28nov/09-customs-scene-AFTER-56s.mp3"
+    "samples/audio/upgrade-28nov/09-customs-scene-AFTER-56s.mp3",
+    "E01 sample 7 mix (scratchpad s7/sample7-mix.wav)"
    ],
    "status": "used",
    "local_path": "${SCRATCH}/audio2/fx_real/paper_rustling.wav"
@@ -258,7 +266,8 @@
    "retrieved": "2026-11-28",
    "credit": "\"clothing movement\" by Kodack (freesound.org, CC0)",
    "used_in": [
-    "samples/audio/upgrade-28nov/09-customs-scene-AFTER-56s.mp3"
+    "samples/audio/upgrade-28nov/09-customs-scene-AFTER-56s.mp3",
+    "E01 sample 7 mix (scratchpad s7/sample7-mix.wav)"
    ],
    "status": "used",
    "local_path": "${SCRATCH}/audio2/fx_real/clothing_movement.wav"
@@ -278,8 +287,10 @@
    "duration_s": 49.2852,
    "retrieved": "2026-11-28",
    "credit": "\"Clothes movements (walking foley)\" by xkeril (freesound.org, CC0)",
-   "used_in": [],
-   "status": "fetched, not yet used (library stock)",
+   "used_in": [
+    "E01 sample 7 mix (scratchpad s7/sample7-mix.wav)"
+   ],
+   "status": "used",
    "local_path": "${SCRATCH}/audio2/fx_real/clothes_walking_foley.wav"
   },
   {
@@ -297,8 +308,10 @@
    "duration_s": 16.7366,
    "retrieved": "2026-11-28",
    "credit": "\"$ Office chair - creaky.wav\" by kennydoug (freesound.org, CC0)",
-   "used_in": [],
-   "status": "fetched, not yet used (library stock)",
+   "used_in": [
+    "E01 sample 7 mix (scratchpad s7/sample7-mix.wav)"
+   ],
+   "status": "used",
    "local_path": "${SCRATCH}/audio2/fx_real/office_chair_creaky.wav"
   },
   {
@@ -317,7 +330,8 @@
    "retrieved": "2026-11-28",
    "credit": "\"banging on door, table, wood, metal, desk.\" by HenryHardhat (freesound.org, CC0)",
    "used_in": [
-    "samples/audio/upgrade-28nov/09-customs-scene-AFTER-56s.mp3"
+    "samples/audio/upgrade-28nov/09-customs-scene-AFTER-56s.mp3",
+    "E01 sample 7 mix (scratchpad s7/sample7-mix.wav)"
    ],
    "status": "used",
    "local_path": "${SCRATCH}/audio2/fx_real/bang_table_desk.wav"

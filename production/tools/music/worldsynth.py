@@ -305,6 +305,15 @@ def render_track(spec, pm_inst, length):
             lim = 10 * np.sqrt((act ** 2).mean())
             out = np.where(np.abs(out) > lim * 0.7, np.sign(out) * (lim * 0.7 + lim * 0.3 *
                            np.tanh((np.abs(out) - lim * 0.7) / (lim * 0.3))), out)
+    # CC7 x CC11 expression curves (swells, fades), same law as sfzr.render_track (fixed 29 Nov: synth tracks
+    # used to ignore them, so Cue.swell() did nothing on worldsynth instruments)
+    cc7 = [(c.time, c.value) for c in pm_inst.control_changes if c.number == 7]
+    cc11 = [(c.time, c.value) for c in pm_inst.control_changes if c.number == 11]
+    if cc7 or cc11:
+        import sfzr
+        tt = np.arange(n) / SR
+        out = out * ((sfzr.cc_curve(cc7, 100)(tt) / 127.0) ** 2 * (sfzr.cc_curve(cc11, 127)(tt) / 127.0) ** 2
+                     / ((100 / 127.0) ** 2))
     x = out.astype(np.float32)[:, None]
     eqb = PLUCK.get(name, WIND.get(name, {})).get("eq", [])
     if name in DRUM:

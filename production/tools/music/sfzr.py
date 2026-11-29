@@ -335,6 +335,20 @@ def curve_fn(events, default, total):
     return lambda t: np.interp(t, ts, vs, left=vs[0], right=vs[-1]).astype(np.float32)
 
 
+def cc_curve(events, default):
+    """MIDI controller semantics: `default` before the first event, then each value holds until the next.
+    Events keep their written order at equal times (the later one wins). Cue.cc_ramp/swell write dense steps,
+    so ramps stay ramps. Fixed 29 Nov: the old interp ramped linearly from the track's initial CC to the first
+    swell, so notes before a late swell played at the wrong level."""
+    ev = sorted(events, key=lambda e: e[0])
+    ts = np.array([e[0] for e in ev]); vs = np.array([e[1] for e in ev], dtype=np.float32)
+
+    def f(t):
+        i = np.searchsorted(ts, t, side="right") - 1
+        return np.where(i >= 0, vs[np.clip(i, 0, len(vs) - 1)], default).astype(np.float32)
+    return f
+
+
 def bend_curve(bends):
     """MIDI pitch-bend semantics: 0 before the first event, then each value holds until the next
     (sulib Cue.bend writes dense steps, so ramps stay ramps). Fixed 28 Nov: the old linear interp
@@ -365,7 +379,7 @@ def render_track(inst, pm_inst, length_s, seed=0, release=None, vel_scale=1.0):
     t = np.arange(len(buf)) / SR
     cc7 = [(c.time, c.value) for c in pm_inst.control_changes if c.number == 7]
     cc11 = [(c.time, c.value) for c in pm_inst.control_changes if c.number == 11]
-    g = (curve_fn(cc7, 100, length_s)(t) / 127.0) ** 2 * (curve_fn(cc11, 127, length_s)(t) / 127.0) ** 2
+    g = (cc_curve(cc7, 100)(t) / 127.0) ** 2 * (cc_curve(cc11, 127)(t) / 127.0) ** 2
     return buf * g[:, None]
 
 

@@ -2,13 +2,13 @@
 
 Cue(bpm=60): one beat = one second of picture time, so every note sits at its picture time.
 Shape (no wall-to-wall bed; every entry swells in, every exit rings or fades out):
-  0.0- 3.4  Mira's world: a tanpura on F fades in, two santoor 'clock' notes before the stamp (1.21),
-            air for the stamp and "Next.", one santoor glance as she looks up (2.6)
+  0.0- 3.4  Mira's world: a tanpura on F fades in, two santoor 'clock' notes before the stamp lifts (0.42;
+            impact 0.58), air for the stamp, page and "Next.", one santoor note on her head turn (2.9)
   3.4-11.9  Jax's colour arrives on his walk: guitar swing + pizz on his footfalls (the picture's walk
             cycle: contacts every 0.556 s), a clarinet head between the lines; it slows with him and
             lands on a soft chord at the stop (10.9) that rings out by ~12 s
  11.9-17.3  air (her reading, his pitch, "aunt")
- 17.4-21.0  a bansuri 'hm' before she lifts the form; two soft santoor notes doubling her finger taps
+ 17.4-21.0  a bansuri 'hm' before she lifts the form; two soft santoor notes doubling her finger taps (20.38, 20.80)
  22.0-27.3  Jax's plea: clarinet + guitar very low under him, a vibes sparkle after "Section twelve",
             eased out as his hands come down (26.3-27.3) - out before "There are nine sections."
  27.3-29.2  air before his retort; 29.25-31.2 a sly low bassoon under the lean, fading
@@ -36,8 +36,9 @@ def cue():
     # --- 0-3.4 Mira's world
     W.tanpura(c, "tanpura", 0.0, 4.0, sa="F3", cycle=2.0, vel=46)
     c.swell("tanpura", 0.0, 1.6, 20, 100); c.swell("tanpura", 2.4, 3.6, 100, 25)
-    c.note("santoor", "C6", 0.30, 0.4, 40); c.note("santoor", "A5", 0.68, 0.5, 36)
-    c.note("santoor", "G5", 2.62, 0.8, 38)                       # she looks up
+    # pass 3 picture: stamp lifts 0.42, impact 0.58, page 0.85-2.3, "Next." 1.6, head turn 2.9
+    c.note("santoor", "C6", 0.12, 0.3, 40); c.note("santoor", "A5", 0.30, 0.4, 36)   # before the lift: air for the stamp
+    c.note("santoor", "G5", 2.90, 0.8, 38)                       # on her head turn
     # --- 3.4-11.9 Jax's walk (his colour arrives)
     for i, t in enumerate(STEPS):
         if t < 10.5:
@@ -57,7 +58,7 @@ def cue():
     # --- 17.4-21.0 her reaction and the taps
     at(c, "bansuri", "A5:e C6:q", 17.45, 0.45, 46)
     c.bend("bansuri", 17.45 + 0.45 * 0.5, 17.45 + 0.45 * 0.5 + 0.2, -150, 0)
-    c.note("santoor", "F5", 20.19, 0.3, 34); c.note("santoor", "C6", 20.58, 0.5, 32)
+    c.note("santoor", "F5", 20.38, 0.3, 34); c.note("santoor", "C6", 20.80, 0.5, 32)   # on the two taps
     # --- 22.0-27.3 Jax's plea (very low under him), eased out by 27.3
     for k in range(4):
         t0 = 22.2 + k * 1.03

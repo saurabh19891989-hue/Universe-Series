@@ -8,9 +8,8 @@ python3 sample7_mix.py CUE.wav OUT_DIR [--fx-times times.json]
   --fx-times: JSON {name: seconds or [seconds...]} overriding any entry of FX_TIMES below, so a picture
             re-time only needs new numbers (effects live on their own stem; re-run takes ~15 s).
 
-Sync points were read from the picture where possible (see the cue sheet): the stamp from the paper's
-lowest point in the wide (1.21), the taps from the hand's motion (20.19, 20.58 - NOT the 19.8/20.1 in the
-shot list's gesture_beats: at 19.8 the hand is not in frame yet), footsteps from the builder's walk cycle
+Sync points (pass 3 picture, 29 Nov): the coordinator's renderer keyframes and frame checks, the stamp impact
+re-checked here (frame 14 = 0.583 s; desk shake visible from frame 15); taps 20.38 / 20.80 (first touch 20.0); footsteps from the builder's walk cycle
 (production/tools/toon/s7.py: contact every 1/1.8 s from each walk shot's start; stop 10.9).
 Mira gets the LIGHTER chain (recast voice D2 is already light: <250 Hz 11 %): gentle high-pass, no low-mid
 scoop, a small presence lift, 2:1 compression, light de-ess. Jax: the v3 chain. Hall: Masonic Lodge, -21 dB.
@@ -39,15 +38,18 @@ IR = os.path.join(SCR, "audio2", "libs", "voxengo", "Masonic Lodge.wav")
 TOTAL = SL["duration_s"]
 N = int(round(TOTAL * SR))
 
-FX_TIMES = {
-    "stamp": 1.21, "page_turn": 1.88,
+FX_TIMES = {      # pass 3 picture (29 Nov): renderer keyframes + frame checks
+    "stamp": 0.583, "page_turn": 1.45, "page_settle": 2.2,
     "steps_walk": [3.4 + k / 1.8 for k in range(5)],               # S2a knee-up pass (louder, closer)
     "steps_track": [6.0 + k / 1.8 for k in range(9)],              # S2b tracking, slowing to the stop
     "stop": 10.9,
-    "jax_cloth": [13.15, 16.45, 22.15, 25.0, 26.35, 29.25],       # pitch start, retort, plea up, beat, down, lean
-    "mira_cloth": [2.55, 18.15],                                    # looks up, lifts the form
-    "form_lift": 18.2, "form_settle": 19.45, "taps": [20.19, 20.58],
-    "lean_creak": 29.35,
+    "jax_cloth": [13.15, 16.45],                                    # pitch start, retort
+    "jax_long_cloth": [[22.0, 1.2], [24.9, 0.6], [26.05, 0.95], [29.15, 0.45]],  # [start, length]: plea up, beat, down, lean
+    "jax_dip": 22.15,                                               # shoulder dip inside the plea
+    "mira_cloth": [1.45, 2.9, 18.1],                                # looks up, head turn, lifts the form
+    "form_lift": 18.15, "form_settle": 19.0, "tap_touch": 20.0, "taps": [20.38, 20.80],
+    "form_lower": [21.1, 0.75],
+    "lean_creak": 29.45,
 }
 
 MUSIC_SPOT = [(3.4, 6.2, -2.0), (32.3, 37.5, -3.0)]   # walk a touch lower; the button kept small
@@ -152,15 +154,35 @@ def effects(T, ir, rng):
     hit(sc, T["stop"], -19, 0.0, 0.1, -9, var=False)               # the stop: a soft scuff
     hit(dsp.eq(cloth[3], [("hp", 200, 0.7)]), T["stop"] + 0.02, -22, 0.0)
     for k, t in enumerate(T["jax_cloth"]):
-        hit(dsp.eq(cloth[(k + 1) % len(cloth)], [("hp", 200, 0.7)]), t, -21 if k != 3 else -18, -0.2 if t < 16.2 else 0.0)
+        hit(dsp.eq(cloth[(k + 1) % len(cloth)], [("hp", 200, 0.7)]), t, -21, -0.2 if t < 16.2 else 0.0)
+    # the longer moves: a cloth take stretched over the move (slowed, faded in and out), not one swish
+    long_take = ld("clothes_walking_foley.wav", R)
+    for k, (t, d) in enumerate(T["jax_long_cloth"]):
+        seg = long_take[int((3.0 + 4.1 * k) * SR):int((3.0 + 4.1 * k) * SR) + int(d * 0.8 * SR)]
+        seg = fx3.vary(seg, rng, 0, 0.5)
+        n = int(d * SR); pos = np.linspace(0, len(seg) - 2, n)                  # stretch to the move's length
+        i0 = pos.astype(int); fr = (pos - i0)[:, None]; seg = seg[i0] * (1 - fr) + seg[i0 + 1] * fr
+        f = int(min(0.25, d / 3) * SR)
+        seg[:f] *= np.linspace(0, 1, f, dtype=np.float32)[:, None]; seg[-f:] *= np.linspace(1, 0, f, dtype=np.float32)[:, None]
+        seg = dsp.eq(seg.astype(np.float32), [("hp", 220, 0.7), ("lp", 7000, 0.7)])
+        hit(seg, t, -20 if k != 1 else -17, 0.0, 0.0, -14, var=False)
+    hit(dsp.eq(cloth[2], [("hp", 200, 0.7)]), T["jax_dip"], -22, 0.0)
     for k, t in enumerate(T["mira_cloth"]):
-        hit(dsp.eq(cloth[(k + 4) % len(cloth)], [("hp", 260, 0.7)]), t, -24, 0.15)
-    # the form: lift, settle, two finger taps (desk-knock transient, high-passed, + a paper tick)
+        hit(dsp.eq(cloth[(k + 4) % len(cloth)], [("hp", 260, 0.7)]), t, -25 if k < 2 else -23, 0.15 if t < 3.4 else 0.0)
+    # the page: turn and settle
+    hit(fx3.first_hit(ld("paper_slip_rustle.wav"), length=0.4), T["page_settle"], -24, 0.2, 0.35, -10)
+    # the form: lift, settle, first touch (soft), two taps, then lowered (paper + cloth, soft)
     hit(dsp.eq(ld("paper_slip_rustle.wav"), [("hp", 300, 0.7)]), T["form_lift"], -18, 0.0)
     hit(fx3.first_hit(ld("paper_card_slide_and_tap.wav"), length=0.25), T["form_settle"], -22, 0.0)
     knock = dsp.eq(fx3.first_hit(ld("bang_table_desk.wav", R), length=0.15), [("hp", 900, 0.7), ("lp", 6000, 0.7)])
+    hit(knock, T["tap_touch"], -24, 0.05, 0.0, -12)
     for k, t in enumerate(T["taps"]):
         hit(knock, t, -15 - k, 0.05, 0.0, -12)
+    t, d = T["form_lower"]
+    pr = fx3.first_hit(ld("paper_rustling.wav", R), length=d)
+    f = int(0.15 * SR); pr[:f] *= np.linspace(0, 1, f, dtype=np.float32)[:, None]
+    hit(dsp.eq(pr, [("hp", 300, 0.7)]), t, -22, 0.0, 0.0, -12)
+    hit(dsp.eq(cloth[5 % len(cloth)], [("hp", 260, 0.7)]), t + 0.1, -25, 0.0)
     creak = mix3.slice_onsets(ld("office_chair_creaky.wav", R), -16, 0.5, len_s=0.5)
     hit(dsp.eq(creak[1 % len(creak)], [("lp", 2000, 0.7), ("hp", 200, 0.7)]), T["lean_creak"], -27, 0.0)
     fx += dsp.convolve(room_in, ir, 0.015)
