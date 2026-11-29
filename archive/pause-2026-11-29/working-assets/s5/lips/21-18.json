@@ -1,0 +1,28 @@
+{
+  "metadata": {
+    "soundFile": "/tmp/claude-0/-home-user-Universe-Series/3757f133-43aa-510b-bfaf-b45b089ed136/scratchpad/e01/dialogue/E01_S21_L018_BARON.wav",
+    "duration": 3.52
+  },
+  "mouthCues": [
+    { "start": 0.00, "end": 0.10, "value": "X" },
+    { "start": 0.10, "end": 0.16, "value": "C" },
+    { "start": 0.16, "end": 0.22, "value": "B" },
+    { "start": 0.22, "end": 0.36, "value": "E" },
+    { "start": 0.36, "end": 0.64, "value": "B" },
+    { "start": 0.64, "end": 0.85, "value": "C" },
+    { "start": 0.85, "end": 0.98, "value": "B" },
+    { "start": 0.98, "end": 1.06, "value": "A" },
+    { "start": 1.06, "end": 1.21, "value": "C" },
+    { "start": 1.21, "end": 1.45, "value": "B" },
+    { "start": 1.45, "end": 1.52, "value": "C" },
+    { "start": 1.52, "end": 2.00, "value": "B" },
+    { "start": 2.00, "end": 2.07, "value": "G" },
+    { "start": 2.07, "end": 2.14, "value": "B" },
+    { "start": 2.14, "end": 2.35, "value": "C" },
+    { "start": 2.35, "end": 2.42, "value": "B" },
+    { "start": 2.42, "end": 2.50, "value": "A" },
+    { "start": 2.50, "end": 2.59, "value": "E" },
+    { "start": 2.59, "end": 2.80, "value": "H" },
+    { "start": 2.80, "end": 3.52, "value": "X" }
+  ]
+}

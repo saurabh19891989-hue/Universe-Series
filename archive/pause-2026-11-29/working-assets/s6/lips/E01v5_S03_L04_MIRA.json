@@ -1,0 +1,26 @@
+{
+  "metadata": {
+    "soundFile": "/tmp/claude-0/-home-user-Universe-Series/3757f133-43aa-510b-bfaf-b45b089ed136/scratchpad/s6/dialogue/E01v5_S03_L04_MIRA.wav",
+    "duration": 3.49
+  },
+  "mouthCues": [
+    { "start": 0.00, "end": 0.03, "value": "A" },
+    { "start": 0.03, "end": 0.12, "value": "D" },
+    { "start": 0.12, "end": 0.40, "value": "B" },
+    { "start": 0.40, "end": 0.54, "value": "F" },
+    { "start": 0.54, "end": 0.99, "value": "C" },
+    { "start": 0.99, "end": 1.35, "value": "B" },
+    { "start": 1.35, "end": 1.49, "value": "H" },
+    { "start": 1.49, "end": 1.70, "value": "B" },
+    { "start": 1.70, "end": 1.83, "value": "X" },
+    { "start": 1.83, "end": 2.19, "value": "B" },
+    { "start": 2.19, "end": 2.33, "value": "C" },
+    { "start": 2.33, "end": 2.40, "value": "B" },
+    { "start": 2.40, "end": 2.47, "value": "G" },
+    { "start": 2.47, "end": 2.54, "value": "E" },
+    { "start": 2.54, "end": 2.82, "value": "B" },
+    { "start": 2.82, "end": 2.89, "value": "C" },
+    { "start": 2.89, "end": 3.45, "value": "B" },
+    { "start": 3.45, "end": 3.49, "value": "X" }
+  ]
+}

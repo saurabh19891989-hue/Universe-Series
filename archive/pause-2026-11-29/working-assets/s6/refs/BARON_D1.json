@@ -1,0 +1,12 @@
+{
+ "name": "BARON_D1",
+ "engine": "Qwen3-TTS-12Hz-1.7B-VoiceDesign bf16",
+ "snapshot": "5ecdb67327fd37bb2e042aab12ff7391903235d3",
+ "seed": 11,
+ "desc": "A man in his late seventies, a weathered old sea captain: a deep, gravelly, slightly breathy old voice with a warm rasp. Grand and unhurried, a natural storyteller with a twinkle in his eye. Slow, rolling phrases.",
+ "text": "Hieronymus Karl Friedrich, Baron von Munchowzen. Hussar. Ambassador. Twice to the Moon, once on purpose. A postilion played this for me, long ago. A very cold night.",
+ "seconds": 16.08,
+ "compute_s": 247.6,
+ "threads": 3,
+ "sha256": "a36aa8e0df4216b0b4f869e3d98e0c206a6ef8b258dfa71b461c02b3cc5f35bd"
+}

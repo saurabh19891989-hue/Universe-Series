@@ -1,0 +1,28 @@
+{
+ "duration_s": 37.5,
+ "samples": 1800000,
+ "lufs": -16.08,
+ "true_peak_dbtp": -2.2,
+ "clarity_db": {
+  "E01v5_S03_L01_MIRA": 12.2,
+  "E01v5_S03_L02_JAX": 21.2,
+  "E01v5_S03_L03_MIRA": 17.6,
+  "E01v5_S03_L04_MIRA": 15.6,
+  "E01v5_S03_L05_JAX": 26.6,
+  "E01v5_S03_L06_MIRA": 30.3,
+  "E01v5_S03_L07_JAX": 24.5,
+  "E01v5_S03_L08_MIRA": 13.8,
+  "E01v5_S03_L09_JAX": 12.3,
+  "E01v5_S03_L10_MIRA": 27.0,
+  "E01v5_S03_L11_JAX": 16.5
+ },
+ "music_pulled_down_db": {
+  "E01v5_S03_L01_MIRA": 5.0,
+  "E01v5_S03_L09_JAX": 6.4
+ },
+ "stem_lufs": {
+  "music": -22.6,
+  "effects": -33.5,
+  "dialogue": -15.1
+ }
+}

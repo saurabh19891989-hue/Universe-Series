@@ -1,0 +1,422 @@
+{
+ "cbx/E01v5_S03_L01_MIRA_t1": {
+  "wer": 0.0,
+  "heard": "Next."
+ },
+ "cbx/E01v5_S03_L01_MIRA_t2": {
+  "wer": 0.0,
+  "heard": "Next."
+ },
+ "cbx/E01v5_S03_L01_MIRA_t3": {
+  "wer": 0.0,
+  "heard": "Next."
+ },
+ "cbx/E01v5_S03_L01_MIRA_t4": {
+  "wer": 0.0,
+  "heard": "Next."
+ },
+ "kokoro/E01v5_S03_L02_JAX_t1": {
+  "wer": 0.0,
+  "heard": "There's no one else here."
+ },
+ "cbxjax/E01v5_S03_L02_JAX_t1": {
+  "wer": 0.0,
+  "heard": "There's no one else here."
+ },
+ "cbx/E01v5_S03_L03_MIRA_t1": {
+  "wer": 0.0,
+  "heard": "It's procedure next."
+ },
+ "cbx/E01v5_S03_L03_MIRA_t2": {
+  "wer": 0.0,
+  "heard": "It's procedure. Next."
+ },
+ "cbx/E01v5_S03_L03_MIRA_t3": {
+  "wer": 0.333,
+  "heard": "its procedure next."
+ },
+ "cbx/E01v5_S03_L03_MIRA_t4": {
+  "wer": 0.0,
+  "heard": "It's procedure. Next."
+ },
+ "cbx/E01v5_S03_L04_MIRA_t1": {
+  "wer": 0.0,
+  "heard": "Parcel 1. Sealed. Seized at 1419."
+ },
+ "cbx/E01v5_S03_L04_MIRA_t2": {
+  "wer": 0.143,
+  "heard": "Parcell 1. Sealed. Seized at 14.19."
+ },
+ "cbx/E01v5_S03_L04_MIRA_t3": {
+  "wer": 0.0,
+  "heard": "Parcel 1, sealed, seized at 1419."
+ },
+ "cbx/E01v5_S03_L04_MIRA_t4": {
+  "wer": 0.0,
+  "heard": "Parcel 1. Sealed. Seized at 1419."
+ },
+ "kokoro/E01v5_S03_L05_JAX_t1": {
+  "wer": 0.0,
+  "heard": "Here's my situation, my aunt."
+ },
+ "cbxjax/E01v5_S03_L05_JAX_t1": {
+  "wer": 0.0,
+  "heard": "Here's my situation. My aunt."
+ },
+ "cbxjax/E01v5_S03_L05_JAX_t2": {
+  "wer": 0.0,
+  "heard": "Here's my situation. My aunt"
+ },
+ "cbx/E01v5_S03_L06_MIRA_t1": {
+  "wer": 0.4,
+  "heard": "You don't have a knot?"
+ },
+ "cbx/E01v5_S03_L06_MIRA_t2": {
+  "wer": 0.0,
+  "heard": "You don't have an aunt."
+ },
+ "kokoro/E01v5_S03_L07_JAX_t1": {
+  "wer": 0.0,
+  "heard": "You don't know that."
+ },
+ "cbxjax/E01v5_S03_L07_JAX_t1": {
+  "wer": 0.0,
+  "heard": "You don't know that."
+ },
+ "cbx/E01v5_S03_L08_MIRA_t1": {
+  "wer": 0.0,
+  "heard": "Your form says next of kin, none."
+ },
+ "cbx/E01v5_S03_L08_MIRA_t2": {
+  "wer": 0.0,
+  "heard": "Your form says next of kin, none."
+ },
+ "kokoro/E01v5_S03_L09_JAX_t1": {
+  "wer": 0.0,
+  "heard": "She's very distant look, there's the Lunar Courier Exemption, section 12."
+ },
+ "cbxjax/E01v5_S03_L09_JAX_t1": {
+  "wer": 0.091,
+  "heard": "She's very distant. Look, there's the Lunar Currier Exemption. Section 12"
+ },
+ "cbxjax/E01v5_S03_L09_JAX_t2": {
+  "wer": 0.091,
+  "heard": "She's very distant. Look, there's the Lunar Currier Exemption, section 12."
+ },
+ "cbx/E01v5_S03_L10_MIRA_t1": {
+  "wer": 0.0,
+  "heard": "There are nine sections."
+ },
+ "cbx/E01v5_S03_L10_MIRA_t2": {
+  "wer": 0.0,
+  "heard": "There are nine sections."
+ },
+ "kokoro/E01v5_S03_L11_JAX_t1": {
+  "wer": 0.0,
+  "heard": "which is why 12 is so exclusive."
+ },
+ "cbxjax/E01v5_S03_L11_JAX_t1": {
+  "wer": 0.0,
+  "heard": "which is why 12 is so exclusive."
+ },
+ "cbxjax/E01v5_S03_L11_JAX_t2": {
+  "wer": 0.0,
+  "heard": "which is why 12 is so exclusive."
+ },
+ "cbx/E01v5_S03_L12_MIRA_t1": {
+  "wer": 0.0,
+  "heard": "Your record starts seven years ago."
+ },
+ "cbx/E01v5_S03_L12_MIRA_t2": {
+  "wer": 0.0,
+  "heard": "Your record starts seven years ago."
+ },
+ "kokoro/E01v5_S03_L13_JAX_t1": {
+  "wer": 0.0,
+  "heard": "late bloomer"
+ },
+ "cbxjax/E01v5_S03_L13_JAX_t1": {
+  "wer": 0.0,
+  "heard": "late bloomer."
+ },
+ "cbx/E01v5_S03_L14_MIRA_t1": {
+  "wer": 0.0,
+  "heard": "It isn't late, Captain. It's blank."
+ },
+ "cbx/E01v5_S03_L14_MIRA_t2": {
+  "wer": 0.0,
+  "heard": "It isn't late, Captain. It's blank."
+ },
+ "cbx/E01v5_S03_L14_MIRA_t3": {
+  "wer": 0.0,
+  "heard": "It isn't late, Captain. It's blank."
+ },
+ "cbx/E01v5_S03_L14_MIRA_t4": {
+  "wer": 0.0,
+  "heard": "It isn't late, Captain. It's blank."
+ },
+ "cbx/E01v5_S03_L15_MIRA_t1": {
+  "wer": 0.0,
+  "heard": "Holding Bay."
+ },
+ "cbx/E01v5_S03_L15_MIRA_t2": {
+  "wer": 0.0,
+  "heard": "Holding Bay."
+ },
+ "cbx/E01v5_S03_L15_MIRA_t3": {
+  "wer": 0.0,
+  "heard": "Holding bay"
+ },
+ "cbx/E01v5_S03_L15_MIRA_t4": {
+  "wer": 0.0,
+  "heard": "Holding bay"
+ },
+ "kokoro/E01v5_S03_L16_NOAKES_t1": {
+  "wer": 0.0,
+  "heard": "Dr Sen, you were struck off once for saying the map was wrong."
+ },
+ "cbx/E01v5_S03_L17_MIRA_t1": {
+  "wer": 0.0,
+  "heard": "It is wrong."
+ },
+ "cbx/E01v5_S03_L17_MIRA_t2": {
+  "wer": 0.0,
+  "heard": "It is wrong."
+ },
+ "kokoro/E01v5_S03_L18_NOAKES_t1": {
+  "wer": 0.0,
+  "heard": "It's official, those aren't opposites Dr Sen, they're departments."
+ },
+ "kokoro/E01v5_S03_L19_NOAKES_t1": {
+  "wer": 0.0,
+  "heard": "Let nothing happen one more day."
+ },
+ "cbx/E01v5_S03_L20_BARON_t1": {
+  "wer": 0.0,
+  "heard": "I used to be taller."
+ },
+ "cbx/E01v5_S03_L20_BARON_t2": {
+  "wer": 0.0,
+  "heard": "I used to be taller"
+ },
+ "cbx/E01v5_S13_L01_BARON_t1": {
+  "wer": 0.0,
+  "heard": "There it is. Here it doesn't rise. It waits low like a dog at a door."
+ },
+ "cbx/E01v5_S13_L01_BARON_t2": {
+  "wer": 0.0,
+  "heard": "There it is. Here it doesn't rise. It waits low like a dog at a door."
+ },
+ "cbx/E01v5_S13_L02_BARON_t1": {
+  "wer": 0.0,
+  "heard": "Sign Captain."
+ },
+ "cbx/E01v5_S13_L02_BARON_t2": {
+  "wer": 0.0,
+  "heard": "Sign Captain."
+ },
+ "kokoro/E01v5_S13_L03_JAX_t1": {
+  "wer": 0.0,
+  "heard": "You'd be a show four times a day."
+ },
+ "cbxjax/E01v5_S13_L03_JAX_t1": {
+  "wer": 0.0,
+  "heard": "You'd be a show four times a day."
+ },
+ "cbx/E01v5_S13_L04_BARON_t1": {
+  "wer": 0.0,
+  "heard": "A tidy Baron is a coat on a chair. I have seen them."
+ },
+ "cbx/E01v5_S13_L04_BARON_t2": {
+  "wer": 0.0,
+  "heard": "A tidy Baron is a coat on a chair. I have seen them."
+ },
+ "kokoro/E01v5_S13_L05_JAX_t1": {
+  "wer": 0.0,
+  "heard": "Tell me one."
+ },
+ "cbxjax/E01v5_S13_L05_JAX_t1": {
+  "wer": 0.0,
+  "heard": "Tell me one."
+ },
+ "cbxjax/E01v5_S13_L05_JAX_t2": {
+  "wer": 0.0,
+  "heard": "Tell me one."
+ },
+ "cbx/E01v5_S13_L06_BARON_t1": {
+  "wer": 0.036,
+  "heard": "Ocikov. The general wanted to count the guns inside the Turkish fortress,  so I stood by our biggest cannon, and when it fired I jumped on the ball."
+ },
+ "cbx/E01v5_S13_L06_BARON_t2": {
+  "wer": 0.036,
+  "heard": "Ocokov, the general wanted to count the guns inside the Turkish fortress, so I stood by  our biggest cannon, and when it fired, I jumped on the ball."
+ },
+ "kokoro/E01v5_S13_L07_JAX_t1": {
+  "wer": 0.0,
+  "heard": "on it."
+ },
+ "cbxjax/E01v5_S13_L07_JAX_t1": {
+  "wer": 1.0,
+  "heard": "Ha ha, on it."
+ },
+ "cbxjax/E01v5_S13_L07_JAX_t2": {
+  "wer": 0.0,
+  "heard": "On it"
+ },
+ "cbx/E01v5_S13_L08_BARON_t1": {
+  "wer": 0.333,
+  "heard": "a stride, like a horse but rounder."
+ },
+ "cbx/E01v5_S13_L08_BARON_t2": {
+  "wer": 0.0,
+  "heard": "Astride, like a horse but rounder."
+ },
+ "cbx/E01v5_S13_L09_BARON_t1": {
+  "wer": 0.0,
+  "heard": "Halfway across, I had doubts. If I land in there, they will hang me for a spy.  So when a ball came past from their side, going the other way, I changed."
+ },
+ "cbx/E01v5_S13_L09_BARON_t2": {
+  "wer": 0.0,
+  "heard": "Halfway across, I had doubts. If I land in there, they will hang me for a spy.  So when a ball came past from their side, going the other way, I changed."
+ },
+ "kokoro/E01v5_S13_L10_JAX_t1": {
+  "wer": 0.333,
+  "heard": "You change cannonballs."
+ },
+ "cbxjax/E01v5_S13_L10_JAX_t1": {
+  "wer": 0.333,
+  "heard": "you change cannonballs."
+ },
+ "cbxjax/E01v5_S13_L10_JAX_t2": {
+  "wer": 0.0,
+  "heard": "You changed cannonballs."
+ },
+ "cbx/E01v5_S13_L11_BARON_t1": {
+  "wer": 0.0,
+  "heard": "in midair. Earth says I rode one there and back. I rode it there. Back, I took a different cannonball."
+ },
+ "cbx/E01v5_S13_L11_BARON_t2": {
+  "wer": 0.0,
+  "heard": "in midair. Earth says I rode one there and back. I rode it there. Back. I took a different cannonball."
+ },
+ "cbxjax/E01v5_S13_L12_JAX_t1": {
+  "wer": null,
+  "heard": "Heh."
+ },
+ "cbxjax/E01v5_S13_L12_JAX_t2": {
+  "wer": null,
+  "heard": "Ha! Ha!"
+ },
+ "cbxjax/E01v5_S13_L12_JAX_t3": {
+  "wer": null,
+  "heard": "Thank you very much.  Bye.  Bye.  Bye.  Bye.  Bye.  Bye.  Bye."
+ },
+ "cbxjax/E01v5_S13_L12_JAX_t4": {
+  "wer": null,
+  "heard": "Haha"
+ },
+ "cbxjax/E01v5_S13_L12_JAX_t5": {
+  "wer": null,
+  "heard": "Ha ha ha"
+ },
+ "cbxjax/E01v5_S13_L12_JAX_t6": {
+  "wer": null,
+  "heard": "Ah. Ha ha. Ha ha ha ha."
+ },
+ "cbxjax/E01v5_S13_L12_JAX_t7": {
+  "wer": null,
+  "heard": "Ha ha ha"
+ },
+ "cbxjax/E01v5_S13_L12_JAX_t8": {
+  "wer": null,
+  "heard": "Ha, ha, ha, ha, ha, ha!"
+ },
+ "cbxjax/E01v5_S13_L12_JAX_t9": {
+  "wer": null,
+  "heard": "Ha ha ha ha"
+ },
+ "cbx/E01v5_S13_L13_BARON_t1": {
+  "wer": 0.077,
+  "heard": "There. You listen to the end. Do you know how rare that is?"
+ },
+ "cbx/E01v5_S13_L13_BARON_t2": {
+  "wer": 0.154,
+  "heard": "Bear, you listen to the end. Do you know how rare that is?"
+ },
+ "kokoro/E01v5_S13_L14_JAX_t1": {
+  "wer": 0.0,
+  "heard": "Did it happen?"
+ },
+ "cbxjax/E01v5_S13_L14_JAX_t1": {
+  "wer": 0.0,
+  "heard": "Did it happen?"
+ },
+ "cbxjax/E01v5_S13_L14_JAX_t2": {
+  "wer": 0.0,
+  "heard": "Did it happen?"
+ },
+ "cbx/E01v5_S13_L15_BARON_t1": {
+  "wer": 0.0,
+  "heard": "It's happening now, you are the audience."
+ },
+ "cbx/E01v5_S13_L15_BARON_t2": {
+  "wer": 0.0,
+  "heard": "It's happening now, you are the audience."
+ },
+ "cbx/E01v5_S13_L16_BARON_t1": {
+  "wer": 0.059,
+  "heard": "Heh, if ever you need me, truly I will come.  By cannonball, it is undignified and very fast."
+ },
+ "cbx/E01v5_S13_L16_BARON_t2": {
+  "wer": 0.059,
+  "heard": "If ever you need me, truly, I will come. Buy cannonball. It is undignified and very fast."
+ },
+ "kokoro/E01v5_S13_L17_JAX_t1": {
+  "wer": 0.0,
+  "heard": "That's not a real promise."
+ },
+ "cbxjax/E01v5_S13_L17_JAX_t1": {
+  "wer": 0.0,
+  "heard": "That's not a real promise."
+ },
+ "cbx/E01v5_S13_L18_BARON_t1": {
+  "wer": 0.0,
+  "heard": "young man, it is the only kind I make."
+ },
+ "cbx/E01v5_S13_L18_BARON_t2": {
+  "wer": 0.0,
+  "heard": "Young man, it is the only kind I make."
+ },
+ "cbx/E01v5_S13_L19_BARON_t1": {
+  "wer": 0.0,
+  "heard": "Take this. Your hand knew where the balance was before you did."
+ },
+ "cbx/E01v5_S13_L19_BARON_t2": {
+  "wer": 0.0,
+  "heard": "Take this. Your hand knew where the balance was before you did."
+ },
+ "cbx/E01v5_S13_L20_BARON_t1": {
+  "wer": 0.0,
+  "heard": "You lie well, Captain."
+ },
+ "cbx/E01v5_S13_L20_BARON_t2": {
+  "wer": 0.0,
+  "heard": "You lie well, Captain."
+ },
+ "kokoro/E01v5_S13_L21_JAX_t1": {
+  "wer": 0.0,
+  "heard": "Thanks."
+ },
+ "cbxjax/E01v5_S13_L21_JAX_t1": {
+  "wer": 0.0,
+  "heard": "Thanks."
+ },
+ "cbx/E01v5_S13_L22_BARON_t1": {
+  "wer": 0.0,
+  "heard": "You lie like a man who once had to lie for his life."
+ },
+ "cbx/E01v5_S13_L22_BARON_t2": {
+  "wer": 0.231,
+  "heard": "You lie like a man who once had a life or his life."
+ }
+}

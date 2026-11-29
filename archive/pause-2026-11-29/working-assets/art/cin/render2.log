@@ -1,0 +1,7 @@
+shot A: 6.0s rendered in 74.7s (12.5 s per s)
+shot B: 7.0s rendered in 137.7s (19.7 s per s)
+shot C: 5.0s rendered in 46.8s (9.4 s per s)
+shot D: 3.5s rendered in 50.0s (14.3 s per s)
+TOTAL 516 frames, 21.5s video in 310.3s -> 14.43 s render per s of video
+EXIT 0
+ 12:25:33 up 56 min,  0 user,  load average: 1.79, 3.62, 5.41

@@ -1,0 +1,94 @@
+{
+ "plea": {
+  "L": {
+   "file": "/tmp/claude-0/-home-user-Universe-Series/3757f133-43aa-510b-bfaf-b45b089ed136/scratchpad/s5/pieces/plea_L.png",
+   "bbox": [
+    306,
+    519,
+    947,
+    940
+   ]
+  },
+  "R": {
+   "file": "/tmp/claude-0/-home-user-Universe-Series/3757f133-43aa-510b-bfaf-b45b089ed136/scratchpad/s5/pieces/plea_R.png",
+   "bbox": [
+    1049,
+    541,
+    1536,
+    940
+   ]
+  }
+ },
+ "plea2": {
+  "L": {
+   "file": "/tmp/claude-0/-home-user-Universe-Series/3757f133-43aa-510b-bfaf-b45b089ed136/scratchpad/s5/pieces/plea2_L.png",
+   "bbox": [
+    305,
+    499,
+    922,
+    940
+   ]
+  },
+  "R": {
+   "file": "/tmp/claude-0/-home-user-Universe-Series/3757f133-43aa-510b-bfaf-b45b089ed136/scratchpad/s5/pieces/plea2_R.png",
+   "bbox": [
+    1048,
+    426,
+    1596,
+    940
+   ]
+  }
+ },
+ "form": {
+  "A": {
+   "file": "/tmp/claude-0/-home-user-Universe-Series/3757f133-43aa-510b-bfaf-b45b089ed136/scratchpad/s5/pieces/form_A.png",
+   "bbox": [
+    232,
+    237,
+    675,
+    940
+   ]
+  }
+ },
+ "tap": {
+  "A": {
+   "file": "/tmp/claude-0/-home-user-Universe-Series/3757f133-43aa-510b-bfaf-b45b089ed136/scratchpad/s5/pieces/tap_A.png",
+   "bbox": [
+    425,
+    392,
+    1010,
+    940
+   ]
+  }
+ },
+ "stamp": {
+  "A": {
+   "file": "/tmp/claude-0/-home-user-Universe-Series/3757f133-43aa-510b-bfaf-b45b089ed136/scratchpad/s5/pieces/stamp_A.png",
+   "bbox": [
+    131,
+    317,
+    653,
+    930
+   ]
+  }
+ },
+ "page": {
+  "A": {
+   "file": "/tmp/claude-0/-home-user-Universe-Series/3757f133-43aa-510b-bfaf-b45b089ed136/scratchpad/s5/pieces/page_A.png",
+   "bbox": [
+    1033,
+    326,
+    1384,
+    940
+   ]
+  }
+ },
+ "walk": {
+  "L": {
+   "file": "/tmp/claude-0/-home-user-Universe-Series/3757f133-43aa-510b-bfaf-b45b089ed136/scratchpad/s5/pieces/walk_L.png"
+  },
+  "R": {
+   "file": "/tmp/claude-0/-home-user-Universe-Series/3757f133-43aa-510b-bfaf-b45b089ed136/scratchpad/s5/pieces/walk_R.png"
+  }
+ }
+}

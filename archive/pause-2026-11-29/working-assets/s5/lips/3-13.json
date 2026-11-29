@@ -1,0 +1,20 @@
+{
+  "metadata": {
+    "soundFile": "/tmp/claude-0/-home-user-Universe-Series/3757f133-43aa-510b-bfaf-b45b089ed136/scratchpad/e01/dialogue/E01_S03_L013_JAX.wav",
+    "duration": 1.67
+  },
+  "mouthCues": [
+    { "start": 0.00, "end": 0.03, "value": "X" },
+    { "start": 0.03, "end": 0.24, "value": "B" },
+    { "start": 0.24, "end": 0.31, "value": "F" },
+    { "start": 0.31, "end": 0.45, "value": "B" },
+    { "start": 0.45, "end": 0.52, "value": "F" },
+    { "start": 0.52, "end": 0.66, "value": "H" },
+    { "start": 0.66, "end": 0.80, "value": "B" },
+    { "start": 0.80, "end": 0.87, "value": "E" },
+    { "start": 0.87, "end": 1.22, "value": "F" },
+    { "start": 1.22, "end": 1.43, "value": "B" },
+    { "start": 1.43, "end": 1.50, "value": "G" },
+    { "start": 1.50, "end": 1.67, "value": "X" }
+  ]
+}

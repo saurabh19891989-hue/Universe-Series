@@ -1,0 +1,13 @@
+{
+  "metadata": {
+    "soundFile": "/tmp/claude-0/-home-user-Universe-Series/3757f133-43aa-510b-bfaf-b45b089ed136/scratchpad/e01/dialogue/E01_S03_L001_MIRA.wav",
+    "duration": 0.73
+  },
+  "mouthCues": [
+    { "start": 0.00, "end": 0.03, "value": "X" },
+    { "start": 0.03, "end": 0.39, "value": "C" },
+    { "start": 0.39, "end": 0.46, "value": "B" },
+    { "start": 0.46, "end": 0.67, "value": "F" },
+    { "start": 0.67, "end": 0.73, "value": "X" }
+  ]
+}

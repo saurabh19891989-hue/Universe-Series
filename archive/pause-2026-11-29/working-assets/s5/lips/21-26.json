@@ -1,0 +1,21 @@
+{
+  "metadata": {
+    "soundFile": "/tmp/claude-0/-home-user-Universe-Series/3757f133-43aa-510b-bfaf-b45b089ed136/scratchpad/e01/dialogue/E01_S21_L026_BARON.wav",
+    "duration": 2.16
+  },
+  "mouthCues": [
+    { "start": 0.00, "end": 0.06, "value": "X" },
+    { "start": 0.06, "end": 0.27, "value": "B" },
+    { "start": 0.27, "end": 0.34, "value": "H" },
+    { "start": 0.34, "end": 0.41, "value": "C" },
+    { "start": 0.41, "end": 0.48, "value": "B" },
+    { "start": 0.48, "end": 0.62, "value": "F" },
+    { "start": 0.62, "end": 0.76, "value": "C" },
+    { "start": 0.76, "end": 0.90, "value": "H" },
+    { "start": 0.90, "end": 1.04, "value": "C" },
+    { "start": 1.04, "end": 1.12, "value": "A" },
+    { "start": 1.12, "end": 1.18, "value": "B" },
+    { "start": 1.18, "end": 1.45, "value": "C" },
+    { "start": 1.45, "end": 2.16, "value": "X" }
+  ]
+}

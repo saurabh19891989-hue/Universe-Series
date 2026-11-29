@@ -1,0 +1,447 @@
+[
+ {
+  "key": "cbx/E01v5_S03_L01_MIRA_t1",
+  "wav": "/tmp/claude-0/-home-user-Universe-Series/3757f133-43aa-510b-bfaf-b45b089ed136/scratchpad/s6/raw/cbx/E01v5_S03_L01_MIRA_t1.wav",
+  "ref": "/tmp/claude-0/-home-user-Universe-Series/3757f133-43aa-510b-bfaf-b45b089ed136/scratchpad/s6/refs/MIRA_D2.wav"
+ },
+ {
+  "key": "cbx/E01v5_S03_L01_MIRA_t2",
+  "wav": "/tmp/claude-0/-home-user-Universe-Series/3757f133-43aa-510b-bfaf-b45b089ed136/scratchpad/s6/raw/cbx/E01v5_S03_L01_MIRA_t2.wav",
+  "ref": "/tmp/claude-0/-home-user-Universe-Series/3757f133-43aa-510b-bfaf-b45b089ed136/scratchpad/s6/refs/MIRA_D2.wav"
+ },
+ {
+  "key": "cbx/E01v5_S03_L01_MIRA_t3",
+  "wav": "/tmp/claude-0/-home-user-Universe-Series/3757f133-43aa-510b-bfaf-b45b089ed136/scratchpad/s6/raw/cbx/E01v5_S03_L01_MIRA_t3.wav",
+  "ref": "/tmp/claude-0/-home-user-Universe-Series/3757f133-43aa-510b-bfaf-b45b089ed136/scratchpad/s6/refs/MIRA_D2.wav"
+ },
+ {
+  "key": "cbx/E01v5_S03_L01_MIRA_t4",
+  "wav": "/tmp/claude-0/-home-user-Universe-Series/3757f133-43aa-510b-bfaf-b45b089ed136/scratchpad/s6/raw/cbx/E01v5_S03_L01_MIRA_t4.wav",
+  "ref": "/tmp/claude-0/-home-user-Universe-Series/3757f133-43aa-510b-bfaf-b45b089ed136/scratchpad/s6/refs/MIRA_D2.wav"
+ },
+ {
+  "key": "cbxjax/E01v5_S03_L02_JAX_t1",
+  "wav": "/tmp/claude-0/-home-user-Universe-Series/3757f133-43aa-510b-bfaf-b45b089ed136/scratchpad/s6/raw/cbxjax/E01v5_S03_L02_JAX_t1.wav",
+  "ref": "/tmp/claude-0/-home-user-Universe-Series/3757f133-43aa-510b-bfaf-b45b089ed136/scratchpad/s6/refs/JAX_KOKORO.wav"
+ },
+ {
+  "key": "cbx/E01v5_S03_L03_MIRA_t1",
+  "wav": "/tmp/claude-0/-home-user-Universe-Series/3757f133-43aa-510b-bfaf-b45b089ed136/scratchpad/s6/raw/cbx/E01v5_S03_L03_MIRA_t1.wav",
+  "ref": "/tmp/claude-0/-home-user-Universe-Series/3757f133-43aa-510b-bfaf-b45b089ed136/scratchpad/s6/refs/MIRA_D2.wav"
+ },
+ {
+  "key": "cbx/E01v5_S03_L03_MIRA_t2",
+  "wav": "/tmp/claude-0/-home-user-Universe-Series/3757f133-43aa-510b-bfaf-b45b089ed136/scratchpad/s6/raw/cbx/E01v5_S03_L03_MIRA_t2.wav",
+  "ref": "/tmp/claude-0/-home-user-Universe-Series/3757f133-43aa-510b-bfaf-b45b089ed136/scratchpad/s6/refs/MIRA_D2.wav"
+ },
+ {
+  "key": "cbx/E01v5_S03_L03_MIRA_t3",
+  "wav": "/tmp/claude-0/-home-user-Universe-Series/3757f133-43aa-510b-bfaf-b45b089ed136/scratchpad/s6/raw/cbx/E01v5_S03_L03_MIRA_t3.wav",
+  "ref": "/tmp/claude-0/-home-user-Universe-Series/3757f133-43aa-510b-bfaf-b45b089ed136/scratchpad/s6/refs/MIRA_D2.wav"
+ },
+ {
+  "key": "cbx/E01v5_S03_L03_MIRA_t4",
+  "wav": "/tmp/claude-0/-home-user-Universe-Series/3757f133-43aa-510b-bfaf-b45b089ed136/scratchpad/s6/raw/cbx/E01v5_S03_L03_MIRA_t4.wav",
+  "ref": "/tmp/claude-0/-home-user-Universe-Series/3757f133-43aa-510b-bfaf-b45b089ed136/scratchpad/s6/refs/MIRA_D2.wav"
+ },
+ {
+  "key": "cbx/E01v5_S03_L04_MIRA_t1",
+  "wav": "/tmp/claude-0/-home-user-Universe-Series/3757f133-43aa-510b-bfaf-b45b089ed136/scratchpad/s6/raw/cbx/E01v5_S03_L04_MIRA_t1.wav",
+  "ref": "/tmp/claude-0/-home-user-Universe-Series/3757f133-43aa-510b-bfaf-b45b089ed136/scratchpad/s6/refs/MIRA_D2.wav"
+ },
+ {
+  "key": "cbx/E01v5_S03_L04_MIRA_t2",
+  "wav": "/tmp/claude-0/-home-user-Universe-Series/3757f133-43aa-510b-bfaf-b45b089ed136/scratchpad/s6/raw/cbx/E01v5_S03_L04_MIRA_t2.wav",
+  "ref": "/tmp/claude-0/-home-user-Universe-Series/3757f133-43aa-510b-bfaf-b45b089ed136/scratchpad/s6/refs/MIRA_D2.wav"
+ },
+ {
+  "key": "cbx/E01v5_S03_L04_MIRA_t3",
+  "wav": "/tmp/claude-0/-home-user-Universe-Series/3757f133-43aa-510b-bfaf-b45b089ed136/scratchpad/s6/raw/cbx/E01v5_S03_L04_MIRA_t3.wav",
+  "ref": "/tmp/claude-0/-home-user-Universe-Series/3757f133-43aa-510b-bfaf-b45b089ed136/scratchpad/s6/refs/MIRA_D2.wav"
+ },
+ {
+  "key": "cbx/E01v5_S03_L04_MIRA_t4",
+  "wav": "/tmp/claude-0/-home-user-Universe-Series/3757f133-43aa-510b-bfaf-b45b089ed136/scratchpad/s6/raw/cbx/E01v5_S03_L04_MIRA_t4.wav",
+  "ref": "/tmp/claude-0/-home-user-Universe-Series/3757f133-43aa-510b-bfaf-b45b089ed136/scratchpad/s6/refs/MIRA_D2.wav"
+ },
+ {
+  "key": "cbxjax/E01v5_S03_L05_JAX_t1",
+  "wav": "/tmp/claude-0/-home-user-Universe-Series/3757f133-43aa-510b-bfaf-b45b089ed136/scratchpad/s6/raw/cbxjax/E01v5_S03_L05_JAX_t1.wav",
+  "ref": "/tmp/claude-0/-home-user-Universe-Series/3757f133-43aa-510b-bfaf-b45b089ed136/scratchpad/s6/refs/JAX_KOKORO.wav"
+ },
+ {
+  "key": "cbxjax/E01v5_S03_L05_JAX_t2",
+  "wav": "/tmp/claude-0/-home-user-Universe-Series/3757f133-43aa-510b-bfaf-b45b089ed136/scratchpad/s6/raw/cbxjax/E01v5_S03_L05_JAX_t2.wav",
+  "ref": "/tmp/claude-0/-home-user-Universe-Series/3757f133-43aa-510b-bfaf-b45b089ed136/scratchpad/s6/refs/JAX_KOKORO.wav"
+ },
+ {
+  "key": "cbx/E01v5_S03_L06_MIRA_t1",
+  "wav": "/tmp/claude-0/-home-user-Universe-Series/3757f133-43aa-510b-bfaf-b45b089ed136/scratchpad/s6/raw/cbx/E01v5_S03_L06_MIRA_t1.wav",
+  "ref": "/tmp/claude-0/-home-user-Universe-Series/3757f133-43aa-510b-bfaf-b45b089ed136/scratchpad/s6/refs/MIRA_D2.wav"
+ },
+ {
+  "key": "cbx/E01v5_S03_L06_MIRA_t2",
+  "wav": "/tmp/claude-0/-home-user-Universe-Series/3757f133-43aa-510b-bfaf-b45b089ed136/scratchpad/s6/raw/cbx/E01v5_S03_L06_MIRA_t2.wav",
+  "ref": "/tmp/claude-0/-home-user-Universe-Series/3757f133-43aa-510b-bfaf-b45b089ed136/scratchpad/s6/refs/MIRA_D2.wav"
+ },
+ {
+  "key": "cbxjax/E01v5_S03_L07_JAX_t1",
+  "wav": "/tmp/claude-0/-home-user-Universe-Series/3757f133-43aa-510b-bfaf-b45b089ed136/scratchpad/s6/raw/cbxjax/E01v5_S03_L07_JAX_t1.wav",
+  "ref": "/tmp/claude-0/-home-user-Universe-Series/3757f133-43aa-510b-bfaf-b45b089ed136/scratchpad/s6/refs/JAX_KOKORO.wav"
+ },
+ {
+  "key": "cbx/E01v5_S03_L08_MIRA_t1",
+  "wav": "/tmp/claude-0/-home-user-Universe-Series/3757f133-43aa-510b-bfaf-b45b089ed136/scratchpad/s6/raw/cbx/E01v5_S03_L08_MIRA_t1.wav",
+  "ref": "/tmp/claude-0/-home-user-Universe-Series/3757f133-43aa-510b-bfaf-b45b089ed136/scratchpad/s6/refs/MIRA_D2.wav"
+ },
+ {
+  "key": "cbx/E01v5_S03_L08_MIRA_t2",
+  "wav": "/tmp/claude-0/-home-user-Universe-Series/3757f133-43aa-510b-bfaf-b45b089ed136/scratchpad/s6/raw/cbx/E01v5_S03_L08_MIRA_t2.wav",
+  "ref": "/tmp/claude-0/-home-user-Universe-Series/3757f133-43aa-510b-bfaf-b45b089ed136/scratchpad/s6/refs/MIRA_D2.wav"
+ },
+ {
+  "key": "cbxjax/E01v5_S03_L09_JAX_t1",
+  "wav": "/tmp/claude-0/-home-user-Universe-Series/3757f133-43aa-510b-bfaf-b45b089ed136/scratchpad/s6/raw/cbxjax/E01v5_S03_L09_JAX_t1.wav",
+  "ref": "/tmp/claude-0/-home-user-Universe-Series/3757f133-43aa-510b-bfaf-b45b089ed136/scratchpad/s6/refs/JAX_KOKORO.wav"
+ },
+ {
+  "key": "cbxjax/E01v5_S03_L09_JAX_t2",
+  "wav": "/tmp/claude-0/-home-user-Universe-Series/3757f133-43aa-510b-bfaf-b45b089ed136/scratchpad/s6/raw/cbxjax/E01v5_S03_L09_JAX_t2.wav",
+  "ref": "/tmp/claude-0/-home-user-Universe-Series/3757f133-43aa-510b-bfaf-b45b089ed136/scratchpad/s6/refs/JAX_KOKORO.wav"
+ },
+ {
+  "key": "cbx/E01v5_S03_L10_MIRA_t1",
+  "wav": "/tmp/claude-0/-home-user-Universe-Series/3757f133-43aa-510b-bfaf-b45b089ed136/scratchpad/s6/raw/cbx/E01v5_S03_L10_MIRA_t1.wav",
+  "ref": "/tmp/claude-0/-home-user-Universe-Series/3757f133-43aa-510b-bfaf-b45b089ed136/scratchpad/s6/refs/MIRA_D2.wav"
+ },
+ {
+  "key": "cbx/E01v5_S03_L10_MIRA_t2",
+  "wav": "/tmp/claude-0/-home-user-Universe-Series/3757f133-43aa-510b-bfaf-b45b089ed136/scratchpad/s6/raw/cbx/E01v5_S03_L10_MIRA_t2.wav",
+  "ref": "/tmp/claude-0/-home-user-Universe-Series/3757f133-43aa-510b-bfaf-b45b089ed136/scratchpad/s6/refs/MIRA_D2.wav"
+ },
+ {
+  "key": "cbxjax/E01v5_S03_L11_JAX_t1",
+  "wav": "/tmp/claude-0/-home-user-Universe-Series/3757f133-43aa-510b-bfaf-b45b089ed136/scratchpad/s6/raw/cbxjax/E01v5_S03_L11_JAX_t1.wav",
+  "ref": "/tmp/claude-0/-home-user-Universe-Series/3757f133-43aa-510b-bfaf-b45b089ed136/scratchpad/s6/refs/JAX_KOKORO.wav"
+ },
+ {
+  "key": "cbxjax/E01v5_S03_L11_JAX_t2",
+  "wav": "/tmp/claude-0/-home-user-Universe-Series/3757f133-43aa-510b-bfaf-b45b089ed136/scratchpad/s6/raw/cbxjax/E01v5_S03_L11_JAX_t2.wav",
+  "ref": "/tmp/claude-0/-home-user-Universe-Series/3757f133-43aa-510b-bfaf-b45b089ed136/scratchpad/s6/refs/JAX_KOKORO.wav"
+ },
+ {
+  "key": "cbx/E01v5_S03_L12_MIRA_t1",
+  "wav": "/tmp/claude-0/-home-user-Universe-Series/3757f133-43aa-510b-bfaf-b45b089ed136/scratchpad/s6/raw/cbx/E01v5_S03_L12_MIRA_t1.wav",
+  "ref": "/tmp/claude-0/-home-user-Universe-Series/3757f133-43aa-510b-bfaf-b45b089ed136/scratchpad/s6/refs/MIRA_D2.wav"
+ },
+ {
+  "key": "cbx/E01v5_S03_L12_MIRA_t2",
+  "wav": "/tmp/claude-0/-home-user-Universe-Series/3757f133-43aa-510b-bfaf-b45b089ed136/scratchpad/s6/raw/cbx/E01v5_S03_L12_MIRA_t2.wav",
+  "ref": "/tmp/claude-0/-home-user-Universe-Series/3757f133-43aa-510b-bfaf-b45b089ed136/scratchpad/s6/refs/MIRA_D2.wav"
+ },
+ {
+  "key": "cbxjax/E01v5_S03_L13_JAX_t1",
+  "wav": "/tmp/claude-0/-home-user-Universe-Series/3757f133-43aa-510b-bfaf-b45b089ed136/scratchpad/s6/raw/cbxjax/E01v5_S03_L13_JAX_t1.wav",
+  "ref": "/tmp/claude-0/-home-user-Universe-Series/3757f133-43aa-510b-bfaf-b45b089ed136/scratchpad/s6/refs/JAX_KOKORO.wav"
+ },
+ {
+  "key": "cbx/E01v5_S03_L14_MIRA_t1",
+  "wav": "/tmp/claude-0/-home-user-Universe-Series/3757f133-43aa-510b-bfaf-b45b089ed136/scratchpad/s6/raw/cbx/E01v5_S03_L14_MIRA_t1.wav",
+  "ref": "/tmp/claude-0/-home-user-Universe-Series/3757f133-43aa-510b-bfaf-b45b089ed136/scratchpad/s6/refs/MIRA_D2.wav"
+ },
+ {
+  "key": "cbx/E01v5_S03_L14_MIRA_t2",
+  "wav": "/tmp/claude-0/-home-user-Universe-Series/3757f133-43aa-510b-bfaf-b45b089ed136/scratchpad/s6/raw/cbx/E01v5_S03_L14_MIRA_t2.wav",
+  "ref": "/tmp/claude-0/-home-user-Universe-Series/3757f133-43aa-510b-bfaf-b45b089ed136/scratchpad/s6/refs/MIRA_D2.wav"
+ },
+ {
+  "key": "cbx/E01v5_S03_L14_MIRA_t3",
+  "wav": "/tmp/claude-0/-home-user-Universe-Series/3757f133-43aa-510b-bfaf-b45b089ed136/scratchpad/s6/raw/cbx/E01v5_S03_L14_MIRA_t3.wav",
+  "ref": "/tmp/claude-0/-home-user-Universe-Series/3757f133-43aa-510b-bfaf-b45b089ed136/scratchpad/s6/refs/MIRA_D2.wav"
+ },
+ {
+  "key": "cbx/E01v5_S03_L14_MIRA_t4",
+  "wav": "/tmp/claude-0/-home-user-Universe-Series/3757f133-43aa-510b-bfaf-b45b089ed136/scratchpad/s6/raw/cbx/E01v5_S03_L14_MIRA_t4.wav",
+  "ref": "/tmp/claude-0/-home-user-Universe-Series/3757f133-43aa-510b-bfaf-b45b089ed136/scratchpad/s6/refs/MIRA_D2.wav"
+ },
+ {
+  "key": "cbx/E01v5_S03_L15_MIRA_t1",
+  "wav": "/tmp/claude-0/-home-user-Universe-Series/3757f133-43aa-510b-bfaf-b45b089ed136/scratchpad/s6/raw/cbx/E01v5_S03_L15_MIRA_t1.wav",
+  "ref": "/tmp/claude-0/-home-user-Universe-Series/3757f133-43aa-510b-bfaf-b45b089ed136/scratchpad/s6/refs/MIRA_D2.wav"
+ },
+ {
+  "key": "cbx/E01v5_S03_L15_MIRA_t2",
+  "wav": "/tmp/claude-0/-home-user-Universe-Series/3757f133-43aa-510b-bfaf-b45b089ed136/scratchpad/s6/raw/cbx/E01v5_S03_L15_MIRA_t2.wav",
+  "ref": "/tmp/claude-0/-home-user-Universe-Series/3757f133-43aa-510b-bfaf-b45b089ed136/scratchpad/s6/refs/MIRA_D2.wav"
+ },
+ {
+  "key": "cbx/E01v5_S03_L15_MIRA_t3",
+  "wav": "/tmp/claude-0/-home-user-Universe-Series/3757f133-43aa-510b-bfaf-b45b089ed136/scratchpad/s6/raw/cbx/E01v5_S03_L15_MIRA_t3.wav",
+  "ref": "/tmp/claude-0/-home-user-Universe-Series/3757f133-43aa-510b-bfaf-b45b089ed136/scratchpad/s6/refs/MIRA_D2.wav"
+ },
+ {
+  "key": "cbx/E01v5_S03_L15_MIRA_t4",
+  "wav": "/tmp/claude-0/-home-user-Universe-Series/3757f133-43aa-510b-bfaf-b45b089ed136/scratchpad/s6/raw/cbx/E01v5_S03_L15_MIRA_t4.wav",
+  "ref": "/tmp/claude-0/-home-user-Universe-Series/3757f133-43aa-510b-bfaf-b45b089ed136/scratchpad/s6/refs/MIRA_D2.wav"
+ },
+ {
+  "key": "cbx/E01v5_S03_L17_MIRA_t1",
+  "wav": "/tmp/claude-0/-home-user-Universe-Series/3757f133-43aa-510b-bfaf-b45b089ed136/scratchpad/s6/raw/cbx/E01v5_S03_L17_MIRA_t1.wav",
+  "ref": "/tmp/claude-0/-home-user-Universe-Series/3757f133-43aa-510b-bfaf-b45b089ed136/scratchpad/s6/refs/MIRA_D2.wav"
+ },
+ {
+  "key": "cbx/E01v5_S03_L17_MIRA_t2",
+  "wav": "/tmp/claude-0/-home-user-Universe-Series/3757f133-43aa-510b-bfaf-b45b089ed136/scratchpad/s6/raw/cbx/E01v5_S03_L17_MIRA_t2.wav",
+  "ref": "/tmp/claude-0/-home-user-Universe-Series/3757f133-43aa-510b-bfaf-b45b089ed136/scratchpad/s6/refs/MIRA_D2.wav"
+ },
+ {
+  "key": "cbx/E01v5_S03_L20_BARON_t1",
+  "wav": "/tmp/claude-0/-home-user-Universe-Series/3757f133-43aa-510b-bfaf-b45b089ed136/scratchpad/s6/raw/cbx/E01v5_S03_L20_BARON_t1.wav",
+  "ref": "/tmp/claude-0/-home-user-Universe-Series/3757f133-43aa-510b-bfaf-b45b089ed136/scratchpad/s6/refs/BARON_D3.wav"
+ },
+ {
+  "key": "cbx/E01v5_S03_L20_BARON_t2",
+  "wav": "/tmp/claude-0/-home-user-Universe-Series/3757f133-43aa-510b-bfaf-b45b089ed136/scratchpad/s6/raw/cbx/E01v5_S03_L20_BARON_t2.wav",
+  "ref": "/tmp/claude-0/-home-user-Universe-Series/3757f133-43aa-510b-bfaf-b45b089ed136/scratchpad/s6/refs/BARON_D3.wav"
+ },
+ {
+  "key": "cbx/E01v5_S13_L01_BARON_t1",
+  "wav": "/tmp/claude-0/-home-user-Universe-Series/3757f133-43aa-510b-bfaf-b45b089ed136/scratchpad/s6/raw/cbx/E01v5_S13_L01_BARON_t1.wav",
+  "ref": "/tmp/claude-0/-home-user-Universe-Series/3757f133-43aa-510b-bfaf-b45b089ed136/scratchpad/s6/refs/BARON_D3.wav"
+ },
+ {
+  "key": "cbx/E01v5_S13_L01_BARON_t2",
+  "wav": "/tmp/claude-0/-home-user-Universe-Series/3757f133-43aa-510b-bfaf-b45b089ed136/scratchpad/s6/raw/cbx/E01v5_S13_L01_BARON_t2.wav",
+  "ref": "/tmp/claude-0/-home-user-Universe-Series/3757f133-43aa-510b-bfaf-b45b089ed136/scratchpad/s6/refs/BARON_D3.wav"
+ },
+ {
+  "key": "cbx/E01v5_S13_L02_BARON_t1",
+  "wav": "/tmp/claude-0/-home-user-Universe-Series/3757f133-43aa-510b-bfaf-b45b089ed136/scratchpad/s6/raw/cbx/E01v5_S13_L02_BARON_t1.wav",
+  "ref": "/tmp/claude-0/-home-user-Universe-Series/3757f133-43aa-510b-bfaf-b45b089ed136/scratchpad/s6/refs/BARON_D3.wav"
+ },
+ {
+  "key": "cbx/E01v5_S13_L02_BARON_t2",
+  "wav": "/tmp/claude-0/-home-user-Universe-Series/3757f133-43aa-510b-bfaf-b45b089ed136/scratchpad/s6/raw/cbx/E01v5_S13_L02_BARON_t2.wav",
+  "ref": "/tmp/claude-0/-home-user-Universe-Series/3757f133-43aa-510b-bfaf-b45b089ed136/scratchpad/s6/refs/BARON_D3.wav"
+ },
+ {
+  "key": "cbxjax/E01v5_S13_L03_JAX_t1",
+  "wav": "/tmp/claude-0/-home-user-Universe-Series/3757f133-43aa-510b-bfaf-b45b089ed136/scratchpad/s6/raw/cbxjax/E01v5_S13_L03_JAX_t1.wav",
+  "ref": "/tmp/claude-0/-home-user-Universe-Series/3757f133-43aa-510b-bfaf-b45b089ed136/scratchpad/s6/refs/JAX_KOKORO.wav"
+ },
+ {
+  "key": "cbx/E01v5_S13_L04_BARON_t1",
+  "wav": "/tmp/claude-0/-home-user-Universe-Series/3757f133-43aa-510b-bfaf-b45b089ed136/scratchpad/s6/raw/cbx/E01v5_S13_L04_BARON_t1.wav",
+  "ref": "/tmp/claude-0/-home-user-Universe-Series/3757f133-43aa-510b-bfaf-b45b089ed136/scratchpad/s6/refs/BARON_D3.wav"
+ },
+ {
+  "key": "cbx/E01v5_S13_L04_BARON_t2",
+  "wav": "/tmp/claude-0/-home-user-Universe-Series/3757f133-43aa-510b-bfaf-b45b089ed136/scratchpad/s6/raw/cbx/E01v5_S13_L04_BARON_t2.wav",
+  "ref": "/tmp/claude-0/-home-user-Universe-Series/3757f133-43aa-510b-bfaf-b45b089ed136/scratchpad/s6/refs/BARON_D3.wav"
+ },
+ {
+  "key": "cbxjax/E01v5_S13_L05_JAX_t1",
+  "wav": "/tmp/claude-0/-home-user-Universe-Series/3757f133-43aa-510b-bfaf-b45b089ed136/scratchpad/s6/raw/cbxjax/E01v5_S13_L05_JAX_t1.wav",
+  "ref": "/tmp/claude-0/-home-user-Universe-Series/3757f133-43aa-510b-bfaf-b45b089ed136/scratchpad/s6/refs/JAX_KOKORO.wav"
+ },
+ {
+  "key": "cbxjax/E01v5_S13_L05_JAX_t2",
+  "wav": "/tmp/claude-0/-home-user-Universe-Series/3757f133-43aa-510b-bfaf-b45b089ed136/scratchpad/s6/raw/cbxjax/E01v5_S13_L05_JAX_t2.wav",
+  "ref": "/tmp/claude-0/-home-user-Universe-Series/3757f133-43aa-510b-bfaf-b45b089ed136/scratchpad/s6/refs/JAX_KOKORO.wav"
+ },
+ {
+  "key": "cbx/E01v5_S13_L06_BARON_t1",
+  "wav": "/tmp/claude-0/-home-user-Universe-Series/3757f133-43aa-510b-bfaf-b45b089ed136/scratchpad/s6/raw/cbx/E01v5_S13_L06_BARON_t1.wav",
+  "ref": "/tmp/claude-0/-home-user-Universe-Series/3757f133-43aa-510b-bfaf-b45b089ed136/scratchpad/s6/refs/BARON_D3.wav"
+ },
+ {
+  "key": "cbx/E01v5_S13_L06_BARON_t2",
+  "wav": "/tmp/claude-0/-home-user-Universe-Series/3757f133-43aa-510b-bfaf-b45b089ed136/scratchpad/s6/raw/cbx/E01v5_S13_L06_BARON_t2.wav",
+  "ref": "/tmp/claude-0/-home-user-Universe-Series/3757f133-43aa-510b-bfaf-b45b089ed136/scratchpad/s6/refs/BARON_D3.wav"
+ },
+ {
+  "key": "cbxjax/E01v5_S13_L07_JAX_t1",
+  "wav": "/tmp/claude-0/-home-user-Universe-Series/3757f133-43aa-510b-bfaf-b45b089ed136/scratchpad/s6/raw/cbxjax/E01v5_S13_L07_JAX_t1.wav",
+  "ref": "/tmp/claude-0/-home-user-Universe-Series/3757f133-43aa-510b-bfaf-b45b089ed136/scratchpad/s6/refs/JAX_KOKORO.wav"
+ },
+ {
+  "key": "cbxjax/E01v5_S13_L07_JAX_t2",
+  "wav": "/tmp/claude-0/-home-user-Universe-Series/3757f133-43aa-510b-bfaf-b45b089ed136/scratchpad/s6/raw/cbxjax/E01v5_S13_L07_JAX_t2.wav",
+  "ref": "/tmp/claude-0/-home-user-Universe-Series/3757f133-43aa-510b-bfaf-b45b089ed136/scratchpad/s6/refs/JAX_KOKORO.wav"
+ },
+ {
+  "key": "cbx/E01v5_S13_L08_BARON_t1",
+  "wav": "/tmp/claude-0/-home-user-Universe-Series/3757f133-43aa-510b-bfaf-b45b089ed136/scratchpad/s6/raw/cbx/E01v5_S13_L08_BARON_t1.wav",
+  "ref": "/tmp/claude-0/-home-user-Universe-Series/3757f133-43aa-510b-bfaf-b45b089ed136/scratchpad/s6/refs/BARON_D3.wav"
+ },
+ {
+  "key": "cbx/E01v5_S13_L08_BARON_t2",
+  "wav": "/tmp/claude-0/-home-user-Universe-Series/3757f133-43aa-510b-bfaf-b45b089ed136/scratchpad/s6/raw/cbx/E01v5_S13_L08_BARON_t2.wav",
+  "ref": "/tmp/claude-0/-home-user-Universe-Series/3757f133-43aa-510b-bfaf-b45b089ed136/scratchpad/s6/refs/BARON_D3.wav"
+ },
+ {
+  "key": "cbx/E01v5_S13_L09_BARON_t1",
+  "wav": "/tmp/claude-0/-home-user-Universe-Series/3757f133-43aa-510b-bfaf-b45b089ed136/scratchpad/s6/raw/cbx/E01v5_S13_L09_BARON_t1.wav",
+  "ref": "/tmp/claude-0/-home-user-Universe-Series/3757f133-43aa-510b-bfaf-b45b089ed136/scratchpad/s6/refs/BARON_D3.wav"
+ },
+ {
+  "key": "cbx/E01v5_S13_L09_BARON_t2",
+  "wav": "/tmp/claude-0/-home-user-Universe-Series/3757f133-43aa-510b-bfaf-b45b089ed136/scratchpad/s6/raw/cbx/E01v5_S13_L09_BARON_t2.wav",
+  "ref": "/tmp/claude-0/-home-user-Universe-Series/3757f133-43aa-510b-bfaf-b45b089ed136/scratchpad/s6/refs/BARON_D3.wav"
+ },
+ {
+  "key": "cbxjax/E01v5_S13_L10_JAX_t1",
+  "wav": "/tmp/claude-0/-home-user-Universe-Series/3757f133-43aa-510b-bfaf-b45b089ed136/scratchpad/s6/raw/cbxjax/E01v5_S13_L10_JAX_t1.wav",
+  "ref": "/tmp/claude-0/-home-user-Universe-Series/3757f133-43aa-510b-bfaf-b45b089ed136/scratchpad/s6/refs/JAX_KOKORO.wav"
+ },
+ {
+  "key": "cbxjax/E01v5_S13_L10_JAX_t2",
+  "wav": "/tmp/claude-0/-home-user-Universe-Series/3757f133-43aa-510b-bfaf-b45b089ed136/scratchpad/s6/raw/cbxjax/E01v5_S13_L10_JAX_t2.wav",
+  "ref": "/tmp/claude-0/-home-user-Universe-Series/3757f133-43aa-510b-bfaf-b45b089ed136/scratchpad/s6/refs/JAX_KOKORO.wav"
+ },
+ {
+  "key": "cbx/E01v5_S13_L11_BARON_t1",
+  "wav": "/tmp/claude-0/-home-user-Universe-Series/3757f133-43aa-510b-bfaf-b45b089ed136/scratchpad/s6/raw/cbx/E01v5_S13_L11_BARON_t1.wav",
+  "ref": "/tmp/claude-0/-home-user-Universe-Series/3757f133-43aa-510b-bfaf-b45b089ed136/scratchpad/s6/refs/BARON_D3.wav"
+ },
+ {
+  "key": "cbx/E01v5_S13_L11_BARON_t2",
+  "wav": "/tmp/claude-0/-home-user-Universe-Series/3757f133-43aa-510b-bfaf-b45b089ed136/scratchpad/s6/raw/cbx/E01v5_S13_L11_BARON_t2.wav",
+  "ref": "/tmp/claude-0/-home-user-Universe-Series/3757f133-43aa-510b-bfaf-b45b089ed136/scratchpad/s6/refs/BARON_D3.wav"
+ },
+ {
+  "key": "cbxjax/E01v5_S13_L12_JAX_t1",
+  "wav": "/tmp/claude-0/-home-user-Universe-Series/3757f133-43aa-510b-bfaf-b45b089ed136/scratchpad/s6/raw/cbxjax/E01v5_S13_L12_JAX_t1.wav",
+  "ref": "/tmp/claude-0/-home-user-Universe-Series/3757f133-43aa-510b-bfaf-b45b089ed136/scratchpad/s6/refs/JAX_KOKORO.wav"
+ },
+ {
+  "key": "cbxjax/E01v5_S13_L12_JAX_t2",
+  "wav": "/tmp/claude-0/-home-user-Universe-Series/3757f133-43aa-510b-bfaf-b45b089ed136/scratchpad/s6/raw/cbxjax/E01v5_S13_L12_JAX_t2.wav",
+  "ref": "/tmp/claude-0/-home-user-Universe-Series/3757f133-43aa-510b-bfaf-b45b089ed136/scratchpad/s6/refs/JAX_KOKORO.wav"
+ },
+ {
+  "key": "cbxjax/E01v5_S13_L12_JAX_t3",
+  "wav": "/tmp/claude-0/-home-user-Universe-Series/3757f133-43aa-510b-bfaf-b45b089ed136/scratchpad/s6/raw/cbxjax/E01v5_S13_L12_JAX_t3.wav",
+  "ref": "/tmp/claude-0/-home-user-Universe-Series/3757f133-43aa-510b-bfaf-b45b089ed136/scratchpad/s6/refs/JAX_KOKORO.wav"
+ },
+ {
+  "key": "cbxjax/E01v5_S13_L12_JAX_t4",
+  "wav": "/tmp/claude-0/-home-user-Universe-Series/3757f133-43aa-510b-bfaf-b45b089ed136/scratchpad/s6/raw/cbxjax/E01v5_S13_L12_JAX_t4.wav",
+  "ref": "/tmp/claude-0/-home-user-Universe-Series/3757f133-43aa-510b-bfaf-b45b089ed136/scratchpad/s6/refs/JAX_KOKORO.wav"
+ },
+ {
+  "key": "cbxjax/E01v5_S13_L12_JAX_t5",
+  "wav": "/tmp/claude-0/-home-user-Universe-Series/3757f133-43aa-510b-bfaf-b45b089ed136/scratchpad/s6/raw/cbxjax/E01v5_S13_L12_JAX_t5.wav",
+  "ref": "/tmp/claude-0/-home-user-Universe-Series/3757f133-43aa-510b-bfaf-b45b089ed136/scratchpad/s6/refs/JAX_KOKORO.wav"
+ },
+ {
+  "key": "cbxjax/E01v5_S13_L12_JAX_t6",
+  "wav": "/tmp/claude-0/-home-user-Universe-Series/3757f133-43aa-510b-bfaf-b45b089ed136/scratchpad/s6/raw/cbxjax/E01v5_S13_L12_JAX_t6.wav",
+  "ref": "/tmp/claude-0/-home-user-Universe-Series/3757f133-43aa-510b-bfaf-b45b089ed136/scratchpad/s6/refs/JAX_KOKORO.wav"
+ },
+ {
+  "key": "cbxjax/E01v5_S13_L12_JAX_t7",
+  "wav": "/tmp/claude-0/-home-user-Universe-Series/3757f133-43aa-510b-bfaf-b45b089ed136/scratchpad/s6/raw/cbxjax/E01v5_S13_L12_JAX_t7.wav",
+  "ref": "/tmp/claude-0/-home-user-Universe-Series/3757f133-43aa-510b-bfaf-b45b089ed136/scratchpad/s6/refs/JAX_KOKORO.wav"
+ },
+ {
+  "key": "cbxjax/E01v5_S13_L12_JAX_t8",
+  "wav": "/tmp/claude-0/-home-user-Universe-Series/3757f133-43aa-510b-bfaf-b45b089ed136/scratchpad/s6/raw/cbxjax/E01v5_S13_L12_JAX_t8.wav",
+  "ref": "/tmp/claude-0/-home-user-Universe-Series/3757f133-43aa-510b-bfaf-b45b089ed136/scratchpad/s6/refs/JAX_KOKORO.wav"
+ },
+ {
+  "key": "cbxjax/E01v5_S13_L12_JAX_t9",
+  "wav": "/tmp/claude-0/-home-user-Universe-Series/3757f133-43aa-510b-bfaf-b45b089ed136/scratchpad/s6/raw/cbxjax/E01v5_S13_L12_JAX_t9.wav",
+  "ref": "/tmp/claude-0/-home-user-Universe-Series/3757f133-43aa-510b-bfaf-b45b089ed136/scratchpad/s6/refs/JAX_KOKORO.wav"
+ },
+ {
+  "key": "cbx/E01v5_S13_L13_BARON_t1",
+  "wav": "/tmp/claude-0/-home-user-Universe-Series/3757f133-43aa-510b-bfaf-b45b089ed136/scratchpad/s6/raw/cbx/E01v5_S13_L13_BARON_t1.wav",
+  "ref": "/tmp/claude-0/-home-user-Universe-Series/3757f133-43aa-510b-bfaf-b45b089ed136/scratchpad/s6/refs/BARON_D3.wav"
+ },
+ {
+  "key": "cbx/E01v5_S13_L13_BARON_t2",
+  "wav": "/tmp/claude-0/-home-user-Universe-Series/3757f133-43aa-510b-bfaf-b45b089ed136/scratchpad/s6/raw/cbx/E01v5_S13_L13_BARON_t2.wav",
+  "ref": "/tmp/claude-0/-home-user-Universe-Series/3757f133-43aa-510b-bfaf-b45b089ed136/scratchpad/s6/refs/BARON_D3.wav"
+ },
+ {
+  "key": "cbxjax/E01v5_S13_L14_JAX_t1",
+  "wav": "/tmp/claude-0/-home-user-Universe-Series/3757f133-43aa-510b-bfaf-b45b089ed136/scratchpad/s6/raw/cbxjax/E01v5_S13_L14_JAX_t1.wav",
+  "ref": "/tmp/claude-0/-home-user-Universe-Series/3757f133-43aa-510b-bfaf-b45b089ed136/scratchpad/s6/refs/JAX_KOKORO.wav"
+ },
+ {
+  "key": "cbxjax/E01v5_S13_L14_JAX_t2",
+  "wav": "/tmp/claude-0/-home-user-Universe-Series/3757f133-43aa-510b-bfaf-b45b089ed136/scratchpad/s6/raw/cbxjax/E01v5_S13_L14_JAX_t2.wav",
+  "ref": "/tmp/claude-0/-home-user-Universe-Series/3757f133-43aa-510b-bfaf-b45b089ed136/scratchpad/s6/refs/JAX_KOKORO.wav"
+ },
+ {
+  "key": "cbx/E01v5_S13_L15_BARON_t1",
+  "wav": "/tmp/claude-0/-home-user-Universe-Series/3757f133-43aa-510b-bfaf-b45b089ed136/scratchpad/s6/raw/cbx/E01v5_S13_L15_BARON_t1.wav",
+  "ref": "/tmp/claude-0/-home-user-Universe-Series/3757f133-43aa-510b-bfaf-b45b089ed136/scratchpad/s6/refs/BARON_D3.wav"
+ },
+ {
+  "key": "cbx/E01v5_S13_L15_BARON_t2",
+  "wav": "/tmp/claude-0/-home-user-Universe-Series/3757f133-43aa-510b-bfaf-b45b089ed136/scratchpad/s6/raw/cbx/E01v5_S13_L15_BARON_t2.wav",
+  "ref": "/tmp/claude-0/-home-user-Universe-Series/3757f133-43aa-510b-bfaf-b45b089ed136/scratchpad/s6/refs/BARON_D3.wav"
+ },
+ {
+  "key": "cbx/E01v5_S13_L16_BARON_t1",
+  "wav": "/tmp/claude-0/-home-user-Universe-Series/3757f133-43aa-510b-bfaf-b45b089ed136/scratchpad/s6/raw/cbx/E01v5_S13_L16_BARON_t1.wav",
+  "ref": "/tmp/claude-0/-home-user-Universe-Series/3757f133-43aa-510b-bfaf-b45b089ed136/scratchpad/s6/refs/BARON_D3.wav"
+ },
+ {
+  "key": "cbx/E01v5_S13_L16_BARON_t2",
+  "wav": "/tmp/claude-0/-home-user-Universe-Series/3757f133-43aa-510b-bfaf-b45b089ed136/scratchpad/s6/raw/cbx/E01v5_S13_L16_BARON_t2.wav",
+  "ref": "/tmp/claude-0/-home-user-Universe-Series/3757f133-43aa-510b-bfaf-b45b089ed136/scratchpad/s6/refs/BARON_D3.wav"
+ },
+ {
+  "key": "cbxjax/E01v5_S13_L17_JAX_t1",
+  "wav": "/tmp/claude-0/-home-user-Universe-Series/3757f133-43aa-510b-bfaf-b45b089ed136/scratchpad/s6/raw/cbxjax/E01v5_S13_L17_JAX_t1.wav",
+  "ref": "/tmp/claude-0/-home-user-Universe-Series/3757f133-43aa-510b-bfaf-b45b089ed136/scratchpad/s6/refs/JAX_KOKORO.wav"
+ },
+ {
+  "key": "cbx/E01v5_S13_L18_BARON_t1",
+  "wav": "/tmp/claude-0/-home-user-Universe-Series/3757f133-43aa-510b-bfaf-b45b089ed136/scratchpad/s6/raw/cbx/E01v5_S13_L18_BARON_t1.wav",
+  "ref": "/tmp/claude-0/-home-user-Universe-Series/3757f133-43aa-510b-bfaf-b45b089ed136/scratchpad/s6/refs/BARON_D3.wav"
+ },
+ {
+  "key": "cbx/E01v5_S13_L18_BARON_t2",
+  "wav": "/tmp/claude-0/-home-user-Universe-Series/3757f133-43aa-510b-bfaf-b45b089ed136/scratchpad/s6/raw/cbx/E01v5_S13_L18_BARON_t2.wav",
+  "ref": "/tmp/claude-0/-home-user-Universe-Series/3757f133-43aa-510b-bfaf-b45b089ed136/scratchpad/s6/refs/BARON_D3.wav"
+ },
+ {
+  "key": "cbx/E01v5_S13_L19_BARON_t1",
+  "wav": "/tmp/claude-0/-home-user-Universe-Series/3757f133-43aa-510b-bfaf-b45b089ed136/scratchpad/s6/raw/cbx/E01v5_S13_L19_BARON_t1.wav",
+  "ref": "/tmp/claude-0/-home-user-Universe-Series/3757f133-43aa-510b-bfaf-b45b089ed136/scratchpad/s6/refs/BARON_D3.wav"
+ },
+ {
+  "key": "cbx/E01v5_S13_L19_BARON_t2",
+  "wav": "/tmp/claude-0/-home-user-Universe-Series/3757f133-43aa-510b-bfaf-b45b089ed136/scratchpad/s6/raw/cbx/E01v5_S13_L19_BARON_t2.wav",
+  "ref": "/tmp/claude-0/-home-user-Universe-Series/3757f133-43aa-510b-bfaf-b45b089ed136/scratchpad/s6/refs/BARON_D3.wav"
+ },
+ {
+  "key": "cbx/E01v5_S13_L20_BARON_t1",
+  "wav": "/tmp/claude-0/-home-user-Universe-Series/3757f133-43aa-510b-bfaf-b45b089ed136/scratchpad/s6/raw/cbx/E01v5_S13_L20_BARON_t1.wav",
+  "ref": "/tmp/claude-0/-home-user-Universe-Series/3757f133-43aa-510b-bfaf-b45b089ed136/scratchpad/s6/refs/BARON_D3.wav"
+ },
+ {
+  "key": "cbx/E01v5_S13_L20_BARON_t2",
+  "wav": "/tmp/claude-0/-home-user-Universe-Series/3757f133-43aa-510b-bfaf-b45b089ed136/scratchpad/s6/raw/cbx/E01v5_S13_L20_BARON_t2.wav",
+  "ref": "/tmp/claude-0/-home-user-Universe-Series/3757f133-43aa-510b-bfaf-b45b089ed136/scratchpad/s6/refs/BARON_D3.wav"
+ },
+ {
+  "key": "cbxjax/E01v5_S13_L21_JAX_t1",
+  "wav": "/tmp/claude-0/-home-user-Universe-Series/3757f133-43aa-510b-bfaf-b45b089ed136/scratchpad/s6/raw/cbxjax/E01v5_S13_L21_JAX_t1.wav",
+  "ref": "/tmp/claude-0/-home-user-Universe-Series/3757f133-43aa-510b-bfaf-b45b089ed136/scratchpad/s6/refs/JAX_KOKORO.wav"
+ },
+ {
+  "key": "cbx/E01v5_S13_L22_BARON_t1",
+  "wav": "/tmp/claude-0/-home-user-Universe-Series/3757f133-43aa-510b-bfaf-b45b089ed136/scratchpad/s6/raw/cbx/E01v5_S13_L22_BARON_t1.wav",
+  "ref": "/tmp/claude-0/-home-user-Universe-Series/3757f133-43aa-510b-bfaf-b45b089ed136/scratchpad/s6/refs/BARON_D3.wav"
+ },
+ {
+  "key": "cbx/E01v5_S13_L22_BARON_t2",
+  "wav": "/tmp/claude-0/-home-user-Universe-Series/3757f133-43aa-510b-bfaf-b45b089ed136/scratchpad/s6/raw/cbx/E01v5_S13_L22_BARON_t2.wav",
+  "ref": "/tmp/claude-0/-home-user-Universe-Series/3757f133-43aa-510b-bfaf-b45b089ed136/scratchpad/s6/refs/BARON_D3.wav"
+ }
+]

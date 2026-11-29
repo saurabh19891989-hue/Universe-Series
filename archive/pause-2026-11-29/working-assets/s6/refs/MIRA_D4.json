@@ -1,0 +1,12 @@
+{
+ "name": "MIRA_D4",
+ "engine": "Qwen3-TTS-12Hz-1.7B-VoiceDesign bf16",
+ "snapshot": "5ecdb67327fd37bb2e042aab12ff7391903235d3",
+ "seed": 24,
+ "desc": "A woman in her early thirties with a light, airy, gently pitched voice and a soft, natural Indian-English accent. Warm, clear and intelligent, softly spoken, smooth and unforced, with dry amusement; no harshness, no heaviness.",
+ "text": "Someone should write down what's there before it's sold. A laser has measured every metre of this wall. I've read all of it, in my own time.",
+ "seconds": 11.04,
+ "compute_s": 64.2,
+ "threads": 2,
+ "sha256": "cecd0b6d41bdfb29e590c2f94ace7da7847dd48f79bea3edf7209f50afb436e9"
+}
