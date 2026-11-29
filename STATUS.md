@@ -588,3 +588,15 @@ Gemini API key is saved as a network secret on the Default environment
   in-betweens for big pose changes; drawn cutaway transitions. Only 9 pictures used so far
   (5-hour window 5%, weekly 25%). Proof sent to owner. Waiting for the recast voice stems to
   start the timeline.
+- **Owner on the stage A proof (29 Nov):** "still a lot of issues. Hands are different. Mouth
+  needs the most work, eyes, lips etc." Showrunner looked at full-size frames and agrees:
+  rig hands do not match the characters (size, style, skin tone); mouth shapes made as
+  separate edits have different lips and read as expressions, not speech (a pursed kiss with
+  shut eyes on a dry line); eye states differ; blink mid-word. Lesson for the showrunner's
+  checks: judge faces and hands on full-size frames, not contact sheets, and get an
+  independent critic's eyes on frames before the owner sees a sample.
+- **Stage A2 started:** one-sheet mouth charts (9 speech shapes, same lips/teeth) and one-sheet
+  eye sets per character and angle; expression held per line, blinks between phrases; hands
+  drawn as part of the character's pose with 3–5 drawn in-betweens (no generic hand sprites).
+  Deliverable: 20–30 s face-and-hands test `samples/e01/E01-sample6-facetest-720p.mp4`, face
+  sheets, 12 full-size frames. The 2-minute build waits for this test to pass.

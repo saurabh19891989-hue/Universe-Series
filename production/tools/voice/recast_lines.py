@@ -32,7 +32,8 @@ TAGS = {
     ("13", 3): ("", ""), ("13", 5): ("", ""), ("13", 7): ("[laugh] ", "[chuckle] "), ("13", 10): ("[surprised] ", "[happy] "),
     ("13", 13): ("[happy] ", ""), ("13", 16): ("", ""),
 }
-LAUGH_TEXTS = ["[laugh]", "[laugh] Ha!", "[laugh] [laugh]"]
+LAUGH_TEXTS = ["[laugh]", "[laugh] Ha!", "[laugh] [laugh]", "[laugh] Ha ha ha!", "[laugh] Ha! Ha ha.", "[laugh] Ha ha ha ha.",
+               "[chuckle] [laugh] Ha ha ha!", "[laugh] Hah! Ha ha ha.", "[laugh] Ha ha! Ha."]
 
 lines = []
 for sc in ("3", "13"):
