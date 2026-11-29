@@ -750,3 +750,11 @@ Gemini API key is saved as a network secret on the Default environment
   longer slide. All findings sent to the builder for pass 3.
 - **Sample 7 mix done** (`episodes/E01/sample7-cue-sheet.md`): −16.1 LUFS, −2.2 dBTP, 37.5 s,
   cut to pass 2's picture. Nobody has listened. Effect times must be re-synced to pass 3.
+- **Sample 7 pass 3 (not sent to owner):** blends fixed (one drawing per layer per frame),
+  in-between mouth charts on ones, stamp and page turn in the wide shot, elbowed walk arms,
+  slower hands, lag layers, adaptive blur (62.8 CPU-s per second). 9 pictures in total. Sound
+  re-synced to it (−16.1 LUFS, −2.2 dBTP; nobody has listened). **Independent re-check: NOT
+  READY, close.** Blockers: Jax's half-lid eye cell shows two irises (f704–729, f424–434,
+  f527–531); torn leftovers behind the walk arm (f99–104, f124–133). Should fix: paper patch
+  on Mira's fingertip, one-frame jolts at f321 and f643, stamp hit not visible. Sent to the
+  builder as pass 4; then a final re-check, mux, owner.
