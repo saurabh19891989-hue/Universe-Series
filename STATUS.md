@@ -801,3 +801,5 @@ Gemini API key is saved as a network secret on the Default environment
   and was sent to the owner in chat.
 - Known small bug for whoever resumes: `python3 production/tools/toon/s6_face2.py mid` fails
   (`build_mid` is defined after the main block); import the file and call `build_mid()`.
+- Owner (29 Nov, after the archive): no Drive copy needed, GitHub is enough. Nothing further
+  to do for the pause. Project is parked until the owner restarts it.
