@@ -626,3 +626,10 @@ Gemini API key is saved as a network secret on the Default environment
   closures land. Builder is fixing against the table and rebuilding the test on the recast
   stems; the critic re-checks before the owner sees it. Ruling: the Baron's suit gloves are
   pale grey-white with a gold cuff (to lock in CHARACTER-LOCKS when the redrawn cast is locked).
+- **Face test pass 2 landed (29 Nov):** rebuilt on the recast stems (21.5 s). Builder reports
+  all 3 blockers fixed (moustache/nose/chin always from the base drawing; full drawn arms;
+  crisp brows), gaze changes through halfway drawings, gestures with more drawings, the
+  Baron's grey gloves; still open: no F/V shape, the Baron's half-blink reads as a wink at
+  17.3 s, his mouth barely shows under the moustache, slightly darker skin under Jax's widest
+  mouth, mild boil between gesture drawings. Showrunner looked at two full-size frames (Jax
+  talking: clean, no seam; the Baron's gloved hand: matches). Critic's re-check running.

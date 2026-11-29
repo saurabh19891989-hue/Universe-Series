@@ -13679,5 +13679,557 @@
    "rate_limit_reached_type": null
   },
   "errors": []
+ },
+ {
+  "time": "2026-11-29T03:38:23",
+  "job": "s5j/FC_eyes2_B",
+  "name": "FC_eyes2_B",
+  "purpose": "sample 5 stage 2b",
+  "refs": [
+   "BS_cu.png"
+  ],
+  "seconds": 41.0,
+  "tokens_used": 13158,
+  "success": true,
+  "images_generated": 1,
+  "returncode": 0,
+  "session": "01a22561-4c53-7130-9d4f-b33b6c762d51",
+  "rate_limits": {
+   "limit_id": "codex",
+   "limit_name": null,
+   "primary": {
+    "used_percent": 17.0,
+    "window_minutes": 300,
+    "resets_at": 1795937871
+   },
+   "secondary": {
+    "used_percent": 27.0,
+    "window_minutes": 10080,
+    "resets_at": 1796402291
+   },
+   "credits": {
+    "has_credits": false,
+    "unlimited": false,
+    "balance": "0"
+   },
+   "individual_limit": null,
+   "spend_control_reached": null,
+   "plan_type": "plus",
+   "rate_limit_reached_type": null
+  },
+  "errors": []
+ },
+ {
+  "time": "2026-11-29T03:38:25",
+  "job": "s5j/FC_eyes2_J",
+  "name": "FC_eyes2_J",
+  "purpose": "sample 5 stage 2b",
+  "refs": [
+   "J5_cu.png"
+  ],
+  "seconds": 43.3,
+  "tokens_used": 15194,
+  "success": true,
+  "images_generated": 1,
+  "returncode": 0,
+  "session": "01a22561-4c40-7721-85e7-7a380447a08c",
+  "rate_limits": {
+   "limit_id": "codex",
+   "limit_name": null,
+   "primary": {
+    "used_percent": 17.0,
+    "window_minutes": 300,
+    "resets_at": 1795937871
+   },
+   "secondary": {
+    "used_percent": 27.0,
+    "window_minutes": 10080,
+    "resets_at": 1796402291
+   },
+   "credits": {
+    "has_credits": false,
+    "unlimited": false,
+    "balance": "0"
+   },
+   "individual_limit": null,
+   "spend_control_reached": null,
+   "plan_type": "plus",
+   "rate_limit_reached_type": null
+  },
+  "errors": []
+ },
+ {
+  "time": "2026-11-29T03:38:26",
+  "job": "s5j/BG2_finger",
+  "name": "BG2_finger",
+  "purpose": "sample 5 stage 2b",
+  "refs": [
+   "BS_cu.png"
+  ],
+  "seconds": 43.7,
+  "tokens_used": 12731,
+  "success": true,
+  "images_generated": 1,
+  "returncode": 0,
+  "session": "01a22561-4c34-7e90-902d-6bf339c3e403",
+  "rate_limits": {
+   "limit_id": "codex",
+   "limit_name": null,
+   "primary": {
+    "used_percent": 17.0,
+    "window_minutes": 300,
+    "resets_at": 1795937871
+   },
+   "secondary": {
+    "used_percent": 27.0,
+    "window_minutes": 10080,
+    "resets_at": 1796402291
+   },
+   "credits": {
+    "has_credits": false,
+    "unlimited": false,
+    "balance": "0"
+   },
+   "individual_limit": null,
+   "spend_control_reached": null,
+   "plan_type": "plus",
+   "rate_limit_reached_type": null
+  },
+  "errors": []
+ },
+ {
+  "time": "2026-11-29T03:38:35",
+  "job": "s5j/FC_eyes2_M",
+  "name": "FC_eyes2_M",
+  "purpose": "sample 5 stage 2b",
+  "refs": [
+   "M5_cu.png"
+  ],
+  "seconds": 53.1,
+  "tokens_used": 15009,
+  "success": true,
+  "images_generated": 1,
+  "returncode": 0,
+  "session": "01a22561-4c2f-7423-8430-f1a7bdbfc7b1",
+  "rate_limits": {
+   "limit_id": "codex",
+   "limit_name": null,
+   "primary": {
+    "used_percent": 18.0,
+    "window_minutes": 300,
+    "resets_at": 1795937871
+   },
+   "secondary": {
+    "used_percent": 27.0,
+    "window_minutes": 10080,
+    "resets_at": 1796402291
+   },
+   "credits": {
+    "has_credits": false,
+    "unlimited": false,
+    "balance": "0"
+   },
+   "individual_limit": null,
+   "spend_control_reached": null,
+   "plan_type": "plus",
+   "rate_limit_reached_type": null
+  },
+  "errors": []
+ },
+ {
+  "time": "2026-11-29T03:38:53",
+  "job": "s5j/JG2_plea2",
+  "name": "JG2_plea2",
+  "purpose": "sample 5 stage 2b",
+  "refs": [
+   "JG_plea.png"
+  ],
+  "seconds": 29.8,
+  "tokens_used": 12612,
+  "success": true,
+  "images_generated": 1,
+  "returncode": 0,
+  "session": "01a22561-eac7-7923-be1f-2c4d69ae0227",
+  "rate_limits": {
+   "limit_id": "codex",
+   "limit_name": null,
+   "primary": {
+    "used_percent": 18.0,
+    "window_minutes": 300,
+    "resets_at": 1795937871
+   },
+   "secondary": {
+    "used_percent": 27.0,
+    "window_minutes": 10080,
+    "resets_at": 1796402291
+   },
+   "credits": {
+    "has_credits": false,
+    "unlimited": false,
+    "balance": "0"
+   },
+   "individual_limit": null,
+   "spend_control_reached": null,
+   "plan_type": "plus",
+   "rate_limit_reached_type": null
+  },
+  "errors": []
+ },
+ {
+  "time": "2026-11-29T03:39:06",
+  "job": "s5j/MG2_tA",
+  "name": "MG2_tA",
+  "purpose": "sample 5 stage 2b",
+  "refs": [
+   "MG_form.png"
+  ],
+  "seconds": 40.5,
+  "tokens_used": 13007,
+  "success": true,
+  "images_generated": 1,
+  "returncode": 0,
+  "session": "01a22561-f388-7bb2-ada8-5b4303c2a09b",
+  "rate_limits": {
+   "limit_id": "codex",
+   "limit_name": null,
+   "primary": {
+    "used_percent": 18.0,
+    "window_minutes": 300,
+    "resets_at": 1795937871
+   },
+   "secondary": {
+    "used_percent": 27.0,
+    "window_minutes": 10080,
+    "resets_at": 1796402291
+   },
+   "credits": {
+    "has_credits": false,
+    "unlimited": false,
+    "balance": "0"
+   },
+   "individual_limit": null,
+   "spend_control_reached": null,
+   "plan_type": "plus",
+   "rate_limit_reached_type": null
+  },
+  "errors": []
+ },
+ {
+  "time": "2026-11-29T03:39:43",
+  "job": "s5j/MG2_h05",
+  "name": "MG2_h05",
+  "purpose": "sample 5 stage 2b",
+  "refs": [
+   "M5_cu.png",
+   "MG_h1.png"
+  ],
+  "seconds": 37.0,
+  "tokens_used": 10654,
+  "success": true,
+  "images_generated": 1,
+  "returncode": 0,
+  "session": "01a22562-9275-77f3-8cc7-94d26000fb78",
+  "rate_limits": {
+   "limit_id": "codex",
+   "limit_name": null,
+   "primary": {
+    "used_percent": 20.0,
+    "window_minutes": 300,
+    "resets_at": 1795937871
+   },
+   "secondary": {
+    "used_percent": 27.0,
+    "window_minutes": 10080,
+    "resets_at": 1796402291
+   },
+   "credits": {
+    "has_credits": false,
+    "unlimited": false,
+    "balance": "0"
+   },
+   "individual_limit": null,
+   "spend_control_reached": null,
+   "plan_type": "plus",
+   "rate_limit_reached_type": null
+  },
+  "errors": []
+ },
+ {
+  "time": "2026-11-29T03:39:47",
+  "job": "s5j/MG2_tB",
+  "name": "MG2_tB",
+  "purpose": "sample 5 stage 2b",
+  "refs": [
+   "MG2_tA.png",
+   "MG_tap.png"
+  ],
+  "seconds": 40.8,
+  "tokens_used": 11059,
+  "success": true,
+  "images_generated": 1,
+  "returncode": 0,
+  "session": "01a22562-9254-75a2-a3a0-bf1b8147958d",
+  "rate_limits": {
+   "limit_id": "codex",
+   "limit_name": null,
+   "primary": {
+    "used_percent": 20.0,
+    "window_minutes": 300,
+    "resets_at": 1795937871
+   },
+   "secondary": {
+    "used_percent": 27.0,
+    "window_minutes": 10080,
+    "resets_at": 1796402292
+   },
+   "credits": {
+    "has_credits": false,
+    "unlimited": false,
+    "balance": "0"
+   },
+   "individual_limit": null,
+   "spend_control_reached": null,
+   "plan_type": "plus",
+   "rate_limit_reached_type": null
+  },
+  "errors": []
+ },
+ {
+  "time": "2026-11-29T03:39:47",
+  "job": "s5j/BG2_h2",
+  "name": "BG2_h2",
+  "purpose": "sample 5 stage 2b",
+  "refs": [
+   "BS_cu.png",
+   "BG2_finger.png"
+  ],
+  "seconds": 40.9,
+  "tokens_used": 18336,
+  "success": true,
+  "images_generated": 1,
+  "returncode": 0,
+  "session": "01a22562-927f-7981-9461-4c73bd31f944",
+  "rate_limits": {
+   "limit_id": "codex",
+   "limit_name": null,
+   "primary": {
+    "used_percent": 20.0,
+    "window_minutes": 300,
+    "resets_at": 1795937871
+   },
+   "secondary": {
+    "used_percent": 27.0,
+    "window_minutes": 10080,
+    "resets_at": 1796402291
+   },
+   "credits": {
+    "has_credits": false,
+    "unlimited": false,
+    "balance": "0"
+   },
+   "individual_limit": null,
+   "spend_control_reached": null,
+   "plan_type": "plus",
+   "rate_limit_reached_type": null
+  },
+  "errors": []
+ },
+ {
+  "time": "2026-11-29T03:39:56",
+  "job": "s5j/MG2_h25",
+  "name": "MG2_h25",
+  "purpose": "sample 5 stage 2b",
+  "refs": [
+   "MG_h2.png",
+   "MG_h3.png"
+  ],
+  "seconds": 49.8,
+  "tokens_used": 16365,
+  "success": true,
+  "images_generated": 1,
+  "returncode": 0,
+  "session": "01a22562-9270-7be0-bc18-f34a1117d808",
+  "rate_limits": {
+   "limit_id": "codex",
+   "limit_name": null,
+   "primary": {
+    "used_percent": 21.0,
+    "window_minutes": 300,
+    "resets_at": 1795937871
+   },
+   "secondary": {
+    "used_percent": 27.0,
+    "window_minutes": 10080,
+    "resets_at": 1796402291
+   },
+   "credits": {
+    "has_credits": false,
+    "unlimited": false,
+    "balance": "0"
+   },
+   "individual_limit": null,
+   "spend_control_reached": null,
+   "plan_type": "plus",
+   "rate_limit_reached_type": null
+  },
+  "errors": []
+ },
+ {
+  "time": "2026-11-29T03:40:14",
+  "job": "s5j/BG2_wag",
+  "name": "BG2_wag",
+  "purpose": "sample 5 stage 2b",
+  "refs": [
+   "BG2_finger.png"
+  ],
+  "seconds": 31.1,
+  "tokens_used": 10344,
+  "success": true,
+  "images_generated": 1,
+  "returncode": 0,
+  "session": "01a22563-230d-78f0-8960-c3ccab897aee",
+  "rate_limits": {
+   "limit_id": "codex",
+   "limit_name": null,
+   "primary": {
+    "used_percent": 21.0,
+    "window_minutes": 300,
+    "resets_at": 1795937871
+   },
+   "secondary": {
+    "used_percent": 27.0,
+    "window_minutes": 10080,
+    "resets_at": 1796402291
+   },
+   "credits": {
+    "has_credits": false,
+    "unlimited": false,
+    "balance": "0"
+   },
+   "individual_limit": null,
+   "spend_control_reached": null,
+   "plan_type": "plus",
+   "rate_limit_reached_type": null
+  },
+  "errors": []
+ },
+ {
+  "time": "2026-11-29T03:40:18",
+  "job": "s5j/BG2_low",
+  "name": "BG2_low",
+  "purpose": "sample 5 stage 2b",
+  "refs": [
+   "BG2_finger.png"
+  ],
+  "seconds": 30.7,
+  "tokens_used": 10550,
+  "success": true,
+  "images_generated": 1,
+  "returncode": 0,
+  "session": "01a22563-3211-7621-904b-a751f4acc5f5",
+  "rate_limits": {
+   "limit_id": "codex",
+   "limit_name": null,
+   "primary": {
+    "used_percent": 21.0,
+    "window_minutes": 300,
+    "resets_at": 1795937871
+   },
+   "secondary": {
+    "used_percent": 27.0,
+    "window_minutes": 10080,
+    "resets_at": 1796402291
+   },
+   "credits": {
+    "has_credits": false,
+    "unlimited": false,
+    "balance": "0"
+   },
+   "individual_limit": null,
+   "spend_control_reached": null,
+   "plan_type": "plus",
+   "rate_limit_reached_type": null
+  },
+  "errors": []
+ },
+ {
+  "time": "2026-11-29T03:40:53",
+  "job": "s5j/BG2_h3",
+  "name": "BG2_h3",
+  "purpose": "sample 5 stage 2b",
+  "refs": [
+   "BG2_h2.png",
+   "BG2_finger.png"
+  ],
+  "seconds": 35.6,
+  "tokens_used": 18538,
+  "success": true,
+  "images_generated": 1,
+  "returncode": 0,
+  "session": "01a22563-aa74-7402-9b2e-0838ba7c2315",
+  "rate_limits": {
+   "limit_id": "codex",
+   "limit_name": null,
+   "primary": {
+    "used_percent": 22.0,
+    "window_minutes": 300,
+    "resets_at": 1795937871
+   },
+   "secondary": {
+    "used_percent": 28.0,
+    "window_minutes": 10080,
+    "resets_at": 1796402291
+   },
+   "credits": {
+    "has_credits": false,
+    "unlimited": false,
+    "balance": "0"
+   },
+   "individual_limit": null,
+   "spend_control_reached": null,
+   "plan_type": "plus",
+   "rate_limit_reached_type": null
+  },
+  "errors": []
+ },
+ {
+  "time": "2026-11-29T03:40:54",
+  "job": "s5j/BG2_h1",
+  "name": "BG2_h1",
+  "purpose": "sample 5 stage 2b",
+  "refs": [
+   "BS_cu.png",
+   "BG2_h2.png"
+  ],
+  "seconds": 35.8,
+  "tokens_used": 13948,
+  "success": true,
+  "images_generated": 1,
+  "returncode": 0,
+  "session": "01a22563-aa5b-7590-9473-f1fc2459c02e",
+  "rate_limits": {
+   "limit_id": "codex",
+   "limit_name": null,
+   "primary": {
+    "used_percent": 22.0,
+    "window_minutes": 300,
+    "resets_at": 1795937871
+   },
+   "secondary": {
+    "used_percent": 28.0,
+    "window_minutes": 10080,
+    "resets_at": 1796402291
+   },
+   "credits": {
+    "has_credits": false,
+    "unlimited": false,
+    "balance": "0"
+   },
+   "individual_limit": null,
+   "spend_control_reached": null,
+   "plan_type": "plus",
+   "rate_limit_reached_type": null
+  },
+  "errors": []
  }
 ]

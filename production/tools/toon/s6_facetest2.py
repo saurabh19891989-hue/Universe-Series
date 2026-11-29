@@ -1,0 +1,247 @@
+#!/usr/bin/env python3
+"""SAMPLE 6 face test, QA fix pass (recast v5 stems). Five close shots: Mira dry (form rise + tap from the
+shoulder), Jax fast sell (plea + emphatic beat, no blink), Mira soft, Jax caught out (eyes widen, slide away
+through a halfway gaze), the Baron (gloved finger: rise, wag, drop, re-raise).
+Face rules: one-sheet mouth/eye sets (s6_face.py); base moustache/nose/chin tuft kept; blinks only in pauses
+and never within 6 frames of a cut; gaze changes go through a halfway drawing; drawings on twos.
+usage: s6_facetest2.py OUTDIR [--still T ...]"""
+import json, math, os, sys, subprocess
+import numpy as np, cv2
+OUT = sys.argv[1]; os.makedirs(OUT, exist_ok=True)
+_a = sys.argv[:]; sys.argv = [sys.argv[0], OUT]
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import s5_build as B
+import s6_smooth as SM
+import s6_face as F
+from rig import ease
+sys.argv = _a
+B.SL["dialogue"] = []
+W, H, FPS = B.W, B.H, B.FPS
+S, CX = B.S, B.CX
+OV = f"{S}/s5/s6f"
+REG = json.load(open(f"{OV}/reg.json"))
+import soundfile as sf
+def line(lid, start, quiet):
+    src = f"{S}/s6/dialogue/{lid}.wav"; a, sr = sf.read(src, always_2d=True); a = a.mean(1); hop = sr // 48
+    env = np.array([np.sqrt(np.mean(a[i * hop:(i + 1) * hop] ** 2)) for i in range(len(a) // hop)]); env /= env.max() + 1e-9
+    j = json.load(open(f"{S}/s6/lips/{lid}.json"))
+    text = [l for l in json.load(open(f"{S}/s6/dialogue/manifest.json"))["lines"] if l["id"] == lid][0]["spoken"]
+    return dict(id=lid, start=start, dur=len(a) / sr, src=src, env=env, quiet=quiet, text=text,
+                cues=[(c["start"], c["end"], c["value"]) for c in j["mouthCues"]])
+# shot: k, t0, t1, line, eye plan [(t, state)], gesture key list [(t, [drawings...])] (each drawing held 2 frames)
+L1 = line("E01v5_S03_L06_MIRA", 1.30, True)
+L2 = line("E01v5_S03_L09_JAX", 4.65, False)
+L3 = line("E01v5_S03_L14_MIRA", 10.45, True)
+L4 = line("E01v5_S03_L07_JAX", 13.75, False)
+L5 = line("E01v5_S13_L08_BARON", 16.75, False)
+RISE_M = ["M5_cu", "MG2_h05", "MG_h1", "MG_h2", "MG2_h25", "MG_h3", "MG_form"]
+TAP_IN = ["MG_form", "MG2_tA", "MG2_tB", "MG_tap"]
+SHOTS = [
+ dict(k="M", t0=0.0, t1=4.2, line=L1, scale=330, x=1160, y=470,
+      eyes=[(0.0, "open"), (0.40, "hdown"), (0.48, "down"), (1.00, "hdown"), (1.08, "open")],
+      blinks=[2.45],
+      gest=[(0.30, RISE_M), (2.55, TAP_IN), (2.95, ["MG2_tB", "MG_tap"]), (3.30, ["MG_tap", "MG2_tB", "MG2_tA", "MG_form"])]),
+ dict(k="J", t0=4.2, t1=10.0, line=L2, scale=250, x=860, y=360,
+      eyes=[(4.2, "open")], blinks=[],                                         # "(without a blink)"
+      gest=[(4.45, ["J5_cu", "JG_h1", "JG_h2", "JG_h3", "JG_plea"]), (7.95, ["JG_plea", "JG2_plea2"]), (8.55, ["JG2_plea2", "JG_plea"]),
+            (9.15, ["JG_plea", "JG_h3", "JG_h2", "JG_h1", "J5_cu"])]),
+ dict(k="M", t0=10.0, t1=13.4, line=L3, scale=330, x=1160, y=470,
+      eyes=[(10.0, "open")], blinks=["phrase", 12.62], gest=[]),
+ dict(k="J", t0=13.4, t1=16.0, line=L4, scale=330, x=760, y=470,
+      eyes=[(13.4, "open"), (13.62, "wider_h"), (13.70, "wider"), (14.75, "wider_h"), (14.83, "hleft"), (14.91, "left")], blinks=[], gest=[]),
+ dict(k="B", t0=16.0, t1=21.5, line=L5, scale=300, x=1120, y=430,
+      eyes=[(16.0, "open")], blinks=["phrase", 19.6],
+      gest=[(16.3, ["BS_cu", "BG2_h1", "BG2_h2", "BG2_h3", "BG2_finger"]), (17.55, ["BG2_finger", "BG2_wag", "BG2_wag", "BG2_finger"]),
+            (18.25, ["BG2_finger", "BG2_low", "BG2_low", "BG2_finger"]), (19.4, ["BG2_finger", "BG2_h3", "BG2_h2", "BG2_h1", "BS_cu"])]),
+]
+DUR = 21.5
+BASE = {"M": "M5_cu", "J": "J5_cu", "B": "BS_cu"}
+LINES = [s["line"] for s in SHOTS]
+
+# ---------------------------------------------------------------- mouths
+SIZE = {"X": 0, "A": 0, "F": 1, "B": 1, "G": 1, "E": 2, "H": 2, "C": 2, "D": 3}
+def track(L, k):
+    n = int(math.ceil(L["dur"] * FPS)) + 2; seq = []
+    for i in range(n):
+        t = i / FPS; v = "X"
+        for c0, c1, vv in L["cues"]:
+            if c0 <= t < c1: v = vv; break
+        e = float(L["env"][min(len(L["env"]) - 1, int(t * 48))])
+        v = {"F": "E"}.get(v, v)                       # OO plays the slightly-rounded cell (the OO cell reads as a kiss)
+        if k == "B" and v == "H": v = "C"              # the Baron's L cell pushes the tongue out
+        if k == "M" and v == "A": v = "X"              # Mira's pressed cell steps sideways: her rest lips are the closure
+        if L["quiet"] and v == "D": v = "C"
+        if (L["quiet"] or e < 0.3) and v == "C" and k != "M": v = "B"
+        seq.append(v)
+    for i in range(1, n - 1):                          # 2-frame minimum hold; closures never dropped
+        if seq[i] != seq[i - 1] and seq[i] != seq[i + 1] and seq[i] not in ("A", "X"): seq[i] = seq[i - 1]
+    out = seq[:]
+    for i in range(1, n):                              # closed <-> wide passes through open
+        if abs(SIZE[seq[i]] - SIZE[seq[i - 1]]) >= 2 and seq[i] not in ("A", "X") and out[i - 1] == seq[i - 1]:
+            out[i] = "C" if max(SIZE[seq[i]], SIZE[seq[i - 1]]) == 3 else "B"
+    run = 1                                            # no held toothy shape longer than 5 frames mid-line
+    for i in range(1, n):
+        run = run + 1 if out[i] == out[i - 1] else 1
+        if out[i] in ("B", "C") and run == 6: out[i] = "E" if k != "M" else "B"; run = 0
+    return out
+for s in SHOTS: s["line"]["track"] = track(s["line"], s["k"])
+def mouth(sh, t):
+    L = sh["line"]
+    if L["start"] <= t < L["start"] + L["dur"]:
+        tr = L["track"]; return tr[min(len(tr) - 1, int((t - L["start"]) * FPS))]
+    return "X"
+def env_at(t):
+    for L in LINES:
+        if L["start"] <= t < L["start"] + L["dur"]: return float(L["env"][min(len(L["env"]) - 1, int((t - L["start"]) * 48))])
+    return 0.0
+
+# ---------------------------------------------------------------- eyes
+def blink_times(sh):
+    out = []
+    for b in sh["blinks"]:
+        if b == "phrase":
+            L = sh["line"]; e = L["env"]; q = 0
+            for i in range(len(e)):
+                q = q + 1 if e[i] < 0.06 else 0
+                if q == 7 and 0.3 < i / 48 < L["dur"] - 0.3: out.append(L["start"] + i / 48 - 0.08); break
+        else: out.append(b)
+    return [b for b in out if b + 0.21 <= sh["t1"] - 0.25]          # never within 6 frames of the cut
+BLINK = {"open": ["e34", "half", "closed", "half", "e34"], "left": ["L34", "Lhalf", "Lnear", "Lhalf", "L34"],
+         "down": ["Dhalf", "Dhalf", "closed", "Dhalf", "Dhalf"]}
+def eye_state(sh, t):
+    st = sh["eyes"][0][1]
+    for at, s in sh["eyes"]:
+        if t >= at: st = s
+    for bt in blink_times(sh):
+        f = int(round((t - bt) * FPS))
+        if 0 <= f < 5: return BLINK.get(st, BLINK["open"])[f]
+    return st
+
+# ---------------------------------------------------------------- poses (drawings on twos)
+def pose(sh, t):
+    cur = BASE[sh["k"]]
+    for at, seq in sh["gest"]:
+        f = int((t - at) * FPS) // 2
+        if f < 0: break
+        cur = seq[min(len(seq) - 1, f)]
+    return cur if os.path.exists(f"{CX}/{cur}.png") else BASE[sh["k"]]
+
+_IMG, _T, _HM = {}, {}, {}
+def ovl(k, name):
+    for kind in ("mouth", "eyes", "eyes2"):
+        p = f"{OV}/{k}_{kind}_{name}.png"
+        if os.path.exists(p):
+            if p not in _IMG: _IMG[p] = cv2.cvtColor(cv2.imread(p, cv2.IMREAD_UNCHANGED), cv2.COLOR_BGRA2RGBA).astype(np.float32) / 255
+            return _IMG[p]
+    return None
+def T(base, p):
+    if p == base: return np.float64([[1, 0, 0], [0, 1, 0]])
+    if (base, p) not in _T: _T[(base, p)] = F.pose_transform(base, p)[0]
+    return _T[(base, p)]
+def head_lock(img, base, p, Tm):
+    key = (base, p)
+    if key not in _HM:
+        b = B.pic(base); h, w = img.shape[:2]   # img = the pose drawing
+        wb = cv2.warpAffine(b, Tm, (w, h), flags=cv2.INTER_LINEAR, borderValue=(0, 0, 0, 0))
+        l = B.LM[base]; ox = np.array([q[0] for q in l["oval"]]); oy = np.array([q[1] for q in l["oval"]])
+        rx, ry = (ox.max() - ox.min()) * 0.75, (oy.max() - oy.min()) * 0.78
+        hm = np.zeros(b.shape[:2], np.float32); cv2.ellipse(hm, (int(ox.mean()), int(oy.mean() - ry * 0.18)), (int(rx), int(ry)), 0, 0, 360, 1.0, -1)
+        face = np.zeros_like(hm); cv2.fillPoly(face, [np.array(l["oval"], np.int32)], 1.0); face = cv2.erode(face, np.ones((15, 15), np.uint8))
+        hm = cv2.warpAffine(hm, Tm, (w, h)); face = cv2.warpAffine(face, Tm, (w, h))
+        diff = (np.abs(img[..., :3] - wb[..., :3]).mean(2) > 0.22).astype(np.float32)
+        diff = cv2.dilate(cv2.morphologyEx(diff, cv2.MORPH_OPEN, np.ones((5, 5), np.uint8)), np.ones((9, 9), np.uint8))
+        _HM[key] = (wb, cv2.GaussianBlur(hm * np.maximum(1 - diff, face), (0, 0), 6)[..., None])
+    wb, m = _HM[key]
+    return img * (1 - m) + wb * m
+TUFT = {}
+def chin_tuft(img, k, m):
+    """Jax: the base chin tuft, moved down with the jaw, always on top of the mouth patch"""
+    if k != "J" or m in ("X", "A"): return img
+    if "J" not in TUFT:
+        l = B.LM["J5_cu"]; b = B.pic("J5_cu"); (cx, cy), w = l["mouth_c"], l["mouth_w"]
+        y0, y1 = int(l["lip_bot"][1] + 0.10 * w), int(l["chin"][1] - 0.05 * w)
+        mk = np.zeros(b.shape[:2], np.float32); cv2.ellipse(mk, (int(cx + 0.12 * w), int((y0 + y1) / 2)), (int(0.26 * w), int((y1 - y0) / 2)), 0, 0, 360, 1.0, -1)
+        TUFT["J"] = (b, cv2.GaussianBlur(mk, (0, 0), 4)[..., None])
+    b, mk = TUFT["J"]; dy = max(0.0, REG.get("jaw", {}).get(f"J_{m}", 0.0))
+    M = np.float64([[1, 0, 0], [0, 1, dy * 0.8]])
+    bs = cv2.warpAffine(b, M, (b.shape[1], b.shape[0])); ms = cv2.warpAffine(mk, M, (b.shape[1], b.shape[0]))[..., None]
+    return img * (1 - ms) + bs * ms
+def char(sh, t):
+    k = sh["k"]; base = BASE[k]; p = pose(sh, t)
+    img = B.pic(base).copy()
+    m = mouth(sh, t)
+    for name in (eye_state(sh, t), m):
+        o = ovl(k, name)
+        if o is None: continue
+        a = o[..., 3:4]; img[..., :3] = img[..., :3] * (1 - a) + o[..., :3] * img[..., 3:4]
+    img = chin_tuft(img, k, m)
+    if p == base: return img, base, np.float64([[1, 0, 0], [0, 1, 0]])
+    Tm = T(base, p)
+    pim = B.pic(p).copy()
+    face = cv2.warpAffine(img, Tm, (pim.shape[1], pim.shape[0]), flags=cv2.INTER_LINEAR, borderValue=(0, 0, 0, 0))
+    head_lock(pim, base, p, Tm); wb, hm = _HM[(base, p)]
+    out = pim * (1 - hm) + face * hm
+    return out, base, Tm
+_PL = {}
+def plate_img(t, w_px, ox, oy, gain=1.25, speed=1.0):
+    if "p" not in _PL: _PL["p"] = B.Plate(f"{S}/toon/plates/window.mp4")
+    f = SM.plate_frame(_PL["p"], t, FPS, 0.5); s = w_px / f.shape[1]
+    return np.clip(cv2.warpAffine(f, np.float64([[s, 0, ox], [0, s, oy]]), (W, H), flags=cv2.INTER_LINEAR) * gain, 0, 1)
+B.plate_img = plate_img
+import skia
+from rig import col, P
+def frame(t):
+    sh = [s for s in SHOTS if s["t0"] <= t < s["t1"]][0]; k = sh["k"]
+    u = ease("io", (t - sh["t0"]) / (sh["t1"] - sh["t0"])); z = 1.0 + 0.035 * u
+    if k == "B": bg = B.rim_plate(t, 1.15, 2.0)
+    else:
+        mk = B.MARK["S5_wide2"]; kk = W / 1672
+        cx, cy = [v * kk for v in mk["cu_bg_mira" if k == "M" else "cu_bg_jax"]]
+        bg, _, _, _ = B.set_bg("S5_wide2", t, (cx + 30 * u, cy, 2.2 * z)); bg = cv2.GaussianBlur(bg, (0, 0), 3.0)
+    img, base, Tm = char(sh, t)
+    c, fh = B.face_geo(base); s = sh["scale"] / fh * z
+    held = 0.35 if pose(sh, t) != base else 1.0          # gesture drawings: the head nod must not drag the hands
+    tilt = (0.5 * math.sin(t * 2 * math.pi / 5.5 + sh["t0"]) + SM.stress_nod(env_at, t, 1.6)) * held
+    nod = 1.6 * SM.stress_nod(env_at, t, 1.0) * held
+    a = math.radians(tilt); cs, sn = math.cos(a) * s, math.sin(a) * s
+    A = np.array([[cs, -sn, 0], [sn, cs, 0]], np.float64); A[:, 2] = np.array([sh["x"], sh["y"] + nod]) - A[:, :2] @ np.array(c)
+    M = (np.vstack([A, [0, 0, 1]]) @ np.vstack([cv2.invertAffineTransform(Tm), [0, 0, 1]]))[:2]
+    lay = cv2.warpAffine(img, M, (W, H), flags=cv2.INTER_LINEAR, borderValue=(0, 0, 0, 0))
+    o = B.finish(B.over(bg, B.rim(lay, 0.45, 4, (-1, -1) if k == "B" else (1, -1))), t)
+    L = sh["line"]
+    if L["start"] - 0.05 <= t < L["start"] + L["dur"] + 0.25:
+        sf_ = skia.Surface(W, H); cv = sf_.getCanvas(); cv.clear(skia.ColorTRANSPARENT)
+        fnt = skia.Font(skia.Typeface("DejaVu Sans"), 30); tw = fnt.measureText(L["text"])
+        cv.drawString(L["text"], (W - tw) / 2, H - 40, fnt, P(col("#000000", 220), 6)); cv.drawString(L["text"], (W - tw) / 2, H - 40, fnt, P(col("#ffffff")))
+        aa = sf_.makeImageSnapshot().toarray(colorType=skia.kRGBA_8888_ColorType).astype(np.float32); al = aa[..., 3:4] / 255
+        o = (o * (1 - al) + aa[..., :3] * al).astype(np.uint8)
+    if t < 0.3: o = (o * (t / 0.3)).astype(np.uint8)
+    if DUR - t < 0.4: o = (o * max(0, (DUR - t) / 0.4)).astype(np.uint8)
+    return o
+def chunk(args):
+    a, b, fn = args; cv2.setNumThreads(1)
+    p = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-",
+                          "-c:v", "libx264", "-crf", "18", "-pix_fmt", "yuv420p", "-threads", "1", fn], stdin=subprocess.PIPE)
+    for i in range(a, b): p.stdin.write(frame(i / FPS).tobytes())
+    p.stdin.close(); p.wait()
+if __name__ == "__main__":
+    args = sys.argv[2:]
+    if "--still" in args:
+        for tt in args[args.index("--still") + 1:]:
+            cv2.imwrite(f"{OUT}/still_{float(tt):06.2f}.png", cv2.cvtColor(frame(float(tt)), cv2.COLOR_RGB2BGR))
+        sys.exit(0)
+    nf = int(DUR * FPS); n = 8; sz = math.ceil(nf / n)
+    jobs = [(i * sz, min(nf, (i + 1) * sz), f"{OUT}/seg_{i}.mp4") for i in range(n)]
+    import multiprocessing as mpc
+    with mpc.get_context("spawn").Pool(4) as pool: pool.map(chunk, jobs)
+    open(f"{OUT}/segs.txt", "w").write("".join(f"file 'seg_{i}.mp4'\n" for i in range(n)))
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", f"{OUT}/segs.txt", "-c", "copy", f"{OUT}/picture.mp4"], check=True)
+    SR = 48000; mix = np.zeros((int(DUR * SR), 2))
+    for L in LINES:
+        a, sr = sf.read(L["src"], always_2d=True)
+        if a.shape[1] == 1: a = np.repeat(a, 2, 1)
+        s0 = int(L["start"] * SR); mix[s0:s0 + len(a)] += a[:len(mix) - s0]
+    import pyloudnorm as pl
+    mix *= 10 ** ((-16 - pl.Meter(SR).integrated_loudness(mix)) / 20); mix = np.clip(mix, -0.89, 0.89)
+    sf.write(f"{OUT}/dialogue.wav", mix.astype(np.float32), SR)
+    print("done")
