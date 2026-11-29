@@ -34,16 +34,18 @@ L2 = line("E01v5_S03_L09_JAX", 4.65, False)
 L3 = line("E01v5_S03_L14_MIRA", 10.45, True)
 L4 = line("E01v5_S03_L07_JAX", 13.75, False)
 L5 = line("E01v5_S13_L08_BARON", 16.75, False)
-RISE_M = ["M5_cu", "MG2_h05", "MG_h1", "MG_h2", "MG2_h25", "MG_h3", "MG_form"]
-TAP_IN = ["MG_form", "MG2_tA", "MG2_tB", "MG_tap"]
+RISE_M = ["M5_cu", "MG_h1", "MG3_h15", "MG_h2", "MG2_h25", "MG_h3", "MG3_h35", "MG_form"]
+TAP_IN = ["MG_form", "MG3_tA0", "MG2_tA", "MG2_tB", "MG_tap"]
+RISE_B = ["BS_cu", "BG4_e1", "BG4_e2", "BG3_h05", "BG2_h1", "BG3_h15", "BG2_h2", "BG3_h25", "BG2_h3", "BG3_h35", "BG2_finger"]
+P2 = ["JG_plea", "JG3_p05", "JG3_p1", "JG3_p15", "JG2_plea2"]
 SHOTS = [
  dict(k="M", t0=0.0, t1=4.2, line=L1, scale=330, x=1160, y=470,
       eyes=[(0.0, "open"), (0.40, "hdown"), (0.48, "down"), (1.00, "hdown"), (1.08, "open")],
       blinks=[2.45],
-      gest=[(0.30, RISE_M), (2.55, TAP_IN), (2.95, ["MG2_tB", "MG_tap"]), (3.30, ["MG_tap", "MG2_tB", "MG2_tA", "MG_form"])]),
+      gest=[(0.0, "ARM"), (2.50, TAP_IN), (3.0, ["MG_tap", "MG2_tB", "MG_tap"]), (3.3, ["MG_tap", "MG2_tB", "MG2_tA", "MG3_tA0", "MG_form"])]),
  dict(k="J", t0=4.2, t1=10.0, line=L2, scale=250, x=860, y=360,
       eyes=[(4.2, "open")], blinks=[],                                         # "(without a blink)"
-      gest=[(4.45, ["J5_cu", "JG_h1", "JG_h2", "JG_h3", "JG_plea"]), (7.95, ["JG_plea", "JG2_plea2"]), (8.55, ["JG2_plea2", "JG_plea"]),
+      gest=[(4.45, ["J5_cu", "JG_h1", "JG_h2", "JG_h3", "JG_plea"]), (7.85, P2), (8.45, P2[::-1]),
             (9.15, ["JG_plea", "JG_h3", "JG_h2", "JG_h1", "J5_cu"])]),
  dict(k="M", t0=10.0, t1=13.4, line=L3, scale=330, x=1160, y=470,
       eyes=[(10.0, "open")], blinks=["phrase", 12.62], gest=[]),
@@ -51,8 +53,7 @@ SHOTS = [
       eyes=[(13.4, "open"), (13.62, "wider_h"), (13.70, "wider"), (14.75, "wider_h"), (14.83, "hleft"), (14.91, "left")], blinks=[], gest=[]),
  dict(k="B", t0=16.0, t1=21.5, line=L5, scale=300, x=1120, y=430,
       eyes=[(16.0, "open")], blinks=["phrase", 19.6],
-      gest=[(16.3, ["BS_cu", "BG2_h1", "BG2_h2", "BG2_h3", "BG2_finger"]), (17.55, ["BG2_finger", "BG2_wag", "BG2_wag", "BG2_finger"]),
-            (18.25, ["BG2_finger", "BG2_low", "BG2_low", "BG2_finger"]), (19.4, ["BG2_finger", "BG2_h3", "BG2_h2", "BG2_h1", "BS_cu"])]),
+      gest=[], arm=True),
 ]
 DUR = 21.5
 BASE = {"M": "M5_cu", "J": "J5_cu", "B": "BS_cu"}
@@ -74,7 +75,9 @@ def track(L, k):
         if (L["quiet"] or e < 0.3) and v == "C" and k != "M": v = "B"
         seq.append(v)
     for i in range(1, n - 1):                          # 2-frame minimum hold; closures never dropped
-        if seq[i] != seq[i - 1] and seq[i] != seq[i + 1] and seq[i] not in ("A", "X"): seq[i] = seq[i - 1]
+        if seq[i] != seq[i - 1] and seq[i] != seq[i + 1] and seq[i] not in ("A", "X", "G"): seq[i] = seq[i - 1]
+    for i in range(1, n - 1):                          # F/V: hold the lip-under-teeth drawing for 2 frames
+        if seq[i] == "G" and seq[i - 1] != "G" and seq[i + 1] != "G": seq[i + 1] = "G"
     out = seq[:]
     for i in range(1, n):                              # closed <-> wide passes through open
         if abs(SIZE[seq[i]] - SIZE[seq[i - 1]]) >= 2 and seq[i] not in ("A", "X") and out[i - 1] == seq[i - 1]:
@@ -106,7 +109,7 @@ def blink_times(sh):
                 if q == 7 and 0.3 < i / 48 < L["dur"] - 0.3: out.append(L["start"] + i / 48 - 0.08); break
         else: out.append(b)
     return [b for b in out if b + 0.21 <= sh["t1"] - 0.25]          # never within 6 frames of the cut
-BLINK = {"open": ["e34", "half", "closed", "half", "e34"], "left": ["L34", "Lhalf", "Lnear", "Lhalf", "L34"],
+BLINK = {"open": ["e34", "half", "closed", "half", "e34"], "B_open": ["e34", "near", "closed", "near", "e34"], "left": ["L34", "Lhalf", "Lnear", "Lhalf", "L34"],
          "down": ["Dhalf", "Dhalf", "closed", "Dhalf", "Dhalf"]}
 def eye_state(sh, t):
     st = sh["eyes"][0][1]
@@ -114,13 +117,14 @@ def eye_state(sh, t):
         if t >= at: st = s
     for bt in blink_times(sh):
         f = int(round((t - bt) * FPS))
-        if 0 <= f < 5: return BLINK.get(st, BLINK["open"])[f]
+        if 0 <= f < 5: return BLINK.get(("B_" if sh["k"] == "B" else "") + st, BLINK.get(st, BLINK["open"]))[f]
     return st
 
 # ---------------------------------------------------------------- poses (drawings on twos)
 def pose(sh, t):
     cur = BASE[sh["k"]]
     for at, seq in sh["gest"]:
+        if seq == "ARM": cur = "MG_form"; continue
         f = int((t - at) * FPS) // 2
         if f < 0: break
         cur = seq[min(len(seq) - 1, f)]
@@ -148,8 +152,8 @@ def head_lock(img, base, p, Tm):
         hm = np.zeros(b.shape[:2], np.float32); cv2.ellipse(hm, (int(ox.mean()), int(oy.mean() - ry * 0.18)), (int(rx), int(ry)), 0, 0, 360, 1.0, -1)
         face = np.zeros_like(hm); cv2.fillPoly(face, [np.array(l["oval"], np.int32)], 1.0); face = cv2.erode(face, np.ones((15, 15), np.uint8))
         hm = cv2.warpAffine(hm, Tm, (w, h)); face = cv2.warpAffine(face, Tm, (w, h))
-        diff = (np.abs(img[..., :3] - wb[..., :3]).mean(2) > 0.22).astype(np.float32)
-        diff = cv2.dilate(cv2.morphologyEx(diff, cv2.MORPH_OPEN, np.ones((5, 5), np.uint8)), np.ones((9, 9), np.uint8))
+        diff = (np.abs(img[..., :3] - wb[..., :3]).mean(2) > 0.12).astype(np.float32)
+        diff = cv2.dilate(cv2.morphologyEx(diff, cv2.MORPH_OPEN, np.ones((5, 5), np.uint8)), np.ones((21, 21), np.uint8))
         _HM[key] = (wb, cv2.GaussianBlur(hm * np.maximum(1 - diff, face), (0, 0), 6)[..., None])
     wb, m = _HM[key]
     return img * (1 - m) + wb * m
@@ -159,13 +163,88 @@ def chin_tuft(img, k, m):
     if k != "J" or m in ("X", "A"): return img
     if "J" not in TUFT:
         l = B.LM["J5_cu"]; b = B.pic("J5_cu"); (cx, cy), w = l["mouth_c"], l["mouth_w"]
-        y0, y1 = int(l["lip_bot"][1] + 0.10 * w), int(l["chin"][1] - 0.05 * w)
-        mk = np.zeros(b.shape[:2], np.float32); cv2.ellipse(mk, (int(cx + 0.12 * w), int((y0 + y1) / 2)), (int(0.26 * w), int((y1 - y0) / 2)), 0, 0, 360, 1.0, -1)
+        y0, y1 = int(l["lip_bot"][1] + 0.04 * w), int(l["chin"][1] - 0.02 * w)
+        mk = np.zeros(b.shape[:2], np.float32); cv2.ellipse(mk, (int(cx + 0.08 * w), int((y0 + y1) / 2)), (int(0.44 * w), int((y1 - y0) / 2)), 0, 0, 360, 1.0, -1)
         TUFT["J"] = (b, cv2.GaussianBlur(mk, (0, 0), 4)[..., None])
     b, mk = TUFT["J"]; dy = max(0.0, REG.get("jaw", {}).get(f"J_{m}", 0.0))
-    M = np.float64([[1, 0, 0], [0, 1, dy * 0.8]])
+    M = np.float64([[1, 0, 0], [0, 1, dy]])
     bs = cv2.warpAffine(b, M, (b.shape[1], b.shape[0])); ms = cv2.warpAffine(mk, M, (b.shape[1], b.shape[0]))[..., None]
     return img * (1 - ms) + bs * ms
+FIN = {"pivot": (300.0, 650.0), "c": (300.0, 470.0), "rx": 140.0, "ry": 250.0}
+def finger_angle(t):
+    """wag on 'horse' (17.55-18.15), dip and re-raise on 'rounder' (18.3-19.0); degrees, + = tip forward"""
+    t = (int(t * FPS) // 2) * 2 / FPS                  # on twos
+    a = 0.0
+    if 17.5 <= t < 18.2: a = 7.0 * math.sin((t - 17.5) / 0.7 * 2 * math.pi * 1.5)
+    if 18.3 <= t < 19.0: a = 16.0 * math.sin((t - 18.3) / 0.7 * math.pi)
+    return a
+_FW = {}
+def finger_warp(img, ang):
+    if abs(ang) < 0.05: return img
+    h, w = img.shape[:2]
+    if "w" not in _FW:
+        wt = np.zeros((h, w), np.float32); cv2.ellipse(wt, (int(FIN["c"][0]), int(FIN["c"][1])), (int(FIN["rx"]), int(FIN["ry"])), 0, 0, 360, 1.0, -1)
+        _FW["w"] = cv2.GaussianBlur(wt, (0, 0), 30); yy, xx = np.mgrid[0:h, 0:w].astype(np.float32); _FW["xy"] = (xx, yy)
+    wt = _FW["w"]; xx, yy = _FW["xy"]; px, py = FIN["pivot"]
+    a = -math.radians(ang) * wt; ca, sa = np.cos(a), np.sin(a)
+    sx = px + ca * (xx - px) - sa * (yy - py); sy = py + sa * (xx - px) + ca * (yy - py)
+    return cv2.remap(img, sx.astype(np.float32), sy.astype(np.float32), cv2.INTER_LINEAR, borderValue=(0, 0, 0, 0))
+# the Baron's moustache talks: halves lift and spread on open shapes (warp of the moustache layer)
+LIFT = {"D": 13, "C": 9, "E": 9, "H": 7, "B": 4, "G": 4, "F": 2}
+_MW = {}
+def moustache_warp(img, m):
+    lift = LIFT.get(m, 0)
+    if lift == 0: return img
+    h, w = img.shape[:2]
+    if "w" not in _MW:
+        b = B.pic("BS_cu")[..., :3] * 255; sat = b.max(2) - b.min(2)
+        mous = ((b.min(2) > 150) & (sat < 70)).astype(np.uint8)
+        l = B.LM["BS_cu"]; cx = l["mouth_c"][0]
+        reg = np.zeros((h, w), np.uint8); reg[300:560, int(cx - 240):int(cx + 260)] = 1
+        mous = cv2.morphologyEx(mous * reg, cv2.MORPH_CLOSE, np.ones((9, 9), np.uint8))
+        wt = cv2.GaussianBlur(mous.astype(np.float32), (0, 0), 14)
+        yy, xx = np.mgrid[0:h, 0:w].astype(np.float32)
+        _MW["w"] = wt; _MW["xy"] = (xx, yy); _MW["cx"] = cx
+    wt = _MW["w"]; xx, yy = _MW["xy"]; cx = _MW["cx"]
+    spread = np.clip((xx - cx) / 220.0, -1, 1) * lift * 0.45
+    return cv2.remap(img, (xx - spread * wt).astype(np.float32), (yy + lift * wt).astype(np.float32), cv2.INTER_LINEAR, borderValue=(0, 0, 0, 0))
+
+_ARM = {}
+def baron_arm_angle(t):
+    """the whole raised arm as one painted piece, rotated about its root at the bottom of the picture:
+    rises from out of frame over 1.2 s, holds, lowers out over 1.2 s (on ones: peak about 35 px/frame at 720p)"""
+    if t < 16.0: return -95.0
+    if t < 17.2: return -95.0 * (1 - ease("io", (t - 16.0) / 1.2))
+    if t < 19.35: return 0.0
+    return -95.0 * ease("io", min(1.0, (t - 19.35) / 1.2))
+ARMS = {"B": dict(base="BS_cu", pose="BG2_finger", mask="armmask.png", pivot=(380.0, 930.0)),
+        "M": dict(base="M5_cu", pose="MG_form", mask="armmask_m.png", pivot=(300.0, 930.0))}
+def mira_arm_angle(t):
+    if t < 0.12: return -80.0
+    return -80.0 * (1 - ease("io", min(1.0, (t - 0.12) / 1.1)))
+def baron_pose(t, face_img, Tm_unused, k="B"):
+    cfg = ARMS[k]
+    if k not in _ARM:
+        Tm = T(cfg["base"], cfg["pose"]); fin = B.pic(cfg["pose"]); h, w = fin.shape[:2]
+        bw = cv2.warpAffine(B.pic(cfg["base"]), Tm, (w, h), flags=cv2.INTER_LINEAR, borderValue=(0, 0, 0, 0))
+        m = cv2.imread(f"{S}/s5/{cfg['mask']}", 0).astype(np.float32) / 255
+        m = cv2.GaussianBlur(m, (0, 0), 1.5)[..., None]
+        _ARM[k] = dict(Tm=Tm, body=fin * (1 - m) + bw * m, arm=fin * m)
+    A_ = _ARM[k]
+    ang = baron_arm_angle(t) if k == "B" else mira_arm_angle(t)
+    arm = finger_warp(A_["arm"], finger_angle(t)) if (k == "B" and ang > -1) else A_["arm"]
+    if ang < -0.05:
+        R = cv2.getRotationMatrix2D(cfg["pivot"], -ang, 1.0)          # cv2: + = counter-clockwise -> arm swings out to the left
+        arm = cv2.warpAffine(arm, R, (arm.shape[1], arm.shape[0]), flags=cv2.INTER_LINEAR, borderValue=(0, 0, 0, 0))
+    body = A_["body"]
+    Tm = A_["Tm"]
+    face = cv2.warpAffine(face_img, Tm, (body.shape[1], body.shape[0]), flags=cv2.INTER_LINEAR, borderValue=(0, 0, 0, 0))
+    hm = np.zeros(body.shape[:2], np.float32); l = B.LM[cfg["base"]]
+    cv2.fillPoly(hm, [np.array(l["oval"], np.int32)], 1.0); hm = cv2.GaussianBlur(cv2.dilate(hm, np.ones((61, 61), np.uint8)), (0, 0), 8)
+    hm = cv2.warpAffine(hm, Tm, (body.shape[1], body.shape[0]))[..., None]
+    out = body * (1 - hm) + face * hm
+    return out * (1 - arm[..., 3:4]) + arm, Tm
+
 def char(sh, t):
     k = sh["k"]; base = BASE[k]; p = pose(sh, t)
     img = B.pic(base).copy()
@@ -175,9 +254,16 @@ def char(sh, t):
         if o is None: continue
         a = o[..., 3:4]; img[..., :3] = img[..., :3] * (1 - a) + o[..., :3] * img[..., 3:4]
     img = chin_tuft(img, k, m)
+    if k == "B":
+        img = moustache_warp(img, m)
+        if sh.get("arm"):
+            out, Tm = baron_pose(t, img, None); return out, base, Tm
+    if k == "M" and sh["gest"] and sh["gest"][0][1] == "ARM" and t < sh["gest"][1][0]:
+        out, Tm = baron_pose(t, img, None, "M"); return out, base, Tm
     if p == base: return img, base, np.float64([[1, 0, 0], [0, 1, 0]])
     Tm = T(base, p)
     pim = B.pic(p).copy()
+    if p == "BG2_finger": pim = finger_warp(pim, finger_angle(t))
     face = cv2.warpAffine(img, Tm, (pim.shape[1], pim.shape[0]), flags=cv2.INTER_LINEAR, borderValue=(0, 0, 0, 0))
     head_lock(pim, base, p, Tm); wb, hm = _HM[(base, p)]
     out = pim * (1 - hm) + face * hm

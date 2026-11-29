@@ -641,3 +641,14 @@ Gemini API key is saved as a network secret on the Default environment
   no F/V mouth. Shots 3 and 4 pass. Builder on a third, targeted pass (the Baron's gesture
   rebuilt, moustache as lip-sync, Mira's and Jax's hands, F/V shape); then to the owner with
   named caveats.
+- **Face test pass 3 (29 Nov) — sent to owner:** the Baron's gesture rebuilt (arm rises from his
+  side, small wag, no jumps; grey glove), his moustache takes part in the lip-sync, symmetric
+  blink; Mira's form held by her hand from the first frame, tapping arm with sleeve in and out
+  over 4 drawings; Jax's second plea with in-betweens; F/V mouth added; Jax's stubble kept.
+  13 pictures (5-hour 29%, weekly 29%). Showrunner checked 6 fps strips of shots 1 and 5 and
+  two full-size frames: hands match the characters, no pop seen at that sampling. No third
+  critic pass. Caveats named to the owner: arms swing in from the frame edge; Mira's paper
+  sweeps a wide arc; the Baron's far eye closes slightly early; sleeves shift a little between
+  gesture drawings; one larger step in Jax's second plea (~f191). Nobody has listened.
+  **Waiting on owner:** verdict on the face test and on the recast voices; then the 2-minute
+  build.

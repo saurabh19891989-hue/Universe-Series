@@ -62,7 +62,7 @@ def feature_mask(l, kind, shape, who=None):
         (lx, ly), (rx, ry) = l["mouth_l"], l["mouth_r"]
         top = l["lip_top"][1] - (3 if who == "J" else 0) if who == "J" else 462
         bot = l["chin"][1] + 0.05 * w
-        half = 0.62 * w if who == "J" else 0.5 * w
+        half = 0.62 * w if who == "J" else 0.40 * w
         poly = np.array([[cx - half, top + (ly - cy) * 0.6], [cx + half, top + (ry - cy) * 0.6], [cx + half * 0.8, bot], [cx - half * 0.8, bot]], np.int32)
         cv2.fillPoly(m, [poly], 1.0)
         oval = np.zeros_like(m); cv2.fillPoly(oval, [np.array(l["oval"], np.int32)], 1.0)

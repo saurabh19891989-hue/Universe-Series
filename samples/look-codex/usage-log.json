@@ -14231,5 +14231,562 @@
    "rate_limit_reached_type": null
   },
   "errors": []
+ },
+ {
+  "time": "2026-11-29T03:59:36",
+  "job": "s5j/BG3_h35",
+  "name": "BG3_h35",
+  "purpose": "sample 5 stage 2b",
+  "refs": [
+   "BG2_h3.png",
+   "BG2_finger.png"
+  ],
+  "seconds": 35.4,
+  "tokens_used": 18386,
+  "success": true,
+  "images_generated": 1,
+  "returncode": 0,
+  "session": "01a22574-ce0d-71d2-8410-9a553ed445a5",
+  "rate_limits": {
+   "limit_id": "codex",
+   "limit_name": null,
+   "primary": {
+    "used_percent": 24.0,
+    "window_minutes": 300,
+    "resets_at": 1795937871
+   },
+   "secondary": {
+    "used_percent": 28.0,
+    "window_minutes": 10080,
+    "resets_at": 1796402291
+   },
+   "credits": {
+    "has_credits": false,
+    "unlimited": false,
+    "balance": "0"
+   },
+   "individual_limit": null,
+   "spend_control_reached": null,
+   "plan_type": "plus",
+   "rate_limit_reached_type": null
+  },
+  "errors": []
+ },
+ {
+  "time": "2026-11-29T03:59:37",
+  "job": "s5j/BG3_h05",
+  "name": "BG3_h05",
+  "purpose": "sample 5 stage 2b",
+  "refs": [
+   "BS_cu.png",
+   "BG2_h1.png"
+  ],
+  "seconds": 36.0,
+  "tokens_used": 14293,
+  "success": true,
+  "images_generated": 1,
+  "returncode": 0,
+  "session": "01a22574-ce12-7502-841a-b0c4f44c9029",
+  "rate_limits": {
+   "limit_id": "codex",
+   "limit_name": null,
+   "primary": {
+    "used_percent": 24.0,
+    "window_minutes": 300,
+    "resets_at": 1795937871
+   },
+   "secondary": {
+    "used_percent": 28.0,
+    "window_minutes": 10080,
+    "resets_at": 1796402291
+   },
+   "credits": {
+    "has_credits": false,
+    "unlimited": false,
+    "balance": "0"
+   },
+   "individual_limit": null,
+   "spend_control_reached": null,
+   "plan_type": "plus",
+   "rate_limit_reached_type": null
+  },
+  "errors": []
+ },
+ {
+  "time": "2026-11-29T03:59:47",
+  "job": "s5j/BG3_h15",
+  "name": "BG3_h15",
+  "purpose": "sample 5 stage 2b",
+  "refs": [
+   "BG2_h1.png",
+   "BG2_h2.png"
+  ],
+  "seconds": 46.5,
+  "tokens_used": 14157,
+  "success": true,
+  "images_generated": 1,
+  "returncode": 0,
+  "session": "01a22574-ce04-7551-ae43-a0b4b43e7306",
+  "rate_limits": {
+   "limit_id": "codex",
+   "limit_name": null,
+   "primary": {
+    "used_percent": 25.0,
+    "window_minutes": 300,
+    "resets_at": 1795937871
+   },
+   "secondary": {
+    "used_percent": 28.0,
+    "window_minutes": 10080,
+    "resets_at": 1796402291
+   },
+   "credits": {
+    "has_credits": false,
+    "unlimited": false,
+    "balance": "0"
+   },
+   "individual_limit": null,
+   "spend_control_reached": null,
+   "plan_type": "plus",
+   "rate_limit_reached_type": null
+  },
+  "errors": []
+ },
+ {
+  "time": "2026-11-29T03:59:49",
+  "job": "s5j/BG3_h25",
+  "name": "BG3_h25",
+  "purpose": "sample 5 stage 2b",
+  "refs": [
+   "BG2_h2.png",
+   "BG2_h3.png"
+  ],
+  "seconds": 47.7,
+  "tokens_used": 10036,
+  "success": true,
+  "images_generated": 1,
+  "returncode": 0,
+  "session": "01a22574-ce17-7541-891e-8fd04dcbde0f",
+  "rate_limits": {
+   "limit_id": "codex",
+   "limit_name": null,
+   "primary": {
+    "used_percent": 25.0,
+    "window_minutes": 300,
+    "resets_at": 1795937871
+   },
+   "secondary": {
+    "used_percent": 28.0,
+    "window_minutes": 10080,
+    "resets_at": 1796402291
+   },
+   "credits": {
+    "has_credits": false,
+    "unlimited": false,
+    "balance": "0"
+   },
+   "individual_limit": null,
+   "spend_control_reached": null,
+   "plan_type": "plus",
+   "rate_limit_reached_type": null
+  },
+  "errors": []
+ },
+ {
+  "time": "2026-11-29T04:00:11",
+  "job": "s5j/MG3_h1",
+  "name": "MG3_h1",
+  "purpose": "sample 5 stage 2b",
+  "refs": [
+   "M5_cu.png"
+  ],
+  "seconds": 34.8,
+  "tokens_used": 13959,
+  "success": true,
+  "images_generated": 1,
+  "returncode": 0,
+  "session": "01a22575-581a-77b1-b6cb-f97a75b97f4f",
+  "rate_limits": {
+   "limit_id": "codex",
+   "limit_name": null,
+   "primary": {
+    "used_percent": 26.0,
+    "window_minutes": 300,
+    "resets_at": 1795937871
+   },
+   "secondary": {
+    "used_percent": 28.0,
+    "window_minutes": 10080,
+    "resets_at": 1796402291
+   },
+   "credits": {
+    "has_credits": false,
+    "unlimited": false,
+    "balance": "0"
+   },
+   "individual_limit": null,
+   "spend_control_reached": null,
+   "plan_type": "plus",
+   "rate_limit_reached_type": null
+  },
+  "errors": []
+ },
+ {
+  "time": "2026-11-29T04:00:14",
+  "job": "s5j/MG3_h15",
+  "name": "MG3_h15",
+  "purpose": "sample 5 stage 2b",
+  "refs": [
+   "MG_h1.png",
+   "MG_h2.png"
+  ],
+  "seconds": 37.3,
+  "tokens_used": 22557,
+  "success": true,
+  "images_generated": 1,
+  "returncode": 0,
+  "session": "01a22575-5a88-7d42-893f-634a0ffbc1b1",
+  "rate_limits": {
+   "limit_id": "codex",
+   "limit_name": null,
+   "primary": {
+    "used_percent": 26.0,
+    "window_minutes": 300,
+    "resets_at": 1795937871
+   },
+   "secondary": {
+    "used_percent": 28.0,
+    "window_minutes": 10080,
+    "resets_at": 1796402291
+   },
+   "credits": {
+    "has_credits": false,
+    "unlimited": false,
+    "balance": "0"
+   },
+   "individual_limit": null,
+   "spend_control_reached": null,
+   "plan_type": "plus",
+   "rate_limit_reached_type": null
+  },
+  "errors": []
+ },
+ {
+  "time": "2026-11-29T04:00:27",
+  "job": "s5j/MG3_h35",
+  "name": "MG3_h35",
+  "purpose": "sample 5 stage 2b",
+  "refs": [
+   "MG_h3.png",
+   "MG_form.png"
+  ],
+  "seconds": 39.4,
+  "tokens_used": 14181,
+  "success": true,
+  "images_generated": 1,
+  "returncode": 0,
+  "session": "01a22575-8363-7390-8491-ca44ba672fd6",
+  "rate_limits": {
+   "limit_id": "codex",
+   "limit_name": null,
+   "primary": {
+    "used_percent": 26.0,
+    "window_minutes": 300,
+    "resets_at": 1795937871
+   },
+   "secondary": {
+    "used_percent": 28.0,
+    "window_minutes": 10080,
+    "resets_at": 1796402291
+   },
+   "credits": {
+    "has_credits": false,
+    "unlimited": false,
+    "balance": "0"
+   },
+   "individual_limit": null,
+   "spend_control_reached": null,
+   "plan_type": "plus",
+   "rate_limit_reached_type": null
+  },
+  "errors": []
+ },
+ {
+  "time": "2026-11-29T04:00:30",
+  "job": "s5j/MG3_tA0",
+  "name": "MG3_tA0",
+  "purpose": "sample 5 stage 2b",
+  "refs": [
+   "MG_form.png"
+  ],
+  "seconds": 41.4,
+  "tokens_used": 20683,
+  "success": true,
+  "images_generated": 1,
+  "returncode": 0,
+  "session": "01a22575-8851-7d41-ba92-9aa3283f1cab",
+  "rate_limits": {
+   "limit_id": "codex",
+   "limit_name": null,
+   "primary": {
+    "used_percent": 26.0,
+    "window_minutes": 300,
+    "resets_at": 1795937871
+   },
+   "secondary": {
+    "used_percent": 28.0,
+    "window_minutes": 10080,
+    "resets_at": 1796402291
+   },
+   "credits": {
+    "has_credits": false,
+    "unlimited": false,
+    "balance": "0"
+   },
+   "individual_limit": null,
+   "spend_control_reached": null,
+   "plan_type": "plus",
+   "rate_limit_reached_type": null
+  },
+  "errors": []
+ },
+ {
+  "time": "2026-11-29T04:00:46",
+  "job": "s5j/JG3_p1",
+  "name": "JG3_p1",
+  "purpose": "sample 5 stage 2b",
+  "refs": [
+   "JG_plea.png",
+   "JG2_plea2.png"
+  ],
+  "seconds": 35.2,
+  "tokens_used": 9325,
+  "success": true,
+  "images_generated": 1,
+  "returncode": 0,
+  "session": "01a22575-e03e-7141-b5af-d9f21aa96016",
+  "rate_limits": {
+   "limit_id": "codex",
+   "limit_name": null,
+   "primary": {
+    "used_percent": 27.0,
+    "window_minutes": 300,
+    "resets_at": 1795937871
+   },
+   "secondary": {
+    "used_percent": 28.0,
+    "window_minutes": 10080,
+    "resets_at": 1796402291
+   },
+   "credits": {
+    "has_credits": false,
+    "unlimited": false,
+    "balance": "0"
+   },
+   "individual_limit": null,
+   "spend_control_reached": null,
+   "plan_type": "plus",
+   "rate_limit_reached_type": null
+  },
+  "errors": []
+ },
+ {
+  "time": "2026-11-29T04:01:25",
+  "job": "s5j/JG3_p05",
+  "name": "JG3_p05",
+  "purpose": "sample 5 stage 2b",
+  "refs": [
+   "JG_plea.png",
+   "JG3_p1.png"
+  ],
+  "seconds": 38.2,
+  "tokens_used": 13048,
+  "success": true,
+  "images_generated": 1,
+  "returncode": 0,
+  "session": "01a22576-6a5e-74d0-82ea-d37a9f4c8462",
+  "rate_limits": {
+   "limit_id": "codex",
+   "limit_name": null,
+   "primary": {
+    "used_percent": 28.0,
+    "window_minutes": 300,
+    "resets_at": 1795937871
+   },
+   "secondary": {
+    "used_percent": 28.0,
+    "window_minutes": 10080,
+    "resets_at": 1796402291
+   },
+   "credits": {
+    "has_credits": false,
+    "unlimited": false,
+    "balance": "0"
+   },
+   "individual_limit": null,
+   "spend_control_reached": null,
+   "plan_type": "plus",
+   "rate_limit_reached_type": null
+  },
+  "errors": []
+ },
+ {
+  "time": "2026-11-29T04:01:28",
+  "job": "s5j/JG3_p15",
+  "name": "JG3_p15",
+  "purpose": "sample 5 stage 2b",
+  "refs": [
+   "JG3_p1.png",
+   "JG2_plea2.png"
+  ],
+  "seconds": 41.7,
+  "tokens_used": 14690,
+  "success": true,
+  "images_generated": 1,
+  "returncode": 0,
+  "session": "01a22576-6a72-7a70-b8bd-dc2163cd43f1",
+  "rate_limits": {
+   "limit_id": "codex",
+   "limit_name": null,
+   "primary": {
+    "used_percent": 28.0,
+    "window_minutes": 300,
+    "resets_at": 1795937871
+   },
+   "secondary": {
+    "used_percent": 28.0,
+    "window_minutes": 10080,
+    "resets_at": 1796402291
+   },
+   "credits": {
+    "has_credits": false,
+    "unlimited": false,
+    "balance": "0"
+   },
+   "individual_limit": null,
+   "spend_control_reached": null,
+   "plan_type": "plus",
+   "rate_limit_reached_type": null
+  },
+  "errors": []
+ },
+ {
+  "time": "2026-11-29T04:01:29",
+  "job": "s5j/MG3_h05",
+  "name": "MG3_h05",
+  "purpose": "sample 5 stage 2b",
+  "refs": [
+   "MG3_h1.png",
+   "MG_h1.png"
+  ],
+  "seconds": 42.0,
+  "tokens_used": 10179,
+  "success": true,
+  "images_generated": 1,
+  "returncode": 0,
+  "session": "01a22576-6aac-7122-81fa-f94f479b1ed2",
+  "rate_limits": {
+   "limit_id": "codex",
+   "limit_name": null,
+   "primary": {
+    "used_percent": 28.0,
+    "window_minutes": 300,
+    "resets_at": 1795937871
+   },
+   "secondary": {
+    "used_percent": 28.0,
+    "window_minutes": 10080,
+    "resets_at": 1796402291
+   },
+   "credits": {
+    "has_credits": false,
+    "unlimited": false,
+    "balance": "0"
+   },
+   "individual_limit": null,
+   "spend_control_reached": null,
+   "plan_type": "plus",
+   "rate_limit_reached_type": null
+  },
+  "errors": []
+ },
+ {
+  "time": "2026-11-29T04:06:06",
+  "job": "s5j/BG4_e1",
+  "name": "BG4_e1",
+  "purpose": "sample 5 stage 2b",
+  "refs": [
+   "BS_cu.png"
+  ],
+  "seconds": 33.6,
+  "tokens_used": 13240,
+  "success": true,
+  "images_generated": 1,
+  "returncode": 0,
+  "session": "01a2257a-c679-7c81-b77e-b007be59c178",
+  "rate_limits": {
+   "limit_id": "codex",
+   "limit_name": null,
+   "primary": {
+    "used_percent": 29.0,
+    "window_minutes": 300,
+    "resets_at": 1795937871
+   },
+   "secondary": {
+    "used_percent": 29.0,
+    "window_minutes": 10080,
+    "resets_at": 1796402291
+   },
+   "credits": {
+    "has_credits": false,
+    "unlimited": false,
+    "balance": "0"
+   },
+   "individual_limit": null,
+   "spend_control_reached": null,
+   "plan_type": "plus",
+   "rate_limit_reached_type": null
+  },
+  "errors": []
+ },
+ {
+  "time": "2026-11-29T04:06:51",
+  "job": "s5j/BG4_e2",
+  "name": "BG4_e2",
+  "purpose": "sample 5 stage 2b",
+  "refs": [
+   "BG4_e1.png",
+   "BG3_h05.png"
+  ],
+  "seconds": 44.7,
+  "tokens_used": 18591,
+  "success": true,
+  "images_generated": 1,
+  "returncode": 0,
+  "session": "01a2257b-49ad-7313-9434-4f3880e6760c",
+  "rate_limits": {
+   "limit_id": "codex",
+   "limit_name": null,
+   "primary": {
+    "used_percent": 29.0,
+    "window_minutes": 300,
+    "resets_at": 1795937871
+   },
+   "secondary": {
+    "used_percent": 29.0,
+    "window_minutes": 10080,
+    "resets_at": 1796402291
+   },
+   "credits": {
+    "has_credits": false,
+    "unlimited": false,
+    "balance": "0"
+   },
+   "individual_limit": null,
+   "spend_control_reached": null,
+   "plan_type": "plus",
+   "rate_limit_reached_type": null
+  },
+  "errors": []
  }
 ]
