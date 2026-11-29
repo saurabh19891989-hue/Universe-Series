@@ -1,0 +1,98 @@
+Recast casting reel, 29 Nov 2026. Nobody has listened to this (agents cannot hear).
+Chosen: Baron = BARON_D3, Mira = MIRA_D2. Runners-up: BARON_D5, BARON_D1, MIRA_D5, MIRA_K1.
+Every clip set to -20 LUFS (linear gain). Slates: Kokoro am_michael (not a cast voice).
+Current voices = the Kokoro voices used in sample 5 (Baron bm_fable x0.9 speed, pitch x0.93; Mira bf_alice x0.95, pitch x0.90).
+
+== recast-reel-part1.mp3  (184 s, 2.57 MB)
+  0:00.0  BARON test line 1 (grand): "Ochakov. The general wanted to count the guns inside the Turkish fortress. So I stood by our biggest cannon, and when it fired, I jumped on the ball."
+    0:03.7  BARON grand    Current voice  (9.1 s)  [cast/BARON_CURRENT_grand_t1.wav]
+    0:16.8  BARON grand    Candidate D1, designed voice, runner-up  (9.3 s)  [cast/BARON_D1_grand_t1.wav]
+    0:29.5  BARON grand    Candidate D2, designed voice  (10.1 s)  [cast/BARON_D2_grand_t1.wav]
+    0:43.7  BARON grand    Candidate D3, designed voice, chosen  (9.7 s)  [cast/BARON_D3_grand_t1.wav]
+    0:56.9  BARON grand    Candidate D4, designed voice  (11.4 s)  [cast/BARON_D4_grand_t1.wav]
+    1:12.3  BARON grand    Candidate D5, designed voice, runner-up  (10.4 s)  [cast/BARON_D5_grand_t1.wav]
+  1:23.6  BARON test line 2 (sincere): "Young man, it is the only kind I make."
+    1:27.4  BARON sincere  Current voice  (3.1 s)  [cast/BARON_CURRENT_sincere_t1.wav]
+    1:34.6  BARON sincere  Candidate D1, designed voice, runner-up  (2.8 s)  [cast/BARON_D1_sincere_t1.wav]
+    1:40.8  BARON sincere  Candidate D2, designed voice  (3.0 s)  [cast/BARON_D2_sincere_t1.wav]
+    1:47.8  BARON sincere  Candidate D3, designed voice, chosen  (2.6 s)  [cast/BARON_D3_sincere_t1.wav]
+    1:53.9  BARON sincere  Candidate D4, designed voice  (3.2 s)  [cast/BARON_D4_sincere_t1.wav]
+    2:01.1  BARON sincere  Candidate D5, designed voice, runner-up  (2.6 s)  [cast/BARON_D5_sincere_t1.wav]
+  2:04.6  MIRA test line 1 (dry): "It isn't late, Captain. It's blank."
+    2:08.3  MIRA dry      Current voice  (2.3 s)  [cast/MIRA_CURRENT_dry_t1.wav]
+    2:14.0  MIRA dry      Candidate D1, designed voice  (2.5 s)  [cast/MIRA_D1_dry_t1.wav]
+    2:20.5  MIRA dry      Candidate D2, designed voice, chosen  (2.4 s)  [cast/MIRA_D2_dry_t1.wav]
+    2:26.4  MIRA dry      Candidate D3, designed voice  (2.7 s)  [cast/MIRA_D3_dry_t1.wav]
+    2:33.4  MIRA dry      Candidate K1, Kokoro bf emma, runner-up  (2.5 s)  [cast/MIRA_K1_dry_t1.wav]
+    2:39.9  MIRA dry      Candidate K2, Kokoro hf beta  (2.6 s)  [cast/MIRA_K2_dry_t1.wav]
+    2:46.7  MIRA dry      Candidate K3, Kokoro bf isabella  (2.7 s)  [cast/MIRA_K3_dry_t1.wav]
+    2:52.9  MIRA dry      Candidate D4, designed voice  (3.2 s)  [cast/MIRA_D4_dry_t1.wav]
+    3:00.0  MIRA dry      Candidate D5, designed voice, runner-up  (2.7 s)  [cast/MIRA_D5_dry_t1.wav]
+
+== recast-reel-part2.mp3  (183 s, 2.56 MB)
+  0:00.0  MIRA test line 2 (soft): "That's the first true thing you've said to me."
+    0:03.7  MIRA soft     Current voice  (2.5 s)  [cast/MIRA_CURRENT_soft_t1.wav]
+    0:09.7  MIRA soft     Candidate D1, designed voice  (2.4 s)  [cast/MIRA_D1_soft_t1.wav]
+    0:16.0  MIRA soft     Candidate D2, designed voice, chosen  (2.3 s)  [cast/MIRA_D2_soft_t1.wav]
+    0:21.8  MIRA soft     Candidate D3, designed voice  (2.2 s)  [cast/MIRA_D3_soft_t1.wav]
+    0:28.4  MIRA soft     Candidate K1, Kokoro bf emma, runner-up  (2.6 s)  [cast/MIRA_K1_soft_t1.wav]
+    0:35.0  MIRA soft     Candidate K2, Kokoro hf beta  (2.2 s)  [cast/MIRA_K2_soft_t1.wav]
+    0:41.4  MIRA soft     Candidate K3, Kokoro bf isabella  (2.3 s)  [cast/MIRA_K3_soft_t1.wav]
+    0:47.3  MIRA soft     Candidate D4, designed voice  (2.5 s)  [cast/MIRA_D4_soft_t1.wav]
+    0:53.7  MIRA soft     Candidate D5, designed voice, runner-up  (2.6 s)  [cast/MIRA_D5_soft_t1.wav]
+  0:57.2  Scene 3 straight through (stems + 0.3 s gaps + 1 s per written beat; no holds, no radio)
+    1:00.3  E01v5_S03_L01_MIRA  Next.  (0.5 s)  [E01v5_S03_L01_MIRA.wav]
+    1:01.1  E01v5_S03_L02_JAX  There's no one else here.  (1.1 s)  [E01v5_S03_L02_JAX.wav]
+    1:02.5  E01v5_S03_L03_MIRA  It's procedure. Next.  (1.3 s)  [E01v5_S03_L03_MIRA.wav]
+    1:04.1  E01v5_S03_L04_MIRA  Parcel, one. Sealed. Seized at fourteen-nineteen.  (3.5 s)  [E01v5_S03_L04_MIRA.wav]
+    1:07.9  E01v5_S03_L05_JAX  Here's my situation. My aunt—  (1.7 s)  [E01v5_S03_L05_JAX.wav]
+    1:10.0  E01v5_S03_L06_MIRA  You don't have an aunt.  (1.0 s)  [E01v5_S03_L06_MIRA.wav]
+    1:11.2  E01v5_S03_L07_JAX  You don't know that.  (0.8 s)  [E01v5_S03_L07_JAX.wav]
+    1:12.4  E01v5_S03_L08_MIRA  Your form says next of kin: none.  (2.3 s)  [E01v5_S03_L08_MIRA.wav]
+    1:14.9  E01v5_S03_L09_JAX  She's very distant. Look. There's the Lunar Courier Exemptio  (4.2 s)  [E01v5_S03_L09_JAX.wav]
+    1:19.5  E01v5_S03_L10_MIRA  There are nine sections.  (1.3 s)  [E01v5_S03_L10_MIRA.wav]
+    1:21.1  E01v5_S03_L11_JAX  Which is why twelve is so exclusive.  (1.6 s)  [E01v5_S03_L11_JAX.wav]
+    1:23.0  E01v5_S03_L12_MIRA  Your record starts seven years ago.  (2.0 s)  [E01v5_S03_L12_MIRA.wav]
+    1:25.3  E01v5_S03_L13_JAX  Late bloomer.  (0.8 s)  [E01v5_S03_L13_JAX.wav]
+    1:26.4  E01v5_S03_L14_MIRA  It isn't late, Captain. It's blank.  (2.0 s)  [E01v5_S03_L14_MIRA.wav]
+    1:28.7  E01v5_S03_L15_MIRA  Holding bay.  (0.8 s)  [E01v5_S03_L15_MIRA.wav]
+    1:29.8  E01v5_S03_L16_NOAKES  Dr Sen. You were struck off once for saying the map was wron  (3.1 s)  [E01v5_S03_L16_NOAKES.wav]
+    1:33.2  E01v5_S03_L17_MIRA  It is wrong.  (0.7 s)  [E01v5_S03_L17_MIRA.wav]
+    1:34.2  E01v5_S03_L18_NOAKES  It's official. Those aren't opposites, Dr Sen. They're depar  (3.3 s)  [E01v5_S03_L18_NOAKES.wav]
+    1:37.8  E01v5_S03_L19_NOAKES  Let nothing happen. One more day.  (1.9 s)  [E01v5_S03_L19_NOAKES.wav]
+    1:40.0  E01v5_S03_L20_BARON  I used to be taller!  (1.3 s)  [E01v5_S03_L20_BARON.wav]
+  1:42.3  Scene 13 straight through (stems + 0.3 s gaps + 1 s per written beat; no holds, no radio)
+    1:45.6  E01v5_S13_L01_BARON  There it is. Here it doesn't rise. It waits, low, like a dog  (4.9 s)  [E01v5_S13_L01_BARON.wav]
+    1:51.8  E01v5_S13_L02_BARON  Sign, Captain.  (1.0 s)  [E01v5_S13_L02_BARON.wav]
+    1:53.0  E01v5_S13_L03_JAX  You'd be a show. Four times a day.  (1.6 s)  [E01v5_S13_L03_JAX.wav]
+    1:54.9  E01v5_S13_L04_BARON  A tidy Baron is a coat on a chair. I have seen them.  (3.1 s)  [E01v5_S13_L04_BARON.wav]
+    1:59.4  E01v5_S13_L05_JAX  Tell me one.  (0.7 s)  [E01v5_S13_L05_JAX.wav]
+    2:00.4  E01v5_S13_L06_BARON  Oczakow. The general wanted to count the guns inside the Tur  (8.3 s)  [E01v5_S13_L06_BARON.wav]
+    2:09.0  E01v5_S13_L07_JAX  On it.  (0.6 s)  [E01v5_S13_L07_JAX.wav]
+    2:09.9  E01v5_S13_L08_BARON  Astride. Like a horse, but rounder.  (2.3 s)  [E01v5_S13_L08_BARON.wav]
+    2:13.5  E01v5_S13_L09_BARON  Halfway across, I had doubts. If I land in there, they will   (10.0 s)  [E01v5_S13_L09_BARON.wav]
+    2:23.8  E01v5_S13_L10_JAX  You changed cannonballs.  (1.1 s)  [E01v5_S13_L10_JAX.wav]
+    2:25.2  E01v5_S13_L11_BARON  In mid-air. Earth says I rode one there and back. I rode it   (6.6 s)  [E01v5_S13_L11_BARON.wav]
+    2:32.1  E01v5_S13_L12_JAX  [laugh]  (2.5 s)  [E01v5_S13_L12_JAX.wav]
+    2:34.9  E01v5_S13_L13_BARON  There. You listened to the end. Do you know how rare that is  (3.2 s)  [E01v5_S13_L13_BARON.wav]
+    2:38.4  E01v5_S13_L14_JAX  Did it happen?  (0.8 s)  [E01v5_S13_L14_JAX.wav]
+    2:39.4  E01v5_S13_L15_BARON  It's happening now. You are the audience.  (2.3 s)  [E01v5_S13_L15_BARON.wav]
+    2:42.0  E01v5_S13_L16_BARON  If ever you need me — truly — I will come. By cannonball. It  (7.0 s)  [E01v5_S13_L16_BARON.wav]
+    2:49.4  E01v5_S13_L17_JAX  That's not a real promise.  (1.2 s)  [E01v5_S13_L17_JAX.wav]
+    2:50.9  E01v5_S13_L18_BARON  Young man, it is the only kind I make.  (2.3 s)  [E01v5_S13_L18_BARON.wav]
+    2:53.5  E01v5_S13_L19_BARON  Take this. Your hand knew where the balance was before you d  (3.3 s)  [E01v5_S13_L19_BARON.wav]
+    2:57.1  E01v5_S13_L20_BARON  You lie well, Captain.  (1.2 s)  [E01v5_S13_L20_BARON.wav]
+    2:58.5  E01v5_S13_L21_JAX  Thanks.  (0.5 s)  [E01v5_S13_L21_JAX.wav]
+    2:59.4  E01v5_S13_L22_BARON  You lie like a man who once had to lie for his life.  (2.7 s)  [E01v5_S13_L22_BARON.wav]
+
+== Notes
+- Baron candidates D1-D5 and Mira D1-D5 are voices designed from our own written descriptions (Qwen3-TTS VoiceDesign),
+  each rendered once as a casting clip and then cloned by Chatterbox-Turbo; K1-K3 are Kokoro stock voices
+  (bf_emma, hf_beta, bf_isabella) cloned the same way. Descriptions: production/tools/voice/recast_candidates.json.
+- Chosen by numbers only (agents cannot hear): Baron D3, Mira D2. Runners-up kept ready: Baron D5, D1; Mira D5, K1.
+  Numbers: research/tooling/voice-upgrade.md, section "Recast 29 Nov".
+- Scenes play stems in script order with 0.3 s gaps and 1 s for each written beat; no holds, no suit-radio effect,
+  no far-off echo on the Baron's "I used to be taller!" (the mixer adds those). Jax and Noakes are their Kokoro voices;
+  Jax's laugh in scene 13 (after "different cannonball") is Chatterbox on a reference made from Jax's Kokoro stems.
+- Scene 13 Baron lines are played 8 % faster than rendered (the most allowed) to come close to the 70 s budget; a
+  natural-pace set is in the scratchpad (s6/dialogue/alt-baron-natural-pace/).

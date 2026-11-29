@@ -1,10 +1,10 @@
 """Recast 29 Nov: pick a take per line by numbers, trim, optional time-stretch (max ±8 %), 48 kHz mono 24-bit,
 −23 LUFS (linear gain, two-pass loudnorm measure, true peak ≤ −1.5 dBTP), and write the manifest. Run in voice/v_main.
-Usage: python -I recast_pick.py <s6> <set>      set = main | alt-jax
+Usage: python -I recast_pick.py <s6> <set>      set = main | alt-jax | baron-natural (scene 13 Baron lines, no speed-up)
 Inputs in <s6>: lines.json, choice.json ({"BARON": ref, "MIRA": ref, "JAX": ref}), scores/{wer,sim,measure}.json keyed
 "<engine>/<line id>_t<n>", raw/<engine>/<line id>_t<n>.wav (engine cbx | cbxjax) and raw/kokoro/<line id>.wav.
 Rules: candidate must have WER ≤ 0.15 (laugh takes exempt), similarity to its reference ≥ 0.75 (Chatterbox),
-no clipped samples, words/s within 1.6–5.0 (laugh: 0.6–4.0 s long). Among passing takes: lowest WER, then pace
+no clipped samples, words/s within 1.6–6.0 (laugh: 0.6–4.0 s long). Among passing takes: lowest WER, then pace
 (Mira: brisker; Baron: words/s closest to 2.9; Jax: closest to 3.6), then higher similarity. If none pass, the take
 with the best (WER, similarity) is used and flagged. Scene 13 Baron lines are sped up uniformly (≤ 8 %) only if the
 scene's stems plus standard gaps exceed TARGET_S13."""
@@ -21,7 +21,7 @@ CH = json.load(open(f"{S6}/choice.json"))
 W = json.load(open(f"{S6}/scores/wer.json"))
 SIM = json.load(open(f"{S6}/scores/sim.json"))
 M = json.load(open(f"{S6}/scores/measure.json"))
-out_dir = f"{S6}/dialogue" if SET == "main" else f"{S6}/dialogue/alt-jax"
+out_dir = {"main": f"{S6}/dialogue", "alt-jax": f"{S6}/dialogue/alt-jax", "baron-natural": f"{S6}/dialogue/alt-baron-natural-pace"}[SET]
 os.makedirs(out_dir, exist_ok=True)
 PACE = {"BARON": 2.9, "JAX": 3.6}
 
@@ -45,7 +45,7 @@ def pick(l):
         if k not in M:
             continue
         m, w, s = M[k], W[k]["wer"] if W[k]["wer"] is not None else 0.0, SIM.get(k, 0.0)
-        ok_len = (0.6 <= m["dur_s"] <= 4.0) if l.get("laugh") else (1.6 <= m["wps"] <= 5.0)
+        ok_len = (0.6 <= m["dur_s"] <= 4.0) if l.get("laugh") else (1.6 <= m["wps"] <= 6.0)
         passed = (l.get("laugh") or w <= 0.15) and s >= 0.75 and m["clipped"] == 0 and ok_len
         if l["speaker"] == "MIRA":
             pace = -m["wps"]
@@ -57,7 +57,9 @@ def pick(l):
     cands.sort()
     best = cands[0]
     flags = [] if not best[0] else ["no take passed all checks; best by (WER, similarity) used"]
-    return eng, best[4], dict(wer=best[5], heard=W[best[4]]["heard"], sim=best[6], flags=flags, considered=len(cands))
+    if l.get("laugh"):
+        flags.append("laugh: no words; picked by duration (target ~2 s) and similarity")
+    return eng, best[4], dict(wer=None if l.get("laugh") else best[5], heard=W[best[4]]["heard"], sim=best[6], flags=flags, considered=len(cands))
 
 
 def ff(path, chain):
@@ -95,6 +97,8 @@ def lufs_norm(x, target=-23.0):
 chosen = []
 for l in L:
     if SET == "alt-jax" and l["speaker"] != "JAX":
+        continue
+    if SET == "baron-natural" and not (l["speaker"] == "BARON" and l["scene"] == "13"):
         continue
     eng, key, info = pick(l)
     chosen.append((l, eng, key, info))

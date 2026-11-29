@@ -609,3 +609,12 @@ Gemini API key is saved as a network secret on the Default environment
   hand where a glove should be, enlarged "wide" eyes on Jax and the Baron, a darker lip on
   Mira's widest shape, mild boil between in-betweens. NOT sent to the owner yet: an
   independent frame-level QA critic (Opus) is reviewing it first; fixes follow.
+- **Voice recast landed (29 Nov):** reel `samples/voices/recast-29nov/` (2 MP3 parts + ORDER).
+  Baron → designed voice D3 (very old, low, husky; 86 Hz vs 110 Hz before; roughest of five),
+  runners-up D5, D1. Mira → designed voice D2 (warm, bright, light, Indian English; 11% energy
+  below 250 Hz vs 17% before), runners-up D5 and Kokoro bf_emma; D2 is the least stable
+  (similarity 0.72–0.86). Both cloned per line with Chatterbox-Turbo from a pinned reference
+  (`production/voices/*.flac`, `voices.json`). Jax and Noakes stay on Kokoro; Jax's laugh is
+  a Chatterbox take. All lines of v5 scenes 3 and 13 rendered: scratchpad s6/dialogue/ (42
+  stems, manifest). Scene 3 = 41 s end to end; scene 13 = 76.5 s with the Baron +8% (needs
+  trims to reach ~70 s). NOBODY HAS LISTENED. Reel sent to owner.

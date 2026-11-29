@@ -1,0 +1,105 @@
+{
+ "note": "Locked voice masters (29 Nov 2026). Each character's voice = this exact reference clip, cloned by Chatterbox-Turbo for every line. The FLAC here is a lossless copy of the WAV that was used; sha256 is of that WAV (24 kHz mono, scratchpad s6/refs/). Re-running the design step with the same seed is not guaranteed to give the same clip on another machine: the FILE is the master, not the description. Never regenerate a master; changing one is a recast and needs the owner.",
+ "clone_engine": {
+  "package": "chatterbox-tts 0.1.7 (MIT)",
+  "model": "ResembleAI/chatterbox-turbo snapshot 749d1c1a46eb10492095d68fbcf55691ccf137cd (MIT)",
+  "script": "production/tools/voice/recast_cbx.py",
+  "temperature": 0.8,
+  "seeds": "recast_jobs.py: 7000 + 100*scene + 10*line + take"
+ },
+ "drift_check": "speaker similarity of every take to its master (recast_similarity.py) >= 0.75, else re-render",
+ "voices": {
+  "BARON_D3": {
+   "character": "BARON",
+   "status": "chosen",
+   "master": "production/voices/BARON_D3.flac",
+   "sha256_wav": "f4d60b10fb8267a306f1adcdfa6e7611e1d1970d18abed51d9d3616d3ca50b8e",
+   "source": {
+    "engine": "Qwen3-TTS-12Hz-1.7B-VoiceDesign bf16",
+    "snapshot": "5ecdb67327fd37bb2e042aab12ff7391903235d3",
+    "seed": 13,
+    "description": "A very old man with a low, rumbling, husky voice, worn by sea wind and pipe smoke. Kindly and amused, unhurried, savouring every word, a little breath between phrases.",
+    "text": "Hieronymus Karl Friedrich, Baron von Munchowzen. Hussar. Ambassador. Twice to the Moon, once on purpose. A postilion played this for me, long ago. A very cold night."
+   }
+  },
+  "MIRA_D2": {
+   "character": "MIRA",
+   "status": "chosen",
+   "master": "production/voices/MIRA_D2.flac",
+   "sha256_wav": "bc58e3c3951c7f9a1fd11e81eecf57d4ddee78f7fcc7fad284753489948a029b",
+   "source": {
+    "engine": "Qwen3-TTS-12Hz-1.7B-VoiceDesign bf16",
+    "snapshot": "5ecdb67327fd37bb2e042aab12ff7391903235d3",
+    "seed": 22,
+    "description": "A warm, bright, gentle female voice in her early thirties, light and airy, with an educated Indian-English accent. Softly spoken with a smile in it, crisp diction, quick wit.",
+    "text": "Someone should write down what's there before it's sold. A laser has measured every metre of this wall. I've read all of it, in my own time."
+   }
+  },
+  "JAX_KOKORO": {
+   "character": "JAX",
+   "status": "Chatterbox reference for Jax's laugh (Jax's lines stay Kokoro am_puck)",
+   "master": "production/voices/JAX_KOKORO.flac",
+   "sha256_wav": "e952c0c6fc90c7edfb234b59027edfb1843a90e60c5eb241d193154f97a3d579",
+   "source": {
+    "engine": "Kokoro-82M v1.0, am_puck x1.08: three E01 v3 production stems joined",
+    "files": [
+     "E01_S01_L005_JAX.wav",
+     "E01_S02_L008_JAX.wav",
+     "E01_S03_L009_JAX.wav"
+    ]
+   }
+  },
+  "BARON_D5": {
+   "character": "BARON",
+   "status": "runner-up 1",
+   "master": "production/voices/BARON_D5.flac",
+   "sha256_wav": "7b93f37f438ab61b2556b01e771aa43a7e57863709e436b26cc49eba662a1d8c",
+   "source": {
+    "engine": "Qwen3-TTS-12Hz-1.7B-VoiceDesign bf16",
+    "snapshot": "5ecdb67327fd37bb2e042aab12ff7391903235d3",
+    "seed": 15,
+    "description": "An old sailor of about eighty: a weather-beaten, gravelly, breathy baritone, gentle and warm, slow and deliberate, with quiet pride and humour in every line.",
+    "text": "Hieronymus Karl Friedrich, Baron von Munchowzen. Hussar. Ambassador. Twice to the Moon, once on purpose. A postilion played this for me, long ago. A very cold night."
+   }
+  },
+  "BARON_D1": {
+   "character": "BARON",
+   "status": "runner-up 2",
+   "master": "production/voices/BARON_D1.flac",
+   "sha256_wav": "a36aa8e0df4216b0b4f869e3d98e0c206a6ef8b258dfa71b461c02b3cc5f35bd",
+   "source": {
+    "engine": "Qwen3-TTS-12Hz-1.7B-VoiceDesign bf16",
+    "snapshot": "5ecdb67327fd37bb2e042aab12ff7391903235d3",
+    "seed": 11,
+    "description": "A man in his late seventies, a weathered old sea captain: a deep, gravelly, slightly breathy old voice with a warm rasp. Grand and unhurried, a natural storyteller with a twinkle in his eye. Slow, rolling phrases.",
+    "text": "Hieronymus Karl Friedrich, Baron von Munchowzen. Hussar. Ambassador. Twice to the Moon, once on purpose. A postilion played this for me, long ago. A very cold night."
+   }
+  },
+  "MIRA_D5": {
+   "character": "MIRA",
+   "status": "runner-up 1",
+   "master": "production/voices/MIRA_D5.flac",
+   "sha256_wav": "e97e4b8fdcef5e819d3acbc3cbe224e1b54a46adc71a334f9ad91b0f6c2a1e75",
+   "source": {
+    "engine": "Qwen3-TTS-12Hz-1.7B-VoiceDesign bf16",
+    "snapshot": "5ecdb67327fd37bb2e042aab12ff7391903235d3",
+    "seed": 25,
+    "description": "A warm, bright, gentle female voice in her early thirties, light and airy, with an educated Indian-English accent. Softly spoken with a smile in it, crisp diction, quick wit.",
+    "text": "Someone should write down what's there before it's sold. A laser has measured every metre of this wall. I've read all of it, in my own time."
+   }
+  },
+  "MIRA_K1": {
+   "character": "MIRA",
+   "status": "runner-up 2",
+   "master": "production/voices/MIRA_K1.flac",
+   "sha256_wav": "753e24562f85405b5326b5d2a86ec9c497425a70ef31cef810543ea830b3d61d",
+   "source": {
+    "engine": "Kokoro-82M v1.0 (kokoro-onnx 0.6.1)",
+    "voice": "bf_emma",
+    "speed": 1.0,
+    "lang": "en-gb",
+    "text": "Someone should write down what's there before it's sold. A laser has measured every metre of this wall. I've read all of it, in my own time."
+   }
+  }
+ }
+}

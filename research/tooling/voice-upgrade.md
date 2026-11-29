@@ -190,3 +190,71 @@ whisper post-chain (formant-preserving breathy filter) if the ear says `[whisper
   VibeVoice, IndexTTS-2, Seed-VC/RVC weights.
 - Orpheus line 1 has one take only (second stopped to save time). Supertonic/Qwen-probe times were taken
   under heavy load from the video render, so they are pessimistic.
+
+## Recast 29 Nov (Baron older, Mira lighter)
+Owner after sample 5: the Baron sounds young (wants an old sailor); Mira is heavy. **Nobody has listened to the new
+voices; picks are by numbers only.** Method: written descriptions of our own characters → one casting clip each from
+Qwen3-TTS 1.7B VoiceDesign (bf16, 2-3 threads) → every line cloned from that clip by Chatterbox-Turbo (2-3 threads).
+An animation builder shared the CPU (load 3-10). Reel: `samples/voices/recast-29nov/` (2 parts, 2.6 MB each, `ORDER.txt`).
+Stems: scratchpad `s6/dialogue/` + `manifest.json`. Scripts: `production/tools/voice/recast_*.py`,
+candidates and descriptions `recast_candidates.json`, masters `production/voices/` + `voices.json`.
+
+**Numbers on the two test lines (mean of both lines; Chatterbox clones except "current", which is Kokoro).**
+f0 = median pitch; jitter/shimmer higher and HNR lower = rougher/breathier; <250 Hz = share of energy below 250 Hz;
+attack = how fast the level rises at each onset (lower = softer); sim = speaker similarity of each clone to its own
+casting clip (identity held across lines).
+
+| Baron | f0 Hz | words/s | jitter % | shimmer % | HNR dB | <250 Hz % | centroid Hz | sim (grand / sincere) |
+|---|---|---|---|---|---|---|---|---|
+| current (Kokoro bm_fable ×0.9, pitch ×0.93) | 110 | 3.03 | 2.59 | 12.5 | 9.0 | 43 | 2187 | — |
+| D1 old sea captain | 109 | 3.33 | 2.51 | 9.7 | 9.1 | 34 | 1879 | 0.94 / 0.91 |
+| D2 old cavalry officer | 110 | 3.16 | 2.40 | 8.2 | 15.0 | 75 | 1127 | 0.94 / 0.89 |
+| **D3 very old, rumbling, sea wind and pipe smoke (chosen)** | **86** | 3.50 | **2.79** | 8.9 | **8.3** | 51 | 1389 | 0.94 / 0.90 |
+| D4 grand old showman | 144 | 2.83 | 1.97 | 11.6 | 9.0 | 14 | 1901 | 0.95 / 0.88 |
+| D5 old sailor of eighty (runner-up 1) | 95 | 3.36 | 2.77 | 9.0 | 13.0 | 61 | 1289 | 0.94 / 0.89 |
+
+Baron pick: D3 is the only candidate that is clearly lower than the current voice (86 vs 110 Hz) and also the
+roughest by jitter (2.79 %) and HNR (8.3 dB), with stable identity (0.90-0.94). The current voice's higher shimmer is
+probably the pitch-shift processing, not age. **No candidate is slower than the current voice** (Chatterbox has no
+speed control and follows text pace); with the 70 s scene budget that went the other way (below). Runners-up: D5 (low,
+rough by jitter but cleaner HNR), D1 (rough HNR but not lower). D2's 75 % energy below 250 Hz suggests boom or muffle.
+Across the 15 production Baron lines: f0 87 Hz, HNR 8.5 dB, jitter 2.97 %, similarity to the master 0.85-0.94 (mean 0.89).
+
+| Mira | f0 Hz | words/s | <250 Hz % | centroid Hz | 3-5 kHz % | attack dB/10 ms | HNR dB | sim (dry / soft) |
+|---|---|---|---|---|---|---|---|---|
+| current (Kokoro bf_alice ×0.95, pitch ×0.90) | 214 | 3.27 | 17.0 | 1906 | 0.45 | 5.4 | 12.0 | — |
+| D1 soft, light, gentle Indian English | 218 | 3.73 | 25.2 | 1876 | 0.85 | 5.7 | 14.2 | 0.82 / 0.81 |
+| **D2 warm, bright, light and airy, educated Indian English (chosen)** | **234** | 3.83 | **11.1** | 1824 | 1.45 | 5.9 | 12.0 | 0.77 / 0.77 |
+| D3 light, mellow, mild British-Indian | 178 | 3.80 | 46.9 | 1702 | 0.35 | 7.0 | 14.3 | 0.85 / 0.77 |
+| D4 light, airy, gently pitched | 174 | 3.22 | 58.5 | 1771 | 0.85 | 6.2 | 13.3 | 0.88 / 0.90 |
+| D5 = D2's description, other seed (runner-up 1) | 215 | 3.33 | 25.0 | 1877 | 1.15 | 7.1 | 13.5 | 0.81 / 0.81 |
+| K1 Kokoro bf_emma (runner-up 2) | 181 | 3.69 | 18.0 | 2573 | **5.9** | 8.9 | 11.0 | 0.84 / 0.87 |
+| K2 Kokoro hf_beta | 158 | 3.81 | 50.2 | 1438 | 0.4 | 6.1 | 14.9 | 0.82 / 0.84 |
+| K3 Kokoro bf_isabella | 191 | 3.89 | 39.3 | 2212 | 2.25 | 6.6 | 13.1 | 0.85 / 0.87 |
+
+Mira pick: D2 is the only candidate with less low energy than the current voice (11 % vs 17 %) and a higher pitch
+(234 vs 214 Hz), with no sign of shrillness (3-5 kHz 1.45 %). It does **not** meet two targets: its spectral centre is
+slightly lower (1824 vs 1906 Hz) and its attacks slightly harder (5.9 vs 5.4). Its identity is the least stable
+of the set (0.77). K1 (bf_emma) is the brightest by centre (2573 Hz) but has 13 times the current's 3-5 kHz energy
+and the hardest attacks, so it is the shrillness risk. Across the 10 production Mira lines: f0 254 Hz, <250 Hz 11 %,
+centre 1720 Hz, attack 6.9, similarity 0.72-0.86 (mean 0.79). One line ("Next.", 0.5 s) stayed under 0.75 after 4 takes
+(0.66-0.72); very short clips score low on this encoder, so it is flagged, not fixed.
+
+**Jax.** His lines stay Kokoro am_puck. Chatterbox on a reference joined from three of his Kokoro stems held his
+identity at 0.79 mean (best take per line, 13 lines; 0.61-0.92), under the 0.80 bar, so **no alternate Jax set was
+made** (the takes are in `s6/raw/cbxjax/`). The scene-13 laugh: 9 Chatterbox takes; chosen take 6
+("[laugh] Ha ha ha ha.", 2.5 s, similarity 0.757, the only take ≥ 0.75). Short "[laugh]" takes came out 0.3-0.4 s.
+
+**Scene timing (stems, 0.3 s gaps, 1 s per written beat, no holds).** Scene 3: 20 lines, 35.3 s of stems, 41.0 s end to
+end. Scene 13: 22 lines, 67.2 s of stems, **76.5 s end to end with the Baron 8 % faster (the limit)**; 81.0 s at his
+natural pace (that set is in `s6/dialogue/alt-baron-natural-pace/`). It does not fit 70 s without cutting words or gaps.
+Mira's brisk lines that read slower than 3 words/s were sped up 8 % (4 lines).
+
+**How the voices are pinned.** `production/voices/voices.json` + FLAC masters (lossless copies of the WAVs used).
+Baron = `BARON_D3.flac` (WAV sha256 f4d60b10fb8267a3…ca50b8e), Qwen VoiceDesign seed 13, model snapshot 5ecdb673,
+casting text "Hieronymus Karl Friedrich, Baron von Munchowzen. Hussar. Ambassador. Twice to the Moon, once on purpose. A
+postilion played this for me, long ago. A very cold night." Mira = `MIRA_D2.flac` (sha256 bc58e3c3951c7f9a…9a029b), seed
+22, casting text "Someone should write down what's there before it's sold. A laser has measured every metre of this wall. I've
+read all of it, in my own time." Full hashes in `voices.json`. The description and seed are recorded, but the FILE is the master: re-running the design need
+not give the same clip. Cloning: chatterbox-tts 0.1.7, Turbo snapshot 749d1c1a, temperature 0.8, seeds by
+`recast_jobs.py`. Drift check: every take scored against its master; under 0.75 is re-rendered.
