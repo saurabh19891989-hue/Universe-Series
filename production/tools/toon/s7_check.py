@@ -10,7 +10,7 @@ while True:
     fr.append(cv2.cvtColor(cv2.resize(f[:1000], (960, 500)), cv2.COLOR_BGR2GRAY))
 dis = cv2.DISOpticalFlow_create(cv2.DISOPTICAL_FLOW_PRESET_MEDIUM)
 cuts = set(int(round(c * 24)) for c in SL["cuts_s"])
-REG = {"wide": (300, 80, 480, 260), "track": (180, 0, 600, 500), "ots": (420, 0, 960, 500), "cu_M": (380, 0, 860, 500), "cu_J": (160, 0, 640, 500)}
+REG = {"wide": (300, 80, 480, 260), "walk": (140, 0, 700, 500), "track": (180, 0, 600, 500), "ots": (420, 0, 960, 500), "cu_M": (0, 0, 860, 500), "cu_J": (0, 0, 960, 500)}
 res = {}
 for s in SL["shots"]:
     a, b = int(round(s["start_s"] * 24)), int(round(s["end_s"] * 24))
